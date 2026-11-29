@@ -21,7 +21,7 @@ export default function Footer() {
       {/* Right nav */}
       <nav className="flex items-center gap-[24px]" aria-label="Footer navigation">
         <a
-          href="https://www.npmjs.com/package/@aidemd-mcp/server"
+          href="https://www.npmjs.com/package/@aidemd-mcp/aidemd"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-[color:var(--color-fg)] transition-colors"

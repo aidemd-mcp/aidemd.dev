@@ -282,7 +282,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
             ),
           ],
         },
-        { kind: "code", lang: "bash", code: "npx -y @aidemd-mcp/server@latest init" },
+        { kind: "code", lang: "bash", code: "npx @aidemd-mcp/aidemd@latest init" },
         {
           kind: "paragraph",
           text: [

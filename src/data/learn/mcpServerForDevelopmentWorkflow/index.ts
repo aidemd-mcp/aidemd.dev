@@ -2,7 +2,7 @@ import type { LearnCopy } from "@/types/learn";
 
 /**
  * Copy record for /learn/mcp-server-for-development-workflow/: the install
- * quickstart for @aidemd-mcp/server. Drafted from the shipped tools reference,
+ * quickstart for @aidemd-mcp/aidemd. Drafted from the shipped tools reference,
  * the /aide command and skill files, and the aidemd-mcp facts recorded in the
  * session record. Every fact those sources do not settle ships as a visible
  * [VERIFY] marker. Marked draft until the founder reviews the page live.
@@ -10,15 +10,15 @@ import type { LearnCopy } from "@/types/learn";
 const mcpServerForDevelopmentWorkflow: LearnCopy = {
   slug: "mcp-server-for-development-workflow",
   status: "draft",
-  title: "MCP server for development workflow: install @aidemd-mcp/server",
+  title: "MCP server for development workflow: install @aidemd-mcp/aidemd",
   description:
-    "Install the @aidemd-mcp/server MCP server with one command, run /aide for the first time, and see the tools it exposes to your AI coding agent.",
+    "Install the @aidemd-mcp/aidemd MCP server with one command, run /aide for the first time, and see the tools it exposes to your AI coding agent.",
   h1: "MCP server for development workflow: install and first run",
   crumb: "MCP server for development workflow",
   answer: [
     {
       kind: "text",
-      text: "@aidemd-mcp/server is the MCP server for aidemd, the intent-driven engineering method. An MCP server gives an AI coding agent tools it can call; this one lets agents find and read a project's .aide intent specs, check their layout and install aidemd's files, so each session works from the same specs.",
+      text: "@aidemd-mcp/aidemd is the MCP server for aidemd, the intent-driven engineering method. An MCP server gives an AI coding agent tools it can call; this one lets agents find and read a project's .aide intent specs, check their layout and install aidemd's files, so each session works from the same specs.",
     },
   ],
   sections: [
@@ -31,17 +31,17 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           text: [
             {
               kind: "text",
-              text: "Run one command from the root of the project you want to set up. It fetches the latest @aidemd-mcp/server release with npx and runs its init step in the folder you run it from.",
+              text: "Run one command from the root of the project you want to set up. It fetches the latest @aidemd-mcp/aidemd release with npx and runs its init step in the folder you run it from.",
             },
           ],
         },
-        { kind: "code", lang: "bash", code: "npx -y @aidemd-mcp/server@latest init" },
+        { kind: "code", lang: "bash", code: "npx @aidemd-mcp/aidemd@latest init" },
         {
           kind: "paragraph",
           text: [
             {
               kind: "text",
-              text: "The init step installs the server globally with npm i -g @aidemd-mcp/server and writes the project's .mcp.json entry as the global aidemd-mcp command, so later sessions start the server without npx. The @latest tag resolves to the newest published release each time you run it.",
+              text: "The init step installs the server globally with npm i -g @aidemd-mcp/aidemd and writes the project's .mcp.json entry as the global aidemd-mcp command, so later sessions start the server without npx. The @latest tag resolves to the newest published release each time you run it.",
             },
           ],
         },
@@ -50,7 +50,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           text: [
             {
               kind: "text",
-              text: "To wire it by hand instead, run npm i -g @aidemd-mcp/server, then claude mcp add aide -- aidemd-mcp. The server runs under the name aide, so agents call its tools as mcp__aide__ followed by the tool name. Start a new session afterwards so the client loads the entry. [VERIFY]",
+              text: "To wire it by hand instead, run npm i -g @aidemd-mcp/aidemd, then claude mcp add aide -- aidemd-mcp. The server runs under the name aide, so agents call its tools as mcp__aide__ followed by the tool name. Start a new session afterwards so the client loads the entry. [VERIFY]",
             },
           ],
         },
@@ -162,7 +162,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           text: [
             {
               kind: "text",
-              text: "The @aidemd-mcp/server package runs as an MCP server named aide, and agents call each tool as mcp__aide__ followed by its name. It exposes fourteen tools, listed here as the tools reference lists them:",
+              text: "The @aidemd-mcp/aidemd package runs as an MCP server named aide, and agents call each tool as mcp__aide__ followed by its name. It exposes fourteen tools, listed here as the tools reference lists them:",
             },
           ],
         },

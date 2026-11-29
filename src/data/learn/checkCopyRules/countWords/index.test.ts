@@ -9,7 +9,7 @@ describe("countWords", () => {
     ["  two   words  ", 2],
     ["one\ntwo\tthree four", 4],
     ["intent-driven engineering", 2],
-    ["@aidemd-mcp/server", 1],
+    ["@aidemd-mcp/aidemd", 1],
   ])("counts %j as %i", (text, expected) => {
     expect(countWords(text)).toBe(expected);
   });

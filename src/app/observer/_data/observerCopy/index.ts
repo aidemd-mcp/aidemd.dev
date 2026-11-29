@@ -19,7 +19,7 @@ const observerCopy = {
   h1: "Monitor every Claude Code session — see which pipeline phase each one is in.",
   sub: "Local. Read-only. One web view across every project on your machine.",
   pain: "Several agent sessions open at once, and no way to tell which one is blocked waiting for you — or whether two of them are working in the same project.",
-  install: "npx -y @aidemd-mcp/server@latest init",
+  install: "npx @aidemd-mcp/aidemd@latest init",
   copyButton: { idle: "copy", done: "copied" },
   then: {
     lead: "then run ",

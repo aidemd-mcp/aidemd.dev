@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: /learn Variant A shipped 2026-11-28; next task to be picked from the Backlog.
+  aidemd.dev: Expo mascot no longer covers the footer links on the landing page (fixed, uncommitted); next task from the Backlog.
 ---
 
 # AIDE SESSION
@@ -10,12 +10,13 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-28, /learn shipped)
+## State summary (set 2026-11-29, Expo footer fix QA-passed, uncommitted)
 
-/learn Variant A (Docs rail) shipped: commit 3880702 (implementation, realigned specs, design-handoff/learn/, AIDE 0.20.5 upgrade files) pushed with the earlier session commits c1293a3 and b4444b6; GitHub Pages run 46233322101 succeeded; all 7 live /learn routes return 200 with the Variant A markup. Task design-handoff-for-the-learn-index-and-article-pages moved to Done (user approved, progress stashed). No pipeline in flight; working tree clean.
+/learn Variant A shipped earlier (3880702, Pages run 46233322101). Session commit 74c24cb is local and unpushed. User report "i cant click learn the mascot is in the way on the lp": at the bottom of / the Expo sprite covered the footer's learn and privacy links (1440) and privacy (375). Task expo-mascot-covers-the-footer-links-on-the-landing-page (In Progress, p1 bug) created with approval. Fixed inside Expo only: a useFooterLift hook (computeLift helper) translates the wrapper up by max(0, viewportHeight − footer top) while the `<footer>` landmark is in view, so Expo's bottom stays 24px above the footer; at rest unchanged. Root vitest include gained src/components/**/*.test.ts. New tests/seo/expoFooterClearance (10 tests). Results: test:seo 329/329, test:visual 6/6 (home.png unchanged), unit 1234/1234, tsc clean. QA PASS, no todo: all 5 footer links clickable at 1440 and 375 once settled; footer and SiteFrame unchanged. Plans cleaned (src/components/Expo, .aide); the old completed Expo todo.aide cleaned (retro already in process/retro/2026-04-24-aidemd-expo-scroll-sync.md). Not committed or deployed yet.
 
 ## Kanban
 
+- `expo-mascot-covers-the-footer-links-on-the-landing-page` (In Progress, p1 bug) — Expo rises above the footer while it is in view; fixed and QA-passed 2026-11-29, uncommitted
 - `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
 - `design-handoff-for-the-learn-index-and-article-pages` (Done, p2 feature) — Variant A of the /learn handoff, shipped 3880702 (2026-11-28)
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
@@ -141,6 +142,7 @@ superseded design decisions are cut, not annotated.
 74. **Handoff shape for /learn.** The handoff's brief is handoff.md (no README.md, no design_reference/ folder); prototype files sit at design-handoff/learn/handoff/learn-handoff/ root, static-preview/a-*.html are the script-free Variant A reference pages; §10 Validation checklist is the acceptance list, folded into outcomes per the /observer precedent (#24); pixel-check at 1280 and 390 with site chrome excluded. The folder is read-only.
 75. **/learn spec approvals (user, 2026-11-28).** Frontmatter approved with five defaults: (1) the axe §10 line reads "all 7 pages" (was 14, which counted both variants); (2) the §10 "No script" check (0 <script> tags) is measured on static-preview — on the built site QA checks that every page's content renders from HTML alone (Next runtime and GA4 tags are expected); (3) Lighthouse 100×4 is the handoff's static-page result — built pages keep the site's ≥95 gate; (4) index-line areas (page descriptions, not first answer sentences) and the 44px sticky offset are approved departures in the pixel diff; (5) root spec realigned so /learn is checked against its own Variant A artboards like /observer. Body approved as written by the strategist (Variant A rationale from handoff §1; rail after the article in HTML; handoff stylesheet scoped to /learn on site tokens, JetBrains Mono only, no script; real chrome replaces the stand-ins).
 76. **/learn plans approved (user, 2026-11-28, "Approve, as proposed").** The /learn index stays undated for machines (its page-list entry, sitemap entry and CollectionPage record carry no date) while the page shows the newest article's true date. learn.css departures from the handoff: stand-in chrome and Variant B rules dropped; var(--font-jetbrains-mono) first in the font stack; .ln flex and .ln-main padding-bottom:80px dropped (SiteFrame gives the 80px gap); sticky top and scroll-margin-top 72px (44px top bar + the prototype's 28px gap). FAQ question ids use the handoff's slug rule, so they change if a question is reworded. Code blocks render plain (no shiki, no copy button).
+77. **Expo yields to the footer by rising above it (user, 2026-11-28/29).** User: "Keep it above the footer"; padding the footer was rejected ("Does pad make sense? That means editing the site container we made?" → no: it would change SiteFrame/the one shared footer). Expo spec desired #3 and undesired #2 updated and approved; body aligned by the strategist. The lift is measured live (scroll, resize, ResizeObserver on body), rAF-coalesced, no CSS transition. Known non-blocking notes from QA: on a fast jump to the bottom Expo trails the footer for 2–3 frames (~35–50 ms) before catching up; the Expo spec says the page sprite is 140px wide but it renders 80px below md (pre-existing, unchanged by this fix).
 
 ## Anti-regression invariants future build phases must hold
 
@@ -151,15 +153,19 @@ superseded design decisions are cut, not annotated.
 
 ## Where this cycle stopped (CRITICAL READING)
 
-No pipeline in flight; /learn shipped and closed.
+Expo footer fix QA-passed; waiting on the user to commit/push.
 
 ### What the next agent must do
 
-1. Ask the user which Backlog task to take next (restructure-aidemd-dev-landing-page p1; fix-brain-typography-drift-against-its-handoff and reconcile-the-landing-page-with-terminal-html p2 under #70 explain-before-fixing; ses-inbound-forwarding-for-security-aidemd-dev p2; site-wide-text-contrast-lighthouse-accessibility-100 p2).
-2. Founder review of the /learn copy: 19 [VERIFY] markers across the six pages remain open.
+1. With the user's go-ahead: commit the Expo fix as aidemd-dev <npm@aidemd.dev>, push main (deploys; also pushes 74c24cb), watch the Pages run, verify / at the bottom has clickable footer links.
+2. Move expo-mascot-covers-the-footer-links-on-the-landing-page to Done (user's call).
+3. Decide with the user whether the 2–3 frame trail and the 80px mobile sprite vs the spec's 140px need tasks (#70 explain-before-fixing applies to pre-existing drift).
+4. Founder review of 19 [VERIFY] markers in /learn copy.
+5. Next Backlog task.
 
 ### What's already done and validated
 
+- 2026-11-29: Expo footer-clearance fix built and QA-passed (#77).
 - 2026-11-28: /learn shipped — commit 3880702 pushed, Pages run 46233322101 succeeded, 7 live /learn routes verified; task moved to Done.
 - 2026-11-28: /learn Variant A QA PASS (no todo.aide); Playwright ≤0.003% at 1280/390 on all 7 routes; axe 0; Lighthouse desktop 100×4, mobile ≥98; ephemerals cleaned in 6 modules.
 
@@ -211,7 +217,6 @@ No pipeline in flight; /learn shipped and closed.
 
 - Open from the SEO/AEO cycle (deployed 2026-11-27, eef213d + 8b5aa3f, Pages run 46110374627): founder review of the six draft /learn pages ([VERIFY]/[NEEDS COLLECTION] markers); re-take 1440 visual goldens (approved); site-wide contrast task (Backlog p2); aligner pass on specs (brain spec over Brevity caps); aidemd-mcp observer fork review task. GitHub/npm metadata (#7) is another agent's aidemd-mcp task (github-npm-and-mcp-registry-discovery-metadata), not next work here.
 - Audit report of all 79 SEO/AEO practices with sources and conflicts (2026-11-26 explorer) — the source for #37; re-run the audit if a plan needs the per-item source.
-- Pipeline ephemerals left from earlier closed features: completed todo.aide in `src/components/Expo/` — retro needs promoting before maintainer cleanup.
 - Stale '33 routes' claims: the real docs tree has 46 docs (methodology 13, commands 14, agents 12, skills 7). The specs are fixed (#27); the code mentions remain: `src/app/docs/page.tsx:26`, `src/app/sitemap.ts:15`, `src/service/docsRegistry/renderMarkdown/index.ts:173`, `src/service/docsRegistry/getDocMeta/index.test.ts:36`; the registry test passes only because it uses fixtures.
 - Root spec Strategy nav/sections paragraph is ~123 words (cap ~80) and names `generateStaticParams`; llmsTxt example Methodology description says "nine-agent pipeline" (stale). Candidates for /aide:refactor --specs.
 - Observer UI follow-ups noticed (aidemd-mcp, not this site): skipped phases render like pending on Home; ended-by-user is not distinguished; the project Sessions tab prints the full project folder path.
@@ -249,6 +254,7 @@ No pipeline in flight; /learn shipped and closed.
 - Convention drift (architect 2026-11-28, not in scope): src/app/brain/_data/*.ts and src/app/privacy/constants.ts flat files; widespread inline style={{}} (Footer, docs/layout.tsx, SidebarShell); docs/layout.tsx JSDoc describes an old nav; tests/fixtures/*.spec.ts flat.
 - Convention drift (architect 2026-11-28, not in scope): src/app/learn/_components/{LearnArticle, LearnHeader, LearnBreadcrumb, LearnSection, LearnIndexList} repeat the parent folder name (playbook: the folder is the namespace).
 - FAQ anchors follow question text; copy records have no FAQ id field.
+- Convention drift (architect 2026-11-29, not in scope): src/types/expo.ts and src/data/expoTips.ts are flat files (should be <name>/index.ts).
 
 ## Process discipline (permanent)
 

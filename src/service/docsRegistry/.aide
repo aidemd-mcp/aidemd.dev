@@ -3,7 +3,7 @@ scope: src/service/docsRegistry
 alignment: unreviewed
 description: Turns every markdown doc across six content roots into a deterministically ordered build-time route registry with commit hashes, true dates and rendered HTML, and each doc's markdown body on request.
 intent: >
-  At build time, discover every markdown doc the @aidemd-mcp/server package
+  At build time, discover every markdown doc the @aidemd-mcp/aidemd package
   ships (methodology docs, commands, agents, skills, and the tool and hook
   references) with zero exclusions, and turn each into a citable route: a stable
   lowercase address, the commit that last touched it, its true first-published

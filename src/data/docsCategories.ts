@@ -21,10 +21,10 @@ import type { DocSection } from '@/types/docs';
  */
 export const SECTION_INDEX_META: Record<DocSection, { label: string; lede: string }> = {
   methodology: { label: 'Methodology', lede: 'the canonical AIDE methodology docs' },
-  commands:    { label: 'Commands',    lede: 'the slash commands shipped with @aidemd-mcp/server' },
+  commands:    { label: 'Commands',    lede: 'the slash commands shipped with @aidemd-mcp/aidemd' },
   agents:      { label: 'Agents',      lede: 'the specialized subagents the AIDE orchestrator delegates to' },
   skills:      { label: 'Skills',      lede: 'the Claude Code skills bundled with the package' },
-  tools:       { label: 'Tools',       lede: 'the MCP tools @aidemd-mcp/server exposes' },
+  tools:       { label: 'Tools',       lede: 'the MCP tools @aidemd-mcp/aidemd exposes' },
   hooks:       { label: 'Hooks',       lede: 'the Claude Code hook events AIDE listens to' },
 };
 export const DOCS_CATEGORIES: readonly {

@@ -6,7 +6,7 @@ import checkCopyRules from "@/data/learn/checkCopyRules";
 import listTextUnits from "@/data/learn/checkCopyRules/listTextUnits";
 import mcpServerForDevelopmentWorkflow from "./index";
 
-const INSTALL_LINE = "npx -y @aidemd-mcp/server@latest init";
+const INSTALL_LINE = "npx @aidemd-mcp/aidemd@latest init";
 const TOOLS_DIR = join(process.cwd(), ".aide", "reference", "tools");
 
 /** Every block of every section, in page order. */

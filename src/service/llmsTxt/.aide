@@ -4,7 +4,7 @@ alignment: unreviewed
 description: "Composes the site's two agent-facing documents from page data it is handed — a short llms.txt map of the docs, /learn and feature pages, and a full-text llms-full.txt."
 intent: >
   When an agent fetches aidemd.dev's llms.txt, it learns in seconds what AIDE,
-  the intent-driven methodology, and @aidemd-mcp/server are, why they matter
+  the intent-driven methodology, and @aidemd-mcp/aidemd are, why they matter
   to its own work, how to start, and where every docs section, the /learn
   pages, /observer and /brain live. When it needs the content itself,
   llms-full.txt hands it the text of every docs and /learn page in one fetch.
@@ -57,7 +57,7 @@ An index whose sections follow docs order, then Learn, then the site's tools, ev
 ```
 # AIDE — Autonomous Intent-Driven Engineering
 
-> The canonical home of the AIDE methodology and the @aidemd-mcp/server package — a short `.aide` intent spec lives next to the code it governs, and that spec is the contract every agent plans, builds, and QAs against.
+> The canonical home of the AIDE methodology and the @aidemd-mcp/aidemd package — a short `.aide` intent spec lives next to the code it governs, and that spec is the contract every agent plans, builds, and QAs against.
 
 [three short paragraphs: what AIDE is, why it governs this agent's work, how to start]
 

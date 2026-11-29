@@ -5,7 +5,7 @@ description: The /learn install quickstart for people searching 'mcp server for 
 intent: >
   This page answers people searching 'mcp server for development workflow'
   with an install quickstart. It opens with one paragraph on what
-  @aidemd-mcp/server is and what an MCP server adds to a development workflow,
+  @aidemd-mcp/aidemd is and what an MCP server adds to a development workflow,
   then gives the real install command with a copy button and says what that
   command sets up. It walks the first run of /aide, names the tools the server
   exposes with a link to the Tools docs, and lists only the clients the package
