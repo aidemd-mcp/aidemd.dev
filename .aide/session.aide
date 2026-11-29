@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: unify the site footer across every page, then a Claude Design handoff for the /learn index and article pages.
+  aidemd.dev: Claude Design handoff for the /learn index and article pages (footer unification shipped 2026-11-28).
 ---
 
 # AIDE SESSION
@@ -10,13 +10,13 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-28, footer cycle closed)
+## State summary (set 2026-11-28, handoff to next session)
 
-Footer work (task unify-the-site-footer-across-every-page, still In Progress on the board) is built, QA-passed in the browser and cleaned up; nothing committed or deployed yet — awaiting the user's go-ahead to commit, deploy and move the task. Pre-existing drift on / and /brain moved to two Backlog tasks (#70). The /learn design brief (design-handoff/learn/brief.md, untracked) awaits the user's review before it goes to Claude Design. The dev server runs on :3001 in the user's terminal tab (started at the user's request).
+Footer shipped and live (c608f44, Pages run 46216581571); task Done. This session is handing off. A newer @aidemd-mcp/server than 0.20.4 is published: the next session must upgrade to it before deploying any further change (user). The session-record commit from this handoff is local only, not pushed. The /learn design brief (design-handoff/learn/brief.md + content/, untracked) awaits the user's review. The dev server may still be running on :3001 in the user's terminal tab.
 
 ## Kanban
 
-- `unify-the-site-footer-across-every-page` (In Progress, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
+- `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
 - `design-handoff-for-the-learn-index-and-article-pages` (Backlog, p2 feature) — Claude Design handoff brief for the /learn index and six article pages, after the footer task
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
 - `fix-brain-typography-drift-against-its-handoff` (Backlog, p2 bug) — /brain and /brain/recipes line-height drift vs the handoff; no mobile handoff layout; explain-before-fixing rule (#70)
@@ -124,7 +124,7 @@ Footer work (task unify-the-site-footer-across-every-page, still In Progress on 
 57. **Cycle closed (2026-11-27).** QA + fix loop done; retro promoted to brain `process/retro/2026-11-27-aidemd-seo-aeo.md`; ephemerals cleaned in 20 modules. Still open: `src/app/learn/todo.aide` (dates appear after the first commit of src/data/learn) and `src/app/learn/spec-kit-alternatives/todo.aide` (AIDE row last-push 2026-11-26 vs as-of 2026-11-25 — awaiting founder review). Nothing committed yet. Later the same day: spec-kit AIDE date resolved (asOf 2026-11-26) and that module cleaned up.
 58. **Committed and closed (2026-11-27).** SEO/AEO committed as eef213d (402 files; sh.exe.stackdump left untracked). After the commit, the /learn pages render true dates (all six 2026-11-27T20:10:23-07:00 in byline, Article JSON-LD, sitemap; feed now 73 entries incl. 6 /learn). test:seo 149/149; 358 targeted tests. The last open todo closed and the src/app/learn ephemerals (plan, brief, todo) were cleaned up — no per-module ephemerals remain from this cycle. Not pushed or deployed.
 59. **Deploy not held for GitHub/npm metadata (user, 2026-11-27).** The site deploys independently of aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata; repo and package names are unchanged so every site link stays valid. #7 no longer counts as remaining work on aidemd-dev-hooks-observer-docs-and-seo-aeo.
-60. **Commit identity (user, 2026-11-27; mirrors aidemd-mcp decision #106).** The user's personal GitHub account must not be named on new commits in this repo. This checkout's repo-local git config sets `user.name aidemd`, `user.email npm@aidemd.dev` (set 2026-11-27, replacing a repo-local bwz3rbot identity; global config still bwz3rbot, untouched; a fresh clone needs it set again). The `Co-Authored-By: Claude` trailer stays. An email matching no GitHub account shows as the plain name 'aidemd'. Past commits (59 authored by bwz3rbot) are left as they are — history is not rewritten. Pushes still go through the user's own GitHub credentials.
+60. **Commit identity (user, 2026-11-27; updated 2026-11-28).** The user's personal GitHub account must not be named on new commits in this repo. New commits are authored as aidemd-dev <npm@aidemd.dev>: aidemd-dev is a real GitHub user account belonging to the aidemd-mcp org (user, 2026-11-28), set in this checkout's repo-local git config (global config stays bwz3rbot, untouched; a fresh clone needs it set again). GitHub credits these commits to the aidemd-dev account (verified on c608f44). The `Co-Authored-By: Claude` trailer stays. Commits before 71dda2c were authored as `aidemd` or bwz3rbot and are left as they are — history is not rewritten. Pushes still go through the user's own GitHub credentials.
 61. **Footer audit (2026-11-28, explorer, read-only).** No shared footer layout. Root layout renders no footer. Three footer components: site `Footer` (src/app/_components/Footer — © 2026 Lowmeadow LLC · ● canonical; install, github ↗, discord ↗, learn, privacy; used by /, /privacy, /observer, /learn/*, 404), `DocsFooter` (src/app/docs/_components/DocsFooter — no learn link; rendered inside the 1000px content column by docs/page.tsx, docs/[section]/page.tsx and DocsTemplate), `BrainFooter` (src/app/brain/_components/BrainFooter — '● brain plugin interface'; github ↗, npm ↗, discuss; rendered by brain/layout.tsx), plus /brain's `WalkthroughFooter` page-end block (two FooterCards 'the spec'/'the source' + a duplicate link row). Home renders Footer inside its max-width main; only not-found.tsx pins the footer to the viewport bottom (min-h-screen flex-col + main flex-1). Gaps above footer: / 40px, /privacy 40px, /observer 0 (.close flush), /learn 80px, /docs 80px. Docs sidebar: SidebarShell sticky top 44 height calc(100vh - 44px) overflow-y auto. Visual goldens affected: tests/visual/home.png, docs-index.png, docs-aide-spec.png (no goldens for /brain, /observer, /learn, /privacy, 404).
 62. **Docs footer: full width below (user, 2026-11-28) — SUPERSEDED by #68.** One full-width site footer below the docs sidebar+content row; the sidebar stays sticky in its own scroll area and scrolls away naturally when the footer comes into view.
 63. **/brain: site footer, keep cards (user, 2026-11-28).** The brain-only footer is replaced by the shared site footer on /brain and /brain/recipes; the 'the spec'/'the source' cards stay as page content ('the spec' is the required /docs/brain-aide cross-link) and their duplicate link row is dropped. A deliberate departure from the /brain handoff.
@@ -141,17 +141,18 @@ Footer work (task unify-the-site-footer-across-every-page, still In Progress on 
 - **Never hand-edit AIDE-owned site files** — `.aide/docs/` and `.claude/*` are written only by aide tools via `/aide:upgrade`.
 - **No invented page copy** — architect and orchestrator never author user-facing wording for /observer; it is derived from brain research and stated as such in the brief.
 - **No per-file git process:** version-history facts come from the one-per-build history read (#46).
-- New commits are authored as aidemd <npm@aidemd.dev> (repo-local config); never commit as the personal account or change the global git config.
+- New commits are authored as aidemd-dev <npm@aidemd.dev> (repo-local config, the org's aidemd-dev GitHub account); never commit as the personal account or change the global git config.
 
 ## Where this cycle stopped (CRITICAL READING)
 
-Footer cycle closed (built, QA-passed, cleaned up); awaiting the user's go-ahead to commit and deploy.
+Session handed off after the footer shipped; next session starts with the AIDE server upgrade.
 
 ### What the next agent must do
 
-1. On the user's word: commit the footer work (and design-handoff/learn/), push main (deploy = push; watch the Pages run and verify live routes), then move unify-the-site-footer-across-every-page to Done (or In Review) through the kanban skill. Never run next build while the dev server on :3001 is up.
-2. /learn design handoff (design-handoff-for-the-learn-index-and-article-pages, Backlog): the user reviews design-handoff/learn/brief.md and takes it to Claude Design; when it returns, realign src/app/learn/.aide with the user (#69) and implement with the design-handoff skill.
-3. The two drift tasks wait in Backlog under #70.
+1. Run /aide; at boot take the server upgrade (aide_info `behind`) to the newly published @aidemd-mcp/server, then /aide:upgrade for project files, restarting the session as the boot directs. No deploy (push to main) before this upgrade is done (user, 2026-11-28).
+2. Push the local session-record commit only after the upgrade (a push deploys).
+3. /learn design handoff (design-handoff-for-the-learn-index-and-article-pages, Backlog): the user reviews design-handoff/learn/brief.md (and content/), then takes it to Claude Design; commit the brief when the user is happy. When the handoff returns, realign src/app/learn/.aide with the user (#69), then implement with the design-handoff skill.
+4. The two drift tasks wait in Backlog under #70 (explain the problem and diff first).
 
 ### What's already done and validated
 
@@ -193,6 +194,7 @@ Footer cycle closed (built, QA-passed, cleaned up); awaiting the user's go-ahead
 - 2026-11-28: footer code-level QA PASS (0 defects; siteFooter 105 then 106 cases); docs-prefixed 404 test added (test:seo 255); /learn design brief written (#69).
 - 2026-11-28: footer cycle — QA Playwright pass clean for the footer; retro at process/retro/2026-11-28-aidemd-site-footer.md; ephemerals cleaned in .aide, src/app/brain, src/app/learn, src/app/observer.
 - 2026-11-28: footer QA Playwright pass detail (dev server :3001): footer, 80px gap and removed /brain link row clean in the browser; docs sidebar fully in view at page bottom with the footer under the article at x=280; /learn and /privacy footer at viewport bottom; /brain one footer; /observer 0.000% vs Variant A once sanctioned copy departures are applied to the prototype side. Maintainer cleanup: plans completed; root and brain todo.aide abandoned, their open items moved to the board (#70).
+- 2026-11-28: footer committed c608f44, pushed, Pages run 46216581571 succeeded, live routes verified (one footer with the learn link on every checked route incl. a /docs/ 404); task moved to Done.
 
 ### What's left after the current cycle
 
@@ -239,6 +241,7 @@ Footer cycle closed (built, QA-passed, cleaned up); awaiting the user's go-ahead
 
 - Deploy = push to main (GitHub Pages workflow). "Fix and deploy" means commit, push, watch the run, and verify live routes — do not stop at "uncommitted" and ask.
 - The orchestrator may start/stop the dev server in the user's terminal tab when the user asks; never run `next build` while it is up.
+- Before deploying, the project's AIDE server must be on the latest published version when the user says so; take the boot upgrade first (user, 2026-11-28).
 
 ## Open questions
 
