@@ -28,6 +28,7 @@ export default function listSlots(copy: LearnCopy): Slot[] {
   const slots: Slot[] = [
     { where: "title", value: copy.title },
     { where: "description", value: copy.description },
+    { where: "crumb", value: copy.crumb },
     { where: "h1", value: copy.h1 },
     { where: "answer", value: copy.answer },
   ];

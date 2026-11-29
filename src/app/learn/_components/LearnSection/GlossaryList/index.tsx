@@ -6,17 +6,24 @@ interface GlossaryListProps {
 }
 
 /**
- * A glossary as a plain list so the docs prose styles apply. Each item's `id`
- * is the stable anchor from the record, not derived from the term text.
+ * A glossary as a definition list: the term is a link to its own id in a `dt`,
+ * the definition is the `dd`, and no colon is rendered. Each entry's `id` is the
+ * stable anchor from the record, not derived from the term text; the
+ * DefinedTerm records read the same items.
  */
 export default function GlossaryList({ terms }: GlossaryListProps) {
   return (
-    <ul>
+    <dl className="ln-gloss">
       {terms.map((term) => (
-        <li key={term.id} id={term.id}>
-          <strong>{term.term}</strong>: <RichTextRuns text={term.definition} />
-        </li>
+        <div key={term.id} id={term.id}>
+          <dt>
+            <a href={"#" + term.id}>{term.term}</a>
+          </dt>
+          <dd>
+            <RichTextRuns text={term.definition} />
+          </dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }

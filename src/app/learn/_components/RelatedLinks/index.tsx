@@ -1,29 +1,37 @@
-import Link from "next/link";
 import templateLabels from "@/data/learn/templateLabels";
 import type { RelatedLink } from "@/types/learn";
+import AnchoredHeading from "../shared/AnchoredHeading";
+import SiteLink from "../shared/SiteLink";
+import formatLinkPath from "./formatLinkPath";
 
 interface RelatedLinksProps {
   links: RelatedLink[];
 }
 
-/** The page's related list: internal hrefs through next/link, external ones as plain anchors. */
+/**
+ * The page's Related section: an anchored heading and one card per link, in
+ * the record's order, each showing the label and its path. Internal and
+ * external hrefs both go through SiteLink.
+ */
 export default function RelatedLinks({ links }: RelatedLinksProps) {
   return (
-    <nav aria-labelledby={templateLabels.relatedId}>
-      <h2 id={templateLabels.relatedId}>{templateLabels.relatedHeading}</h2>
-      <ul>
+    <section
+      className="ln-sec ln-related"
+      aria-labelledby={templateLabels.relatedId}
+    >
+      <AnchoredHeading level={2} id={templateLabels.relatedId}>
+        {templateLabels.relatedHeading}
+      </AnchoredHeading>
+      <ul className="ln-rel">
         {links.map((link) => (
           <li key={link.href}>
-            {link.href.startsWith("/") ? (
-              <Link href={link.href}>{link.label}</Link>
-            ) : (
-              <a href={link.href} rel="noopener">
-                {link.label}
-              </a>
-            )}
+            <SiteLink href={link.href}>
+              <span className="t">{link.label}</span>
+              <span className="u">{formatLinkPath(link.href)}</span>
+            </SiteLink>
           </li>
         ))}
       </ul>
-    </nav>
+    </section>
   );
 }

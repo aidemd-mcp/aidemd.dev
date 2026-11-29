@@ -14,6 +14,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
   description:
     "Install the @aidemd-mcp/server MCP server with one command, run /aide for the first time, and see the tools it exposes to your AI coding agent.",
   h1: "MCP server for development workflow: install and first run",
+  crumb: "MCP server for development workflow",
   answer: [
     {
       kind: "text",

@@ -23,6 +23,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
   description:
     "How an intent-driven AIDE pipeline runs spec, research, synthesize, plan, build, QA and fix as Claude Code subagents that hand off through files.",
   h1: "Claude Code subagents pipeline: from spec to QA",
+  crumb: "Claude Code subagents pipeline",
   answer: [
     text(
       "A Claude Code subagents pipeline is a chain of separate agents, each started with fresh context to do one stage of the work and to hand its result to the next through files rather than chat memory. In intent-driven AIDE the stages are spec, research, synthesize, plan, build, QA and fix. This page walks each stage, the agent behind it and what it hands on.",

@@ -12,6 +12,7 @@ function makeCopy(overrides: Partial<LearnCopy> = {}): LearnCopy {
     title: 'Intent-driven engineering',
     description: 'Description.',
     h1: 'What is intent-driven engineering?',
+    crumb: 'intent-driven engineering',
     answer: [
       { kind: 'text', text: 'It starts from ' },
       { kind: 'link', text: 'intent', href: '/docs/intent/' },

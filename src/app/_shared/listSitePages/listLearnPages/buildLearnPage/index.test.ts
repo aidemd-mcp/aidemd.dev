@@ -60,13 +60,13 @@ describe('buildLearnPage', () => {
     expect(() => buildLearnPage(entry)).toThrow(failure);
   });
 
-  it('ends the breadcrumb at the record h1 and this page', () => {
+  it("ends the breadcrumb at the record's crumb and this page",() => {
     mockResolveGitDates.mockReturnValue({});
     const page = buildLearnPage(entry);
     expect(page.breadcrumb).toEqual([
       { name: templateLabels.breadcrumbHome, urlPath: '/' },
       { name: templateLabels.breadcrumbLearn, urlPath: '/learn/' },
-      { name: copyBySlug[entry.slug].h1, urlPath: entry.urlPath },
+      { name: copyBySlug[entry.slug].crumb, urlPath: entry.urlPath },
     ]);
   });
 });

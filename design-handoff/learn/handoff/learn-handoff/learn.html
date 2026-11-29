@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>/learn — variants · AIDEMD.DEV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0b08; }
+  body { font-family: 'JetBrains Mono', monospace; }
+  * { box-sizing: border-box; }
+</style>
+<link rel="stylesheet" href="learn.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="learn-content.jsx"></script>
+<script type="text/babel" src="learn-shared.jsx"></script>
+<script type="text/babel" src="learn-variant-rail.jsx"></script>
+<script type="text/babel" src="learn-variant-column.jsx"></script>
+
+<script type="text/babel">
+// Canvas only. Artboard heights are each page's measured full height at that width.
+// The dashed amber outlines mark the existing site top bar and footer, drawn as stand-ins.
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="learn-index" title="/learn index — A and B · 1280 and 390" subtitle="The index lists the six articles in research order. A: numbered rows. B: a grid of cards. Same header in both: breadcrumb, H1, answer, date line.">
+        <DCArtboard id="a-index-1280" label="A · index · 1280" width={1280} height={1842}><LearnRailIndex /></DCArtboard>
+        <DCArtboard id="b-index-1280" label="B · index · 1280" width={1280} height={1738}><LearnColumnIndex /></DCArtboard>
+        <DCArtboard id="a-index-390" label="A · index · 390" width={390} height={3108}><LearnRailIndex /></DCArtboard>
+        <DCArtboard id="b-index-390" label="B · index · 390" width={390} height={3471}><LearnColumnIndex /></DCArtboard>
+      </DCSection>
+      <DCSection id="learn-a-1280" title="A · docs rail — articles · 1280 (recommended)" subtitle="Answer first in the main column; the /learn set and the page contents in a sticky left rail that comes after the article in the HTML.">
+        <DCArtboard id="a-intent-driven-engineering-1280" label="A · 01 intent-driven engineering" width={1280} height={4944}><LearnRailArticle slug="intent-driven-engineering" /></DCArtboard>
+        <DCArtboard id="a-spec-driven-vs-intent-driven-development-1280" label="A · 02 spec-driven vs intent-driven" width={1280} height={4357}><LearnRailArticle slug="spec-driven-vs-intent-driven-development" /></DCArtboard>
+        <DCArtboard id="a-spec-kit-alternatives-1280" label="A · 03 spec-kit alternatives" width={1280} height={4233}><LearnRailArticle slug="spec-kit-alternatives" /></DCArtboard>
+        <DCArtboard id="a-claude-code-subagents-pipeline-1280" label="A · 04 subagents pipeline" width={1280} height={5871}><LearnRailArticle slug="claude-code-subagents-pipeline" /></DCArtboard>
+        <DCArtboard id="a-mcp-server-for-development-workflow-1280" label="A · 05 MCP server" width={1280} height={3600}><LearnRailArticle slug="mcp-server-for-development-workflow" /></DCArtboard>
+        <DCArtboard id="a-open-source-agentic-sdlc-framework-1280" label="A · 06 agentic SDLC framework" width={1280} height={4754}><LearnRailArticle slug="open-source-agentic-sdlc-framework" /></DCArtboard>
+      </DCSection>
+      <DCSection id="learn-a-390" title="A · docs rail — articles · 390" subtitle="≤ 1000px the rail drops below the article and the contents list is hidden. Tables scroll sideways inside their own frame with the first column pinned.">
+        <DCArtboard id="a-intent-driven-engineering-390" label="A · 01 intent-driven engineering" width={390} height={7757}><LearnRailArticle slug="intent-driven-engineering" /></DCArtboard>
+        <DCArtboard id="a-spec-driven-vs-intent-driven-development-390" label="A · 02 spec-driven vs intent-driven" width={390} height={6742}><LearnRailArticle slug="spec-driven-vs-intent-driven-development" /></DCArtboard>
+        <DCArtboard id="a-spec-kit-alternatives-390" label="A · 03 spec-kit alternatives" width={390} height={6085}><LearnRailArticle slug="spec-kit-alternatives" /></DCArtboard>
+        <DCArtboard id="a-claude-code-subagents-pipeline-390" label="A · 04 subagents pipeline" width={390} height={9667}><LearnRailArticle slug="claude-code-subagents-pipeline" /></DCArtboard>
+        <DCArtboard id="a-mcp-server-for-development-workflow-390" label="A · 05 MCP server" width={390} height={5611}><LearnRailArticle slug="mcp-server-for-development-workflow" /></DCArtboard>
+        <DCArtboard id="a-open-source-agentic-sdlc-framework-390" label="A · 06 agentic SDLC framework" width={390} height={7496}><LearnRailArticle slug="open-source-agentic-sdlc-framework" /></DCArtboard>
+      </DCSection>
+      <DCSection id="learn-b-1280" title="B · single column — articles · 1280" subtitle="Answer in a card, a numbered contents list, one 680px column; comparison tables break out to 1080px. The /learn set closes the page.">
+        <DCArtboard id="b-intent-driven-engineering-1280" label="B · 01 intent-driven engineering" width={1280} height={5670}><LearnColumnArticle slug="intent-driven-engineering" /></DCArtboard>
+        <DCArtboard id="b-spec-driven-vs-intent-driven-development-1280" label="B · 02 spec-driven vs intent-driven" width={1280} height={4917}><LearnColumnArticle slug="spec-driven-vs-intent-driven-development" /></DCArtboard>
+        <DCArtboard id="b-spec-kit-alternatives-1280" label="B · 03 spec-kit alternatives" width={1280} height={4512}><LearnColumnArticle slug="spec-kit-alternatives" /></DCArtboard>
+        <DCArtboard id="b-claude-code-subagents-pipeline-1280" label="B · 04 subagents pipeline" width={1280} height={6690}><LearnColumnArticle slug="claude-code-subagents-pipeline" /></DCArtboard>
+        <DCArtboard id="b-mcp-server-for-development-workflow-1280" label="B · 05 MCP server" width={1280} height={4298}><LearnColumnArticle slug="mcp-server-for-development-workflow" /></DCArtboard>
+        <DCArtboard id="b-open-source-agentic-sdlc-framework-1280" label="B · 06 agentic SDLC framework" width={1280} height={5422}><LearnColumnArticle slug="open-source-agentic-sdlc-framework" /></DCArtboard>
+      </DCSection>
+      <DCSection id="learn-b-390" title="B · single column — articles · 390" subtitle="Same order as desktop.">
+        <DCArtboard id="b-intent-driven-engineering-390" label="B · 01 intent-driven engineering" width={390} height={8414}><LearnColumnArticle slug="intent-driven-engineering" /></DCArtboard>
+        <DCArtboard id="b-spec-driven-vs-intent-driven-development-390" label="B · 02 spec-driven vs intent-driven" width={390} height={7312}><LearnColumnArticle slug="spec-driven-vs-intent-driven-development" /></DCArtboard>
+        <DCArtboard id="b-spec-kit-alternatives-390" label="B · 03 spec-kit alternatives" width={390} height={6620}><LearnColumnArticle slug="spec-kit-alternatives" /></DCArtboard>
+        <DCArtboard id="b-claude-code-subagents-pipeline-390" label="B · 04 subagents pipeline" width={390} height={10394}><LearnColumnArticle slug="claude-code-subagents-pipeline" /></DCArtboard>
+        <DCArtboard id="b-mcp-server-for-development-workflow-390" label="B · 05 MCP server" width={390} height={6155}><LearnColumnArticle slug="mcp-server-for-development-workflow" /></DCArtboard>
+        <DCArtboard id="b-open-source-agentic-sdlc-framework-390" label="B · 06 agentic SDLC framework" width={390} height={8036}><LearnColumnArticle slug="open-source-agentic-sdlc-framework" /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

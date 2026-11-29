@@ -1,5 +1,3 @@
-import CodeBlock from "@/components/CodeBlock";
-import getHighlighter from "@/lib/shiki";
 import type { LearnBlock as LearnBlockRecord } from "@/types/learn";
 import RichTextRuns from "../../shared/RichTextRuns";
 import GlossaryList from "../GlossaryList";
@@ -9,11 +7,11 @@ interface LearnBlockProps {
 }
 
 /**
- * One content block of a section. Async only so a code block can await the
- * shared highlighter and render with the same `aide-theme` and CodeBlock as
- * docs code; every other kind is synchronous.
+ * One content block of a section. Synchronous: there is no highlighter, because
+ * the handoff code block is plain text (the `$ ` prompt is CSS) and a copy
+ * button would need script, which /learn does not ship.
  */
-export default async function LearnBlock({ block }: LearnBlockProps) {
+export default function LearnBlock({ block }: LearnBlockProps) {
   switch (block.kind) {
     case "paragraph":
       return (
@@ -23,7 +21,7 @@ export default async function LearnBlock({ block }: LearnBlockProps) {
       );
     case "list":
       return (
-        <ul>
+        <ul className="ln-ul">
           {block.items.map((item, index) => (
             <li key={index}>
               <RichTextRuns text={item} />
@@ -31,14 +29,15 @@ export default async function LearnBlock({ block }: LearnBlockProps) {
           ))}
         </ul>
       );
-    case "code": {
-      const highlighter = await getHighlighter();
-      const html = highlighter.codeToHtml(block.code, {
-        lang: block.lang,
-        theme: "aide-theme",
-      });
-      return <CodeBlock html={html} code={block.code} label={block.lang} />;
-    }
+    case "code":
+      return (
+        <div className="ln-code">
+          <div className="ln-code-h">{block.lang}</div>
+          <pre tabIndex={0}>
+            <code>{block.code}</code>
+          </pre>
+        </div>
+      );
     case "glossary":
       return <GlossaryList terms={block.terms} />;
   }

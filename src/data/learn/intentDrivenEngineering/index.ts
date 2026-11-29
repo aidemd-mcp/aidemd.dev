@@ -16,6 +16,7 @@ const intentDrivenEngineering: LearnCopy = {
   description:
     "Intent-driven engineering makes a short written intent the contract that planning, building and QA work from. Definition, glossary, criticism and FAQ.",
   h1: "What is intent-driven engineering?",
+  crumb: "intent-driven engineering",
   answer: [
     {
       kind: "text",

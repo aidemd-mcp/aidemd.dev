@@ -13,16 +13,19 @@ interface LearnBylineProps {
  */
 export default function LearnByline({ modified }: LearnBylineProps) {
   const date = modified?.slice(0, 10);
+  if (!date) {
+    return (
+      <p className="ln-meta">
+        <span className="by">{siteIdentity.name}</span>
+      </p>
+    );
+  }
+
   return (
-    <div className="mb-[28px] text-[12px] text-[color:var(--color-dim-text)]">
-      {date ? (
-        <>
-          {templateLabels.updatedLabel} <time dateTime={date}>{date}</time>
-          {` · ${siteIdentity.name}`}
-        </>
-      ) : (
-        siteIdentity.name
-      )}
-    </div>
+    <p className="ln-meta">
+      {templateLabels.updatedLabel} <time dateTime={date}>{date}</time>
+      {" · "}
+      <span className="by">{siteIdentity.name}</span>
+    </p>
   );
 }

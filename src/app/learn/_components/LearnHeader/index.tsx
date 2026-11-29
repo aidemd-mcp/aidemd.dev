@@ -14,9 +14,9 @@ interface LearnHeaderProps {
  */
 export default function LearnHeader({ h1, answer, modified }: LearnHeaderProps) {
   return (
-    <header>
-      <h1>{h1}</h1>
-      <p>
+    <header className="ln-head">
+      <h1 className="ln-h1">{h1}</h1>
+      <p className="ln-answer">
         <RichTextRuns text={answer} />
       </p>
       <LearnByline modified={modified} />

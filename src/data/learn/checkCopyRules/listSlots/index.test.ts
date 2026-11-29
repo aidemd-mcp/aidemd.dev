@@ -9,6 +9,7 @@ function makeCopy(overrides: Partial<LearnCopy> = {}): LearnCopy {
     title: "Title",
     description: "Description",
     h1: "Heading one",
+    crumb: "intent-driven engineering",
     answer: [{ kind: "link", text: "Answer", href: "/docs/" }],
     sections: [
       {
@@ -32,6 +33,14 @@ describe("listSlots", () => {
     expect(slots.find((slot) => slot.where === "answer")?.value).toEqual([
       { kind: "link", text: "Answer", href: "/docs/" },
     ]);
+  });
+
+  it("lists the breadcrumb name once, between the description and the H1", () => {
+    const slots = listSlots(makeCopy());
+    const wheres = slots.map((slot) => slot.where);
+    expect(wheres.filter((where) => where === "crumb")).toHaveLength(1);
+    expect(wheres.slice(0, 4)).toEqual(["title", "description", "crumb", "h1"]);
+    expect(slots.find((slot) => slot.where === "crumb")?.value).toBe("intent-driven engineering");
   });
 
   it("numbers blocks by position so a code block shifts later labels but is not a slot", () => {

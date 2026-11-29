@@ -17,6 +17,7 @@ const specKitAlternatives: LearnCopy = {
   description:
     "Spec-kit alternatives compared: spec-kit, OpenSpec, BMAD-METHOD, superpowers, Kiro, Tessl, Agent OS, Task Master and intent-driven AIDE.",
   h1: "Spec-kit alternatives: nine spec-driven development tools compared",
+  crumb: "spec-kit alternatives",
   answer: [
     {
       kind: "text",

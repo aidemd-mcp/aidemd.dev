@@ -61,6 +61,8 @@ export type LearnCopy = {
   title: string;
   description: string;
   h1: string;
+  /** The page's name in its visible breadcrumb, its BreadcrumbList record and the /learn rail set (lower case except proper names, per the /learn handoff's list). */
+  crumb: string;
   answer: RichText;
   sections: LearnSection[];
   comparison?: ComparisonTable;
@@ -68,14 +70,20 @@ export type LearnCopy = {
   related: RelatedLink[];
 };
 
-/** One roster entry; `sourcePath` is the repo-relative path of the page's copy module, whose git dates are the page's dates. */
-export type LearnRosterEntry = Pick<LearnCopy, 'slug' | 'title' | 'description'> & {
+/**
+ * One roster entry; `sourcePath` is the repo-relative path of the page's copy module, whose git dates are the page's dates.
+ * The index row title is `h1`; the rail and breadcrumb name is `crumb`.
+ */
+export type LearnRosterEntry = Pick<LearnCopy, 'slug' | 'title' | 'description' | 'h1' | 'crumb'> & {
   urlPath: `/learn/${LearnSlug}/`;
   sourcePath: string;
 };
 
-/** The /learn index page's words. */
-export type LearnIndexCopy = Pick<LearnCopy, 'status' | 'title' | 'description' | 'h1' | 'answer'>;
+/** The /learn index page's words; `related` is the index's Related list. */
+export type LearnIndexCopy = Pick<
+  LearnCopy,
+  'status' | 'title' | 'description' | 'h1' | 'answer' | 'related'
+>;
 
 /** The fixed words and ids every /learn page and its markdown copy share. */
 export type LearnTemplateLabels = {
@@ -87,6 +95,8 @@ export type LearnTemplateLabels = {
   updatedLabel: string;
   breadcrumbHome: string;
   breadcrumbLearn: string;
+  /** The heading of the article rail's contents list. */
+  contentsLabel: string;
 };
 
 /** One visible string of a copy record and where it sits, for the copy-rules check. */

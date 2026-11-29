@@ -9,6 +9,7 @@ function makeCopy(overrides: Partial<LearnCopy> = {}): LearnCopy {
     title: "Title",
     description: "Description",
     h1: "Heading one",
+    crumb: "crumb one",
     answer: [{ kind: "text", text: "Answer " }, { kind: "link", text: "linked", href: "/docs/" }, { kind: "text", text: "." }],
     sections: [
       {
@@ -46,6 +47,7 @@ describe("listTextUnits", () => {
     expect(listTextUnits(makeCopy())).toEqual([
       { where: "title", text: "Title" },
       { where: "description", text: "Description" },
+      { where: "crumb", text: "crumb one" },
       { where: "h1", text: "Heading one" },
       { where: "answer", text: "Answer linked." },
       { where: "section:first:heading", text: "First heading" },

@@ -16,6 +16,7 @@ const openSourceAgenticSdlcFramework: LearnCopy = {
   description:
     "Intent-driven AIDE (aidemd) is an MIT-licensed open source agentic SDLC framework. See which pipeline stage covers each lifecycle phase, from requirements on.",
   h1: "An open source agentic SDLC framework: intent-driven AIDE",
+  crumb: "open source agentic SDLC framework",
   answer: [
     {
       kind: "text",

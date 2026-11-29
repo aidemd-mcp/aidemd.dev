@@ -47,10 +47,25 @@ describe("learnRoster", () => {
     expect(new Set(learnRoster.map((entry) => entry.slug)).size).toBe(6);
   });
 
-  it.each(learnRoster.map((entry) => [entry.slug, entry] as const))("%s reads its title and description from its record", (slug, entry) => {
+  it.each(learnRoster.map((entry) => [entry.slug, entry] as const))("%s reads its title, description, h1 and crumb from its record", (slug, entry) => {
     expect(entry.title).toBe(copyBySlug[slug].title);
     expect(entry.description).toBe(copyBySlug[slug].description);
+    expect(entry.h1).toBe(copyBySlug[slug].h1);
+    expect(entry.crumb).toBe(copyBySlug[slug].crumb);
     expect(entry.urlPath).toBe(`/learn/${slug}/`);
+  });
+});
+
+describe("breadcrumb names", () => {
+  it.each<[LearnSlug, string]>([
+    ["intent-driven-engineering", "intent-driven engineering"],
+    ["spec-driven-vs-intent-driven-development", "spec-driven vs intent-driven development"],
+    ["spec-kit-alternatives", "spec-kit alternatives"],
+    ["claude-code-subagents-pipeline", "Claude Code subagents pipeline"],
+    ["mcp-server-for-development-workflow", "MCP server for development workflow"],
+    ["open-source-agentic-sdlc-framework", "open source agentic SDLC framework"],
+  ])("%s carries the crumb %j", (slug, crumb) => {
+    expect(copyBySlug[slug].crumb).toBe(crumb);
   });
 });
 
@@ -85,9 +100,16 @@ describe("learnIndex", () => {
     expect(learnIndex.status).toBe("draft");
   });
 
+  it("holds the two index Related links", () => {
+    expect(learnIndex.related).toEqual([
+      { label: "Intent-driven methodology docs", href: "/docs/methodology/" },
+      { label: "aidemd docs", href: "/docs/" },
+    ]);
+  });
+
   it("passes the answer-length, AIDE-pairing, single-line-meta and no-person checks", () => {
-    const fixture: LearnCopy = { ...learnIndex, slug: "intent-driven-engineering", sections: [], related: [] };
-    const messages = checkCopyRules(fixture).filter((message) => / (title|description|h1|answer):/.test(message));
+    const fixture: LearnCopy = { ...learnIndex, slug: "intent-driven-engineering", crumb: "learn", sections: [] };
+    const messages = checkCopyRules(fixture).filter((message) => / (title|description|h1|answer|related):/.test(message));
     expect(messages).toEqual([]);
   });
 });

@@ -15,6 +15,7 @@ const templateLabels = {
   updatedLabel: "Updated",
   breadcrumbHome: "home",
   breadcrumbLearn: "learn",
+  contentsLabel: "contents",
 } as const satisfies LearnTemplateLabels;
 
 export default templateLabels;

@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: Claude Design handoff for the /learn index and article pages (footer unification shipped 2026-11-28).
+  aidemd.dev: implement Variant A (Docs rail) of the /learn design handoff for the /learn index and six article pages.
 ---
 
 # AIDE SESSION
@@ -10,14 +10,14 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-28, /learn handoff received)
+## State summary (set 2026-11-28, /learn pipeline complete, uncommitted)
 
-Footer shipped (c608f44), task Done. The /learn design handoff is back from Claude Design and extracted at design-handoff/learn/handoff/learn-handoff/ (untracked, read-only): two variants, A Docs rail (recommended) and B Single column (#71); the user chose Variant A, Docs rail (#72). A newer @aidemd-mcp/server than 0.20.4 is published: upgrade before any deploy (user). The local session commit c1293a3 is not pushed.
+Task design-handoff-for-the-learn-index-and-article-pages In Progress. /learn Variant A built and QA-passed with no todo.aide: all 17 desired / 6 undesired outcomes of src/app/learn/.aide verified; Playwright pass ≤0.003% mismatch on all 7 /learn routes at 1280 and 390 vs static-preview/a-*.html (site chrome excluded; index row lines neutralised as an approved departure); axe 0 violations (7 pages × 2 widths); Lighthouse desktop 100×4 on all 7, mobile performance 98–100, others 100; tsc clean; vitest 1227/1227; test:seo 319/319. Live side was the static export (out/) served on :4321 (user choice; dev server :3001 was down). Ephemerals cleaned (plans in .aide, src/data/learn, src/service/structuredData, scripts/publishSiteFiles, src/app/_shared/listSitePages; plan + brief in src/app/learn); no retro to promote. Nothing committed: the implementation, the realigned specs, design-handoff/learn/ and the AIDE upgrade files (.aide/docs/changelog.md, .aide/versions.json) are uncommitted; local commits c1293a3 and b4444b6 are unpushed (a push deploys).
 
 ## Kanban
 
 - `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
-- `design-handoff-for-the-learn-index-and-article-pages` (Backlog, p2 feature) — Claude Design handoff brief for the /learn index and six article pages, after the footer task
+- `design-handoff-for-the-learn-index-and-article-pages` (In Progress, p2 feature) — implement Variant A of the /learn handoff.
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
 - `fix-brain-typography-drift-against-its-handoff` (Backlog, p2 bug) — /brain and /brain/recipes line-height drift vs the handoff; no mobile handoff layout; explain-before-fixing rule (#70)
 - `aidemd-dev-hooks-observer-docs-and-seo-aeo` (Done) — hooks docs + /observer (3384fed) and SEO/AEO (eef213d, 8b5aa3f) shipped and deployed 2026-11-27; moved to Done 2026-11-27 (user approved). GitHub/npm metadata (#7) tracked separately on aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata.
@@ -137,6 +137,10 @@ Footer shipped (c608f44), task Done. The /learn design handoff is back from Clau
 70. **Pre-existing drift goes to the board; explain before fixing (user, 2026-11-28).** Drift found mid-pipeline that the feature did not cause becomes a board task, not a fix-loop item. When such a task is worked, the agent first explains the actual problem and shows the diff; the user decides whether it matters before any fix. Tasks: `reconcile-the-landing-page-with-terminal-html`, `fix-brain-typography-drift-against-its-handoff`. User (verbatim): "Yeah, create board tasks. I want you to make sure that okay. Once we work on the task, before you actually do it, I need the agent to explain what the actual problem is, what's the diff, and I'm going to decide if I even care, okay? We need to move on." Drift found by the footer QA Playwright pass (dev server :3001): / vs Terminal.html 4.466% at 1440 / 8.239% at 375 (spec-gap: root outcome 1 still names Terminal.html); /brain 4.36–4.45% and /brain/recipes 5.73–5.86% (inherited line-height 1.5 vs handoff normal; the "WHY THE STOP" note lost margin/padding); the /brain handoff has no mobile layout. Both tasks open with the explain-before-fixing rule.
 71. **/learn handoff received (2026-11-28), Variant A chosen (#72).** Design widths 1280 and 390; breakpoints 1000 and 640. Variant A "Docs rail" (designer's recommendation): main column breadcrumb → H1 → answer → date → sections → Related, with a left rail (sticky on desktop, after the article in the HTML, placed left by CSS grid) holding the /learn set and the page's contents; index as numbered rows. Variant B "Single column": one 680px column, answer card, numbered contents, tables break out to 1080px, the /learn set at the end; index as a 3×2 card grid. Both: no client JS, answer right after the H1, all copy verbatim from content/*.md, site TopBar and footer unchanged, styles scoped under .ln in learn.css. Designer's open items: (1) index entry lines use each article's first answer sentence (the copy records do carry descriptions); (2) index date = newest article date?; (3) index Related list (designer reused "Intent-driven methodology docs" → /docs/methodology/, "aidemd docs" → /docs/); (4) new template label "contents" to approve, rename or drop; (5) glossary renders as a definition list, so the "Term:" colon isn't shown; (6) the spec-driven vs intent-driven page has no FAQ (brief's table said it did); (7) whether pages ship while [VERIFY]/[NEEDS COLLECTION] markers remain (none in answers); (8) breadcrumb name casing; (9) sticky offsets assume a ~52px top bar (real bar is 44px); (10) confirm /docs/hooks/ exists; (11) prototype chrome is a stand-in. Spec conflict (#69): src/app/learn/.aide forbids a sidebar and a style of its own and says the section has no design prototype; Variant A's rail and either variant's own styles need that spec realigned with the user before implementation.
 72. **/learn ships Variant A, Docs rail (user, 2026-11-28: "A, docs rail").** Variant B is not built.
+73. **/learn handoff open items answered (user, 2026-11-28).** (1) Index entry lines are each page's existing description from its copy record (src/data/learn), not the article's first answer sentence. (2) The /learn index shows a date line: the newest article's true git date · Lowmeadow LLC (reverses the earlier no-date index rule in #42/#43). (4) The template label `contents` is kept. Orchestrator defaults, not objected to: (3) index Related = "Intent-driven methodology docs" → /docs/methodology/, "aidemd docs" → /docs/; (5) glossary renders as a definition list (no "Term:" colon); (6) spec-driven vs intent-driven page has no FAQ (its copy has none; the brief's table was wrong); (7) [VERIFY]/[NEEDS COLLECTION] markers ship visible as given; (8) breadcrumb names per the brief's list; (9) sticky offsets use the real 44px top bar; (10) /docs/hooks/ exists (#27); (11) prototype top bar and footer are stand-ins, real site chrome kept.
+74. **Handoff shape for /learn.** The handoff's brief is handoff.md (no README.md, no design_reference/ folder); prototype files sit at design-handoff/learn/handoff/learn-handoff/ root, static-preview/a-*.html are the script-free Variant A reference pages; §10 Validation checklist is the acceptance list, folded into outcomes per the /observer precedent (#24); pixel-check at 1280 and 390 with site chrome excluded. The folder is read-only.
+75. **/learn spec approvals (user, 2026-11-28).** Frontmatter approved with five defaults: (1) the axe §10 line reads "all 7 pages" (was 14, which counted both variants); (2) the §10 "No script" check (0 <script> tags) is measured on static-preview — on the built site QA checks that every page's content renders from HTML alone (Next runtime and GA4 tags are expected); (3) Lighthouse 100×4 is the handoff's static-page result — built pages keep the site's ≥95 gate; (4) index-line areas (page descriptions, not first answer sentences) and the 44px sticky offset are approved departures in the pixel diff; (5) root spec realigned so /learn is checked against its own Variant A artboards like /observer. Body approved as written by the strategist (Variant A rationale from handoff §1; rail after the article in HTML; handoff stylesheet scoped to /learn on site tokens, JetBrains Mono only, no script; real chrome replaces the stand-ins).
+76. **/learn plans approved (user, 2026-11-28, "Approve, as proposed").** The /learn index stays undated for machines (its page-list entry, sitemap entry and CollectionPage record carry no date) while the page shows the newest article's true date. learn.css departures from the handoff: stand-in chrome and Variant B rules dropped; var(--font-jetbrains-mono) first in the font stack; .ln flex and .ln-main padding-bottom:80px dropped (SiteFrame gives the 80px gap); sticky top and scroll-margin-top 72px (44px top bar + the prototype's 28px gap). FAQ question ids use the handoff's slug rule, so they change if a question is reworded. Code blocks render plain (no shiki, no copy button).
 
 ## Anti-regression invariants future build phases must hold
 
@@ -147,17 +151,23 @@ Footer shipped (c608f44), task Done. The /learn design handoff is back from Clau
 
 ## Where this cycle stopped (CRITICAL READING)
 
-Session handed off after the footer shipped; next session starts with the AIDE server upgrade.
+/learn pipeline complete; waiting on the user to commit/push and close the task.
 
 ### What the next agent must do
 
-1. Run /aide; at boot take the server upgrade (aide_info `behind`) to the newly published @aidemd-mcp/server, then /aide:upgrade for project files, restarting the session as the boot directs. No deploy (push to main) before this upgrade is done (user, 2026-11-28).
-2. Push the local session-record commit only after the upgrade (a push deploys).
-3. /learn design handoff (design-handoff-for-the-learn-index-and-article-pages): Variant A is chosen (#72); the user answers the designer's open items (#71); realign src/app/learn/.aide with the user (#69 conflict: sidebar/own style); then implement with the design-handoff skill (handoff at design-handoff/learn/handoff/learn-handoff/, design widths 1280 and 390). Commit design-handoff/learn/ with the implementation.
-4. The two drift tasks wait in Backlog under #70 (explain the problem and diff first).
+1. With the user's go-ahead: commit the /learn work (implementation, realigned specs, design-handoff/learn/, AIDE upgrade files) as aidemd-dev <npm@aidemd.dev>; push main (deploys via GitHub Pages), watch the run, verify the live /learn routes.
+2. Move design-handoff-for-the-learn-index-and-article-pages to In Review or Done (user's call).
+3. Founder review of the /learn copy: 19 [VERIFY] markers across the six pages remain open review items.
+4. The two drift tasks wait in Backlog under #70.
 
 ### What's already done and validated
 
+- 2026-11-28: /learn Variant A QA PASS (no todo.aide); Playwright ≤0.003% at 1280/390 on all 7 routes; axe 0; Lighthouse desktop 100×4, mobile ≥98; ephemerals cleaned in 6 modules.
+
+- 2026-11-28: six /learn plans + brief approved (#76) and built; tsc clean, vitest 1227/1227, build ok, test:seo 319/319.
+
+- 2026-11-28: /learn and root specs realigned to Variant A and approved (#75).
+- 2026-11-28: boot — server 0.20.5 current, outdated empty; task design-handoff-for-the-learn-index-and-article-pages moved to In Progress (user approved); designer's open items answered (#73).
 - Task `aidemd-dev-hooks-observer-docs-and-seo-aeo` Done (2026-11-27).
 - Explorer findings (2026-11-25): all four docs content roots the site renders (`.aide/docs`, `.claude/commands`, `.claude/agents`, `.claude/skills`, listed in `src/data/docsCategories.ts`) are AIDE-owned and synced from `@aidemd-mcp/server` by `aide_upgrade`; the site has no hand-editable markdown root. Site-owned content is TSX only (`src/app/page.tsx`, `src/app/_components/*`, `src/app/brain/*`, `src/app/docs/**` chrome). A custom page follows the `src/app/brain/` precedent (own layout/page, own `.aide`, hand-added `src/app/sitemap.ts` entry, TopBar link). Hooks/observer source of truth is the server repo D:\Code\Me\aidemd-mcp (`src/cli/hook/`, `src/service/observer/`, `src/observer/`, `src/service/install/installHooks/`, `src/util/runtimePaths/`).
 - Research done (2026-11-25, session aide-seo-research, brain commit f31a0c1): hub `research/seo-aeo/seo-aeo.md`; notes `research/seo-aeo/2026-11-25-agentic-sdlc-target-queries-and-competitors.md` (7.9 trusted), `2026-11-25-answer-engine-citation-signals-for-docs-sites.md` (7.4 usable), `2026-11-25-github-repo-discoverability.md` (8.0 trusted), `2026-11-25-package-and-repo-naming-for-discovery.md` (8.0 trusted). Hub link in `research/research.md` not committed (file has unrelated edits). No site/GitHub/npm changes made.
@@ -238,12 +248,15 @@ Session handed off after the footer shipped; next session starts with the AIDE s
 - Follow-up: align doc H1 with title for docs lacking frontmatter title (#52 answer 6).
 - Follow-up: shared flattenRichText into src/lib and shared Breadcrumb into src/components need their own specs.
 - Convention drift (architect 2026-11-28, not in scope): src/app/brain/_data/*.ts and src/app/privacy/constants.ts flat files; widespread inline style={{}} (Footer, docs/layout.tsx, SidebarShell); docs/layout.tsx JSDoc describes an old nav; tests/fixtures/*.spec.ts flat.
+- Convention drift (architect 2026-11-28, not in scope): src/app/learn/_components/{LearnArticle, LearnHeader, LearnBreadcrumb, LearnSection, LearnIndexList} repeat the parent folder name (playbook: the folder is the namespace).
+- FAQ anchors follow question text; copy records have no FAQ id field.
 
 ## Process discipline (permanent)
 
 - Deploy = push to main (GitHub Pages workflow). "Fix and deploy" means commit, push, watch the run, and verify live routes — do not stop at "uncommitted" and ask.
 - The orchestrator may start/stop the dev server in the user's terminal tab when the user asks; never run `next build` while it is up.
 - Before deploying, the project's AIDE server must be on the latest published version when the user says so; take the boot upgrade first (user, 2026-11-28).
+- QA pixel pass harness for handoff prototypes with a stand-in top bar: pin the stand-in bar to the real 44px height in the browser (a fractional stand-in height shifts every text line to a different pixel grid, ~1–2% false mismatch; hiding it entirely makes a sticky rail engage at scroll 0). Never edit the prototype file.
 
 ## Open questions
 

@@ -25,6 +25,7 @@ function makeCopy(overrides: Partial<LearnCopy> = {}): LearnCopy {
     title: "Intent-driven engineering explained",
     description: "A plain definition of intent-driven engineering, how it differs from spec-driven work, and where to start.",
     h1: "What is intent-driven engineering?",
+    crumb: "intent-driven engineering",
     answer: plain(filler(30)),
     sections: [makeSection("alpha", 150)],
     comparison: {

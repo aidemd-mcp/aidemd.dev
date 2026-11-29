@@ -16,6 +16,7 @@ const specDrivenVsIntentDrivenDevelopment: LearnCopy = {
   description:
     "How spec-driven development and intent-driven development differ, side by side, with the fair criticisms of spec-driven and where each approach falls short.",
   h1: "Spec-driven development vs intent-driven development",
+  crumb: "spec-driven vs intent-driven development",
   answer: [
     {
       kind: "text",
