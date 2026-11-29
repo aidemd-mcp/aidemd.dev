@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: implement Variant A (Docs rail) of the /learn design handoff for the /learn index and six article pages.
+  aidemd.dev: /learn Variant A shipped 2026-11-28; next task to be picked from the Backlog.
 ---
 
 # AIDE SESSION
@@ -10,14 +10,14 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-28, /learn pipeline complete, uncommitted)
+## State summary (set 2026-11-28, /learn shipped)
 
-Task design-handoff-for-the-learn-index-and-article-pages In Progress. /learn Variant A built and QA-passed with no todo.aide: all 17 desired / 6 undesired outcomes of src/app/learn/.aide verified; Playwright pass ≤0.003% mismatch on all 7 /learn routes at 1280 and 390 vs static-preview/a-*.html (site chrome excluded; index row lines neutralised as an approved departure); axe 0 violations (7 pages × 2 widths); Lighthouse desktop 100×4 on all 7, mobile performance 98–100, others 100; tsc clean; vitest 1227/1227; test:seo 319/319. Live side was the static export (out/) served on :4321 (user choice; dev server :3001 was down). Ephemerals cleaned (plans in .aide, src/data/learn, src/service/structuredData, scripts/publishSiteFiles, src/app/_shared/listSitePages; plan + brief in src/app/learn); no retro to promote. Nothing committed: the implementation, the realigned specs, design-handoff/learn/ and the AIDE upgrade files (.aide/docs/changelog.md, .aide/versions.json) are uncommitted; local commits c1293a3 and b4444b6 are unpushed (a push deploys).
+/learn Variant A (Docs rail) shipped: commit 3880702 (implementation, realigned specs, design-handoff/learn/, AIDE 0.20.5 upgrade files) pushed with the earlier session commits c1293a3 and b4444b6; GitHub Pages run 46233322101 succeeded; all 7 live /learn routes return 200 with the Variant A markup. Task design-handoff-for-the-learn-index-and-article-pages moved to Done (user approved, progress stashed). No pipeline in flight; working tree clean.
 
 ## Kanban
 
 - `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
-- `design-handoff-for-the-learn-index-and-article-pages` (In Progress, p2 feature) — implement Variant A of the /learn handoff.
+- `design-handoff-for-the-learn-index-and-article-pages` (Done, p2 feature) — Variant A of the /learn handoff, shipped 3880702 (2026-11-28)
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
 - `fix-brain-typography-drift-against-its-handoff` (Backlog, p2 bug) — /brain and /brain/recipes line-height drift vs the handoff; no mobile handoff layout; explain-before-fixing rule (#70)
 - `aidemd-dev-hooks-observer-docs-and-seo-aeo` (Done) — hooks docs + /observer (3384fed) and SEO/AEO (eef213d, 8b5aa3f) shipped and deployed 2026-11-27; moved to Done 2026-11-27 (user approved). GitHub/npm metadata (#7) tracked separately on aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata.
@@ -151,17 +151,16 @@ Task design-handoff-for-the-learn-index-and-article-pages In Progress. /learn Va
 
 ## Where this cycle stopped (CRITICAL READING)
 
-/learn pipeline complete; waiting on the user to commit/push and close the task.
+No pipeline in flight; /learn shipped and closed.
 
 ### What the next agent must do
 
-1. With the user's go-ahead: commit the /learn work (implementation, realigned specs, design-handoff/learn/, AIDE upgrade files) as aidemd-dev <npm@aidemd.dev>; push main (deploys via GitHub Pages), watch the run, verify the live /learn routes.
-2. Move design-handoff-for-the-learn-index-and-article-pages to In Review or Done (user's call).
-3. Founder review of the /learn copy: 19 [VERIFY] markers across the six pages remain open review items.
-4. The two drift tasks wait in Backlog under #70.
+1. Ask the user which Backlog task to take next (restructure-aidemd-dev-landing-page p1; fix-brain-typography-drift-against-its-handoff and reconcile-the-landing-page-with-terminal-html p2 under #70 explain-before-fixing; ses-inbound-forwarding-for-security-aidemd-dev p2; site-wide-text-contrast-lighthouse-accessibility-100 p2).
+2. Founder review of the /learn copy: 19 [VERIFY] markers across the six pages remain open.
 
 ### What's already done and validated
 
+- 2026-11-28: /learn shipped — commit 3880702 pushed, Pages run 46233322101 succeeded, 7 live /learn routes verified; task moved to Done.
 - 2026-11-28: /learn Variant A QA PASS (no todo.aide); Playwright ≤0.003% at 1280/390 on all 7 routes; axe 0; Lighthouse desktop 100×4, mobile ≥98; ephemerals cleaned in 6 modules.
 
 - 2026-11-28: six /learn plans + brief approved (#76) and built; tsc clean, vitest 1227/1227, build ok, test:seo 319/319.
