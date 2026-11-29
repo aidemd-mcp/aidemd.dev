@@ -12,11 +12,11 @@ superseded design decisions are cut, not annotated.
 
 ## State summary (set 2026-11-29, Expo fix + package rename shipped)
 
-Pushed main: 74c24cb (session), c47bea9 (Expo rises above the site footer), b501507 (npm package rename). GitHub Pages run 46239933302 succeeded; live /, /learn/mcp-server-for-development-workflow/, /observer/, /brain/ show `npx @aidemd-mcp/aidemd@latest init` with no `@aidemd-mcp/server` left; llms.txt shows the new install line. Before the rename deploy: tsc clean, unit 1234/1234, test:seo 329/329, test:visual 6/6. Task expo-mascot-covers-the-footer-links-on-the-landing-page still In Progress, awaiting the user's call to move it to Done. Working tree clean apart from this record.
+Pushed main: 74c24cb (session), c47bea9 (Expo rises above the site footer), b501507 (npm package rename). GitHub Pages run 46239933302 succeeded; live /, /learn/mcp-server-for-development-workflow/, /observer/, /brain/ show `npx @aidemd-mcp/aidemd@latest init` with no `@aidemd-mcp/server` left; llms.txt shows the new install line. Before the rename deploy: tsc clean, unit 1234/1234, test:seo 329/329, test:visual 6/6. Task expo-mascot-covers-the-footer-links-on-the-landing-page moved to Done (user approved, progress stashed). Working tree clean apart from this record.
 
 ## Kanban
 
-- `expo-mascot-covers-the-footer-links-on-the-landing-page` (In Progress, p1 bug) — shipped c47bea9 (2026-11-29); awaiting move to Done
+- `expo-mascot-covers-the-footer-links-on-the-landing-page` (Done, p1 bug) — shipped c47bea9 (2026-11-29)
 - `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
 - `design-handoff-for-the-learn-index-and-article-pages` (Done, p2 feature) — Variant A of the /learn handoff, shipped 3880702 (2026-11-28)
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
@@ -158,14 +158,14 @@ Expo fix and package rename shipped; no pipeline in flight.
 
 ### What the next agent must do
 
-1. Move expo-mascot-covers-the-footer-links-on-the-landing-page to Done once the user confirms.
-2. Once @aidemd-mcp/aidemd publishes docs with the new name, run /aide:upgrade here (and check the .mcp.json aide entry) so /docs stops naming @aidemd-mcp/server.
-3. Decide with the user whether the 2–3 frame Expo trail and the 80px mobile sprite vs the spec's 140px need tasks (#70).
-4. Founder review of 19 [VERIFY] markers in /learn copy.
-5. Next Backlog task.
+1. Once @aidemd-mcp/aidemd publishes docs with the new name, run /aide:upgrade here (and check the .mcp.json aide entry) so /docs stops naming @aidemd-mcp/server.
+2. Decide with the user whether the 2–3 frame Expo trail and the 80px mobile sprite vs the spec's 140px need tasks (#70).
+3. Founder review of 19 [VERIFY] markers in /learn copy.
+4. Next Backlog task.
 
 ### What's already done and validated
 
+- 2026-11-29: expo-mascot-covers-the-footer-links-on-the-landing-page moved to Done (user approved).
 - 2026-11-29: c47bea9 (Expo) and b501507 (rename to @aidemd-mcp/aidemd) pushed with 74c24cb; Pages run 46239933302 succeeded; live install lines verified.
 - 2026-11-29: Expo footer-clearance fix built and QA-passed (#77).
 - 2026-11-28: /learn shipped — commit 3880702 pushed, Pages run 46233322101 succeeded, 7 live /learn routes verified; task moved to Done.
