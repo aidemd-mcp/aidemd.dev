@@ -3,14 +3,17 @@
 import { EXPO_TIPS } from '@/data/expoTips';
 import { useExpoTip } from './ExpoTipContext';
 import ExpoSpeechBubble from './ExpoSpeechBubble';
+import useFooterLift from './useFooterLift';
 
 /**
  * Expo mascot — fixed bottom-right, pointer-events-none wrapper so underlying
  * content remains fully clickable. Resolves the current tip from EXPO_TIPS keyed
  * on activeSection. Speech bubble hides on dismiss; clicking the sprite re-opens it.
+ * Expo rises above the site footer while it is in view.
  */
 export default function Expo() {
   const { activeSection, dismissed, setDismissed } = useExpoTip();
+  const lift = useFooterLift();
   const tip = EXPO_TIPS[activeSection];
 
   return (
@@ -25,6 +28,7 @@ export default function Expo() {
         flexDirection: 'row',
         alignItems: 'flex-start',
         gap: '10px',
+        transform: lift > 0 ? `translateY(-${lift}px)` : undefined,
       }}
     >
       {/* Speech bubble — only when not dismissed */}

@@ -16,6 +16,7 @@ export default defineConfig({
       'src/app/**/*.test.ts',
       'src/data/**/*.test.ts',
       'scripts/**/*.test.ts',
+      'src/components/**/*.test.ts',
     ],
   },
 });

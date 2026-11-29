@@ -16,14 +16,14 @@ outcomes:
   desired:
     - Pose and tip string are resolved from EXPO_TIPS keyed on the active SectionId from ExpoTipContext; switching sections updates both without a page reload.
     - The bubble is dismissed per-session on close; it never auto-opens a second time after dismissal. Clicking the sprite toggles the bubble back on.
-    - "The mascot wrapper is positioned fixed bottom-right (bottom: 24px, right: 24px, z-index: 20) with pointer-events-none so underlying page content remains fully clickable."
+    - "At rest the mascot wrapper is positioned fixed bottom-right (bottom: 24px, right: 24px, z-index: 20) with pointer-events-none so underlying page content remains fully clickable. When the site footer scrolls into view, Expo sits above it so no footer link is ever covered and every footer link stays clickable at every width, while Expo itself stays visible and clickable."
     - The page-level floating sprite renders at 140px wide; a sidebar variant renders at 58px wide.
     - The speech bubble is 280px wide with a right-bottom arrow; it appears and disappears without layout shift.
     - No string anywhere in this module — component names, alt text, speech bubble title, inline comments in shipped files — says "AIDEY" or uses "AID" as a standalone mascot name.
     - "Mascot renders only on the marketing landing page route (`/`); ExpoTipProvider + Expo are mounted inside `src/app/page.tsx`, not in the root layout."
   undesired:
     - Chatbot UX — the mascot is ambient guidance, not a conversational interface. No input field, no send button, no chat history.
-    - The mascot wrapper intercepting pointer events and blocking clicks on underlying content (pointer-events-none on the wrapper is load-bearing).
+    - The mascot wrapper intercepting pointer events and blocking clicks on underlying content (pointer-events-none on the wrapper is load-bearing, but the clickable sprite still needs a clear spot). Expo's sprite or bubble covering any part of the site footer, or that overlap being fixed by changing the shared footer or site frame (padding, a landing-only footer variant) rather than by Expo itself.
     - Any tip title or body string containing "AIDEY", "aidey", or standalone "AID" as a mascot name.
     - Layout shift when the speech bubble appears or disappears (dimensions must not push sibling content).
     - "Mascot rendering on docs pages (`/docs/*`) or any non-landing route — mounting Expo or ExpoTipProvider in `src/app/layout.tsx` is a regression."
@@ -33,7 +33,7 @@ outcomes:
 
 Expo is the Domain Expert personification of the AIDE methodology. The name is not arbitrary — AIDE is a double entendre for Autonomous Intent-Driven Engineering and AI Domain Expert, and Expo occupies the Domain Expert half on the site. Shipping the bubble with any reference to "AIDEY" (the design-handoff draft name) or the interim "AID" would undo this positioning: the visitor would come away with no coherent brand signal for who the mascot is.
 
-The mascot must be ambient. Marketing pages are already dense with interactive elements (pipeline stage selector, intent-tree, vault-brain tabs, CLI demo). Expo is additive context — a hint about what the visible section means — not a feature that demands attention. The non-blocking constraint (pointer-events-none on the wrapper) is therefore structural, not cosmetic: a fixed element that intercepts clicks anywhere in the bottom-right quadrant actively breaks the page for visitors who scroll to that area.
+The mascot must be ambient. Marketing pages are already dense with interactive elements (pipeline stage selector, intent-tree, vault-brain tabs, CLI demo). Expo is additive context — a hint about what the visible section means — not a feature that demands attention. The non-blocking constraint (pointer-events-none on the wrapper) is therefore structural, not cosmetic: a fixed element that intercepts clicks anywhere in the bottom-right quadrant actively breaks the page for visitors who scroll to that area. The pass-through wrapper is not the whole guarantee, though: the sprite itself must stay clickable, so it still needs a clear spot. At the bottom of the page the shared site footer scrolls up under Expo's resting corner, and a clickable sprite parked there covers footer links.
 
 The scroll-contextual tip system works through a shared context (`ExpoTipContext`) that holds the `activeSection` SectionId. Section wrapper components (`SectionObserver`) use IntersectionObserver to call `setActiveSection` when their section enters the viewport threshold. Expo reads `activeSection` and resolves the matching tip from `EXPO_TIPS`. This decouples the mascot from the section layout: the mascot never knows which component is on screen, only which `SectionId` is active.
 
@@ -44,6 +44,8 @@ The scroll-contextual tip system works through a shared context (`ExpoTipContext
 **Dismissal state lives in `ExpoTipContext`, not in the Expo component.** This keeps the dismissed flag accessible to any future consumer (e.g. a docs sidebar variant) without prop drilling. Default is `false` (visible). Once set to `true`, it is never reset automatically — only by user interaction (clicking the sprite).
 
 **pointer-events-none on the wrapper; pointer-events-auto on the bubble and sprite only.** The fixed wrapper covers a corner of the viewport. Without `pointer-events: none` on the wrapper, the covered area becomes a click dead zone for any underlying content. The bubble and sprite button need `pointer-events: auto` to remain interactive.
+
+**Expo yields to the footer by rising above it while the footer is in view.** The sprite cannot pass clicks through, because clicking it is how the visitor re-opens a dismissed bubble, so it must move out of the footer's way instead. It rises so its bottom edge clears the footer's top at every width, stays visible and clickable, and drops back to its resting corner once the footer leaves view. The shared footer is never padded or varied for the landing page: that would change the one site frame every page shares (user decision, 2026-11-28).
 
 **Float animation runs on the sprite at all times.** The `expoFloat` keyframe (already in globals.css) runs 4s ease-in-out infinite. It applies to the sprite image, not the bubble, so the bubble does not bob when visible. The animation plays even when the bubble is dismissed — the floating sprite signals that something interactive is there.
 
@@ -67,9 +69,11 @@ A correctly rendered Expo mascot on the hero section:
                                                      [sprite]
 ```
 
-The `×` button is in the top-right corner. The arrow points down-right toward the sprite. The sprite floats gently. Clicking anywhere in the page content area behind the mascot still registers (pointer-events-none wrapper).
+The `×` button is in the top-right corner. The arrow points down-right toward the sprite. The sprite floats gently. Clicks on page content in the corner area around the sprite and bubble pass through the wrapper and still register.
 
 After dismissal, the sprite floats alone in the bottom-right corner. Clicking it re-opens the bubble for the current section.
+
+At the bottom of the page, as the footer scrolls into view, Expo rises and sits just above it. Every footer link, "learn" and "privacy" included, is uncovered and clickable at 1440 and at 375, and the sprite can still be clicked to re-open the bubble.
 
 ## Bad examples
 
@@ -81,7 +85,10 @@ A bubble that auto-opens each time the visitor loads the page even after they di
 
 A bubble that causes layout shift when it appears because its dimensions were not accounted for in the fixed wrapper — content below or beside the mascot shifts position.
 
+A mascot that stays pinned to its resting corner at the page bottom, so the sprite sits on the footer's "learn" and "privacy" links and a visitor clicking "learn" hits Expo instead — or the same overlap "fixed" by padding the shared footer, which leaves Expo alone but changes the footer on every page.
+
 ## References
 
-- `.aide/intent.aide` -- mascot naming rule (Expo, never AIDEY/AID), pointer-events-none requirement, scroll-contextual tips via IntersectionObserver, never blocks content / never auto-opens on load
+- `.aide/intent.aide` -- mascot naming rule (Expo, never AIDEY/AID), never blocks content (a pass-through wrapper around a clickable sprite, not a fully click-through mascot), scroll-contextual tips via IntersectionObserver, never auto-opens on load
+- User decision 2026-11-28 (relayed via orchestrator) -- report "i cant click learn the mascot is in the way on the lp"; chosen fix "Keep it above the footer": Expo rises above the footer while it is in view; padding the shared footer rejected because it alters the one-footer frame on every page
 - `design_handoff_aidemd_site/prototypes/aidey.jsx` -- original tip copy (rewritten s/AIDEY/Expo/g) and IntersectionObserver scroll-contextual pattern
