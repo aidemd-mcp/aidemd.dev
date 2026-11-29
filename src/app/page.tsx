@@ -10,7 +10,6 @@ import VaultBrain from "./_components/VaultBrain";
 import CliDemo from "./_components/CliDemo";
 import Comparison from "./_components/Comparison";
 import Quickstart from "./_components/Quickstart";
-import Footer from "./_components/Footer";
 import { ExpoTipProvider } from "@/components/Expo/ExpoTipContext";
 import Expo from "@/components/Expo";
 import JsonLd from "@/components/JsonLd";
@@ -37,7 +36,7 @@ export default async function HomePage() {
       <a href="#main" className="skip-link">Skip to main content</a>
       <TopBar sticky />
 
-      <main id="main" className="max-w-[var(--layout-max-width)] mx-auto">
+      <main id="main" className="w-full max-w-[var(--layout-max-width)] mx-auto">
 
       {/* Hero owns its own section+padding — no wrapper padding added here */}
       <SectionObserver id="hero">
@@ -124,12 +123,10 @@ export default async function HomePage() {
 
       {/* §07 quickstart — SectionHeader is embedded inside Quickstart */}
       <SectionObserver id="quickstart">
-        <section id="quickstart" aria-label="quickstart" className="px-[20px] md:px-[64px] py-[40px]">
+        <section id="quickstart" aria-label="quickstart" className="px-[20px] md:px-[64px] pt-[40px]">
           <Quickstart />
         </section>
       </SectionObserver>
-
-      <Footer />
     </main>
     <Expo />
     </ExpoTipProvider>

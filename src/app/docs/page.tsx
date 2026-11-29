@@ -8,7 +8,6 @@ import { DOCS_CATEGORIES } from '@/data/docsCategories';
 import type { DocRoute, DocFrontmatter } from '@/types/docs';
 import Breadcrumb from './_components/DocsTemplate/Breadcrumb';
 import DocsIndexCard from './_components/DocsIndexCard';
-import DocsFooter from './_components/DocsFooter';
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(await findSitePage('/docs/'));
@@ -123,8 +122,6 @@ export default async function DocsPage() {
           </section>
         ))}
       </div>
-
-      <DocsFooter />
     </>
   );
 }

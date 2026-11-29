@@ -6,7 +6,7 @@ import Section03Seed from "@/app/brain/_components/Walkthrough/Section03Seed";
 import Section04Verify from "@/app/brain/_components/Walkthrough/Section04Verify";
 import Section05BuildOwn from "@/app/brain/_components/Walkthrough/Section05BuildOwn";
 import CookbookCrossLink from "@/app/brain/_components/Walkthrough/CookbookCrossLink";
-import WalkthroughFooter from "@/app/brain/_components/Walkthrough/WalkthroughFooter";
+import RelatedCards from "@/app/brain/_components/Walkthrough/RelatedCards";
 
 /**
  * Walkthrough variant orchestrator.
@@ -30,7 +30,7 @@ export default function Walkthrough() {
       <Section05BuildOwn />
       <Divider />
       <CookbookCrossLink />
-      <WalkthroughFooter />
+      <RelatedCards />
     </div>
   );
 }

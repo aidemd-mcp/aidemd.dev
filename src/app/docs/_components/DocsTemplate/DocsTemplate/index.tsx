@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Breadcrumb from '../Breadcrumb';
 import PrevNext from '../PrevNext';
 import DocMeta from '@/components/DocMeta';
-import DocsFooter from '../../DocsFooter';
 import DocsBody from '../DocsBody';
 
 interface DocsTemplateProps {
@@ -23,7 +22,7 @@ interface DocsTemplateProps {
 
 /**
  * One template that renders every markdown doc uniformly — no special cases per section.
- * Orchestrates: Breadcrumb → [slug-gated banner] → <article>(H1 → DocMeta → body prose rendered by DocsBody) → PrevNext → DocsFooter.
+ * Orchestrates: Breadcrumb → [slug-gated banner] → <article>(H1 → DocMeta → body prose rendered by DocsBody) → PrevNext.
  *
  * Callouts in the body are rendered as .callout-{kind} divs by the rehypeCallouts plugin
  * in renderMarkdown — no post-processing needed here. The .docs-body CSS class applies
@@ -86,8 +85,6 @@ export default function DocsTemplate({
       </article>
 
       <PrevNext prev={prev} next={next} />
-
-      <DocsFooter />
     </>
   );
 }

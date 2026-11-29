@@ -14,8 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * /brain/recipes — cookbook: recipes for the brain plugin interface.
  *
- * Renders <Cookbook /> only. The <BrainFooter /> attribution line is
- * rendered by the shared brain layout (no WalkthroughFooter on this route).
+ * Renders <Cookbook /> only. The route ends with the shared site footer
+ * rendered by the root layout.
  *
  * Canonical URL has a trailing slash (next.config.mjs: trailingSlash: true).
  *

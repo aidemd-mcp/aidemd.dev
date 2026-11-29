@@ -14,9 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * /brain — wire any backend as a brain.
  *
- * Renders <Walkthrough />, which contains the 5-step guide plus its own
- * WalkthroughFooter (the richer 2-col FooterCard grid + trio row). The
- * simpler <BrainFooter /> attribution line is rendered by the layout.
+ * Renders <Walkthrough />, which contains the 5-step guide and ends with
+ * its RelatedCards (the 2-col FooterCard grid). The shared site footer
+ * comes from the root layout.
  *
  * Canonical URL has a trailing slash (next.config.mjs: trailingSlash: true).
  *

@@ -50,11 +50,6 @@ export const SECTION_SUBHEADS: Record<"01" | "02" | "03" | "04" | "05", string> 
   "05": "# everything above worked with bundled obsidian. now write one for your storage.",
 };
 
-export const FOOTER_LINE =
-  "© 2026 Lowmeadow LLC · ● brain plugin interface";
-
-export const FOOTER_TRIO: [string, string, string] = ["github ↗", "npm ↗", "discuss"];
-
 export const PAGE_TITLE_A = "brain.aide — wire any backend as a brain";
 
 export const PAGE_TITLE_B =
@@ -64,7 +59,5 @@ export const OG_DESCRIPTION =
   "A guide for backend authors. Wire the bundled Obsidian default, then learn how to author your own brain plugin.";
 
 export const EXTERNAL_GITHUB_URL = "https://github.com/aidemd-mcp/server";
-
-export const EXTERNAL_NPM_URL = "https://www.npmjs.com/package/@aidemd-mcp/server";
 
 export const OBSIDIAN_MCP_PACKAGE = "@bitbonsai/mcpvault";

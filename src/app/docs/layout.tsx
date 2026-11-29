@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from 'react';
 import ActiveAwareTopBar from './_components/ActiveAwareTopBar';
 import DocsSidebar from './_components/DocsSidebar';
+import Footer from '@/app/_components/Footer';
 import { DocsDrawerProvider } from './_components/DocsDrawerContext';
 
 interface DocsLayoutProps {
@@ -16,9 +17,14 @@ interface DocsLayoutProps {
  *     derives the active TopBar nav entry (docs | agents | skills | commands).
  *     At mobile breakpoints it also renders a hamburger button overlay.
  *   - flex row: 280px DocsSidebar flush with viewport-left edge (desktop,
- *     hidden md:block), then flex-1 main that centers its 1000px prose column.
- *     Below md: single-column; sidebar becomes a drawer overlay toggled by
- *     the hamburger in the TopBar.
+ *     hidden md:block), then a flex-1 content column holding <main> (which
+ *     centers its 1000px prose column) followed, after an 80px gap, by the
+ *     site Footer. The footer therefore spans the content column, not the
+ *     sidebar, and because the row runs to the end of the document the sticky
+ *     sidebar stays pinned the full viewport height at every scroll position.
+ *     The root layout's SiteFrame does not render a footer on docs routes
+ *     (see SiteFrame/FooterPlacement). Below md: single-column; sidebar
+ *     becomes a drawer overlay toggled by the hamburger in the TopBar.
  *
  * DocsSidebar computes activeSection and current internally via usePathname()
  * in its SidebarShell client sub-component — the layout itself does not
@@ -38,8 +44,9 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
          *   - Sidebar aside (inside DocsSidebar) is 280px wide, position:sticky,
          *     flexShrink:0 — it sits flush with the viewport-left edge because
          *     there is no centering container above it.
-         *   - Main gets flex:1 + flex justify-center so the 1000px prose block
-         *     centers within the remaining viewport width.
+         *   - The content column gets flex:1; its main gets flex-1 + flex
+         *     justify-center so the 1000px prose block centers within the
+         *     remaining viewport width, and the Footer closes the column.
          *
          * At mobile (<md): single column; sidebar collapses to drawer overlay.
          */}
@@ -50,18 +57,21 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
           <Suspense fallback={<div className="hidden md:block flex-shrink-0" style={{ width: 280 }} />}>
             <DocsSidebar />
           </Suspense>
-          <main
-            id="main"
-            className="flex-1 min-w-0 flex justify-center"
-            style={{ paddingTop: 40, paddingBottom: 80 }}
-          >
-            <div
-              className="w-full px-[20px] md:px-[64px]"
-              style={{ maxWidth: 1000 }}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <main
+              id="main"
+              className="flex flex-1 justify-center mb-[80px]"
+              style={{ paddingTop: 40 }}
             >
-              {children}
-            </div>
-          </main>
+              <div
+                className="w-full px-[20px] md:px-[64px]"
+                style={{ maxWidth: 1000 }}
+              >
+                {children}
+              </div>
+            </main>
+            <Footer />
+          </div>
         </div>
       </div>
     </DocsDrawerProvider>

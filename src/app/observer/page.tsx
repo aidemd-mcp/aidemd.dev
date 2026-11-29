@@ -1,6 +1,5 @@
 import "./observer.css";
 import type { Metadata } from "next";
-import Footer from "@/app/_components/Footer";
 import TopBar from "@/app/_components/TopBar";
 import buildPageMetadata from "@/app/_shared/buildPageMetadata";
 import findSitePage from "@/app/_shared/listSitePages/findSitePage";
@@ -22,9 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * capture as the share image.
  *
  * Orchestrator only: it lays the regions out in order and holds no copy.
- * The site TopBar (observer active) and Footer replace the handoff's own
- * nav and footer; every visible string lives in `_data/observerCopy`; the
- * handoff stylesheet is ported to `observer.css`, scoped under `.o2`.
+ * The site TopBar (observer active) replaces the handoff's nav, and the
+ * shared site footer, rendered by the root layout's SiteFrame, replaces its
+ * footer; every visible string lives in `_data/observerCopy`; the handoff
+ * stylesheet is ported to `observer.css`, scoped under `.o2`.
  * The copy button inside the install box is the only client component.
  */
 export default function ObserverPage() {
@@ -48,8 +48,6 @@ export default function ObserverPage() {
           <ClosePanel />
         </div>
       </main>
-      {/* Site footer. */}
-      <Footer />
     </>
   );
 }

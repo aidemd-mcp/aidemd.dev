@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import GlobalScripts from "@/components/GlobalScripts";
+import SiteFrame from "@/app/_components/SiteFrame";
 import siteIdentity from "@/data/siteIdentity";
 import fixedPageCopy from "@/app/_shared/listSitePages/fixedPageCopy";
 
@@ -54,7 +55,7 @@ export default function RootLayout({
             />
           </noscript>
         )}
-        {children}
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

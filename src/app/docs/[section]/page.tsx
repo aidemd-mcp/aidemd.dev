@@ -11,7 +11,6 @@ import { DOCS_CATEGORIES, SECTION_INDEX_META } from '@/data/docsCategories';
 import type { DocSection, DocRoute, DocFrontmatter } from '@/types/docs';
 import Breadcrumb from '../_components/DocsTemplate/Breadcrumb';
 import DocsIndexCard from '../_components/DocsIndexCard';
-import DocsFooter from '../_components/DocsFooter';
 
 interface PageParams {
   section: string;
@@ -116,8 +115,6 @@ export default async function SectionIndexPage({ params }: PageProps) {
           />
         ))}
       </div>
-
-      <DocsFooter />
     </>
   );
 }

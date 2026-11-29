@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import TopBar from "@/app/_components/TopBar";
-import Footer from "@/app/_components/Footer";
 import buildPageMetadata from "@/app/_shared/buildPageMetadata";
 import findSitePage from "@/app/_shared/listSitePages/findSitePage";
 import { LAST_UPDATED } from "./constants";
@@ -11,7 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Static privacy policy route. Single-file leaf — no helpers or sub-components.
- * Uses the marketing shell (TopBar + Footer), not the docs template.
+ * Renders the site TopBar, not the docs template; the site footer comes from
+ * the root layout's SiteFrame.
  */
 export default function PrivacyPage() {
   return (
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
 
       <main
         id="main"
-        className="max-w-[var(--layout-max-width)] mx-auto px-[20px] md:px-[64px] py-[40px]"
+        className="w-full max-w-[var(--layout-max-width)] mx-auto px-[20px] md:px-[64px] pt-[40px]"
       >
         <h1
           className="font-mono text-[color:var(--color-fg)] mb-[32px]"
@@ -141,8 +141,6 @@ export default function PrivacyPage() {
           </section>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }
