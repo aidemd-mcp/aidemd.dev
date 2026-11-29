@@ -10,9 +10,9 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-27, deployed)
+## State summary (set 2026-11-28, upgrade done, paused for session restart)
 
-SEO/AEO cycle complete, committed (eef213d, closing record 8b5aa3f) and deployed 2026-11-27 (GitHub Pages run 46110374627, success). Live check: /, /learn/, /learn/spec-kit-alternatives/, /docs/, /brain/, /observer/, /privacy/, sitemap.xml (86 URLs), robots.txt, llms.txt, llms-full.txt, feed.xml (73 entries), /.well-known/security.txt, manifest.webmanifest all 200; /learn pages show Updated 2026-11-27 · Lowmeadow LLC. Open: founder review of the six draft /learn pages ([VERIFY]/[NEEDS COLLECTION] markers); re-take 1440 visual goldens (approved); site-wide contrast task (Backlog p2); aligner pass on specs (brain spec over Brevity caps); aidemd-mcp observer fork review task. GitHub/npm metadata (#7) is NOT part of this task — it is aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata, being worked by another agent; nothing in this repo depends on it and the deploy was not held for it.
+The /aide upgrade is done (2026-11-28) and nothing is committed (the .claude/settings.json change is pending). No pipeline has started on the new request. No kanban task is tied to it yet. The session must restart before work begins.
 
 ## Kanban
 
@@ -131,11 +131,20 @@ SEO/AEO cycle complete, committed (eef213d, closing record 8b5aa3f) and deployed
 
 ## Where this cycle stopped (CRITICAL READING)
 
-Cycle closed.
+Paused before boot Step 4 (docs, discover and board not yet loaded) because the hooks upgrade requires a new session.
 
 ### What the next agent must do
 
-Next: founder review of /learn drafts; re-take visual goldens; aligner pass on specs left unreviewed (brain spec over Brevity caps); site-wide contrast task. GitHub/npm metadata (#7) is another agent's aidemd-mcp task, not next work here.
+1. Commit the .claude/settings.json hooks removal.
+2. In the new session, re-run /aide and pick up the user's request verbatim: "fix the site footer it needs to be the same footer across the entire site the learn link is missing on some. and lets make a design handoff to improve the learn index and the article pages". Footer problems the user reported, all one site-wide footer fix:
+   (a) Learn link missing from the footer on some pages. The footer must be identical site-wide.
+   (b) Docs page: the sidebar scrolls independently and the footer only renders under the main content column. The user asked: "how should we handle the footer on the docs page?" Tentative recommendation, not yet checked against the layout code: a full-width shared footer below the sidebar+content layout, with the sidebar sticky in its own scroll area and releasing when the footer enters view.
+   (c) Brain page renders two footers.
+   (d) Observer page content does not use the same padding above the footer as other pages.
+   (e) Learn page content does not push the footer to the bottom of the viewport when content is short (needs a min-height viewport layout / sticky footer).
+   Hypothesis to verify first: some pages carry their own footer markup or spacing instead of one shared layout.
+3. After the footer fix, scope a Claude Design handoff to improve the learn index and the article pages.
+4. No kanban task is tied yet. Check the board at boot and offer to create or tie one.
 
 ### What's already done and validated
 
@@ -168,9 +177,11 @@ Next: founder review of /learn drafts; re-take visual goldens; aligner pass on s
 - 2026-11-27: root part 1 built — deploy.yml fetch-depth 0; shared types (RichText inline runs for /learn copy; SiteIdentity with siteName 'aidemd.dev'); resolveGitDates (throws on shallow/failed git, memoized, --follow first add); siteIdentity (5 keys, no sameAs, tests forbid profile links and the old company name); sitemap import swapped (behaviour unchanged). tsc clean; 204 unit tests; local repo not shallow.
 - 2026-11-27 build round: docsRegistry steps 8–9 (body on request; full suite reliable, no timeout raised), structuredData 1–8, atomFeed 1–6, llmsTxt 2–5, socialShare 1–10 (incl. the #51 column fix; site card pixel-identical except the Lowmeadow footer). Full suite 626 tests / 71 files, tsc clean. Not committed.
 - 2026-11-27: repo-local git identity set to aidemd <npm@aidemd.dev> (decision #60); cbbc8d3 and earlier remain authored by bwz3rbot.
+- 2026-11-28: /aide upgrade ran. The hooks category was updated: .claude/settings.local.json now holds the AIDE hooks, and AIDE's old entries were removed from .claude/settings.json, which is now `{}` and not yet committed. Upgrader REPORT: UP TO DATE, no project-file migrations.
 
 ### What's left after the current cycle
 
+- Open from the SEO/AEO cycle (deployed 2026-11-27, eef213d + 8b5aa3f, Pages run 46110374627): founder review of the six draft /learn pages ([VERIFY]/[NEEDS COLLECTION] markers); re-take 1440 visual goldens (approved); site-wide contrast task (Backlog p2); aligner pass on specs (brain spec over Brevity caps); aidemd-mcp observer fork review task. GitHub/npm metadata (#7) is another agent's aidemd-mcp task (github-npm-and-mcp-registry-discovery-metadata), not next work here.
 - Audit report of all 79 SEO/AEO practices with sources and conflicts (2026-11-26 explorer) — the source for #37; re-run the audit if a plan needs the per-item source.
 - Pipeline ephemerals left from earlier closed features: completed todo.aide in `src/components/Expo/` — retro needs promoting before maintainer cleanup.
 - Stale '33 routes' claims: the real docs tree has 46 docs (methodology 13, commands 14, agents 12, skills 7). The specs are fixed (#27); the code mentions remain: `src/app/docs/page.tsx:26`, `src/app/sitemap.ts:15`, `src/service/docsRegistry/renderMarkdown/index.ts:173`, `src/service/docsRegistry/getDocMeta/index.test.ts:36`; the registry test passes only because it uses fixtures.
