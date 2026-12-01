@@ -6,6 +6,67 @@ Bullets that change an AIDE file format start with `[migration]` and carry `Dete
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-01
+
+### Added
+
+- Jira-style sprints, epics and a roadmap for the kanban board. The board's columns (Todo, In Progress, In Review, Done) hold only the active sprint's tasks and sit in the project's `board/` folder, beside `backlog/`, `archive/`, `sprints/` and `epics/`. The backlog holds every other unfinished task, and tasks finished in a closed sprint move to `archive/`. Sprints live in `sprints/<name>.md` (goal, start, end, planned, active or closed) and epics in `epics/<slug>.md` (title, goal, optional target date, open or done). Tasks gain optional `sprint`, `epic`, `blocked-by`, `related` and `target` fields, and those fields alone say which sprint and epic a task belongs to: no note lists tasks, and nothing is ranked by hand. The roadmap is worked out each time it is shown, from tasks and sprint dates.
+- Four new kanban guides seeded into the brain: Plan Sprint, Start Sprint, Close Sprint and Epic. Starting a sprint marks it active first and then moves its tasks onto the board. Closing one asks once where unfinished tasks go (any planned sprint, a new sprint or the backlog), archives the Done tasks and marks the sprint closed last, so a run cut off halfway is finished by running it again.
+- The observer page's board names its active sprint and its dates, and a Backlog, Epics and Roadmap view opens from the board's toolbar. The board is empty with no active sprint. Backlog lists every unarchived task grouped by sprint, the active one first, with an epic filter. Epics lists each epic's tasks. Roadmap is a read-only timeline of epics and their sprints at a Weeks, Months or Quarters scale, where opening a sprint shows its tasks.
+- `aide_upgrade`'s brain category previews one seeded brain note: `brainChange: <seed marker>` with `seedText` (the note as read) answers `seed-change` with a before and after, `seed-current`, or `seed-customized` for a note the user edited. It never writes the brain. `/aide:brain config` uses it to offer each outdated kanban guide for replacement, one note at a time, only on the user's yes.
+
+### Changed
+
+- The kanban index and the Create, Work, Manage, Move, Complete and Stash guides are rewritten for sprints and for the `board/` folder. Create puts a new task in the backlog unless a sprint is named. Manage's Done-overflow archive rule is gone; closing a sprint replaces it. The index also says which tasks are open, how a listing is grouped and ordered, and how to confirm a change landed.
+- The kanban skill and the `kanban-maintainer` agent hold no board rules of their own. Where the board is, what it records, its operations and the tools that reach it all come from the kanban index and guides in the brain, so both work with any backend.
+- The `aide-upgrader` agent may now read the brain when a `[migration]` entry's Detect names brain content, and carries out a brain-side migration the user approved, such as moving a kanban board. `/aide:upgrade` asks about the board of the project it runs in, and no other, collects what the move needs and hands it to the agent. Seeded notes and the brain config stay with `/aide:brain config`.
+- `aide_scaffold` accepts a file's frontmatter content along with the request and writes the file in its format with whatever was passed, leaving the rest as placeholders. Nothing but the folder and the type is required. At the structure gate the `aide-architect` agent creates the proposed folders this way, passing each one's path and description, and fills in nothing by hand.
+- [migration] Brain configs gain the four new kanban guide sections, and the orientation, config and kanban sections change for sprints.
+  - Detect: `.aide/config/brain.aide` lacks any of the markers `kanban-plan-sprint`, `kanban-start-sprint`, `kanban-close-sprint` or `kanban-epic`, or `aide_upgrade`'s summary lists its orientation, config or a kanban section in `staleSections`.
+  - Migrate: `/aide:brain config`. The brain category inserts the missing sections, then previews and applies each stale section through `brainChange` and `beforeHash`.
+  - Confirm: per file, one change at a time, as the brain category already asks.
+- [migration] Kanban guides already seeded into the brain are offered the new text.
+  - Detect: `kanban/kanban.md` or a `kanban/guide/<operation>.md` note for which `aide_upgrade` with `category: "brain"`, `brainChange: <its marker>` and `seedText: <the note as read>` answers `seed-change`. A note answering `seed-current` or `seed-customized` never matches.
+  - Migrate: `/aide:brain config` shows each note's before and after and, on the user's yes, writes the new note through the brain's write tool.
+  - Confirm: per file.
+- [migration] Kanban boards move to sprints, with their columns in a `board/` folder.
+  - Detect: the folder structure of this project's board in the brain, read through the brain's tools: a `todo/`, `in-progress/`, `in-review/` or `done/` folder directly under `kanban/<project>/`, with anything in it. Those folders under `kanban/<project>/board/` are the new form. An empty old column folder, which a move leaves behind because the brain's tools cannot remove folders, never counts; `backlog/`, `archive/` and sprint notes never count either, so a migrated board, a new board and a board with no sprint never match.
+  - Migrate: the `aide-upgrader` agent carries it out through the brain's tools, never the kanban skill, with the values `/aide:upgrade` got from the user, in this order. (1) Only when the old `todo/`, `in-progress/` or `in-review/` holds a task: take the project's active sprint when it has one, which is also what a rerun finds; otherwise ask the user for its name (lower-case letters, digits and hyphens, and not one `sprints/` already holds), goal, start date and end date, and write `sprints/<name>.md` with the frontmatter fields `goal`, `start`, `end` (both dates `YYYY-MM-DD`) and `status: active`, and the body `# <name>` and nothing else. (2) Set that `sprint` on every task in those three folders that names none. (3) Move the tasks: `todo/` to `board/todo/`, `in-progress/` to `board/in-progress/`, `in-review/` to `board/in-review/`, and the tasks in the old `done/` column to `archive/`, where they need no sprint. `backlog/` stays as it is, unassigned. A board with tasks only in its old `done/` column needs no sprint. A slug already at its target, a task in those three folders naming another sprint, or two active sprints is asked about, never overwritten or guessed. A run cut off anywhere still matches Detect and a rerun finishes only what is left; emptied old folders may stay and match nothing.
+  - Confirm: per file: the upgrading project's own board, and no other project's.
+
+### Fixed
+
+- Every approval question shows its content in chat again: the folder tree with its descriptions, the spec, the plan. 0.22.0 told the agent to point to the files only, so a user on a phone, or without the observer, had nothing to read. What is being approved is still on disk first.
+
+## [0.22.0] - 2026-11-30
+
+### Added
+
+- Intent specs record whether the user has approved them: `approval: proposed` or `approved`, separate from `alignment`. New specs start `proposed`, and the agents set a spec they revise back to `proposed`. `aide_frontmatter` reads and writes it, and refuses to approve a spec while any spec above it is not approved, or a plan or brief while its own spec is not. When a parent goes back to `proposed`, its children keep their approval. A spec recording none counts as approved.
+- `aide_move`: previews, then on confirmation moves or renames a planned module folder that holds only intent specs, child folders included. It corrects the specs' scopes, returns them to `proposed` and `unreviewed`, lists the session-record lines naming the old path, and, once the session has reported its start, records the move for the observer's history. It refuses a folder holding anything else at any depth.
+- `aide_discard`: lists, then on confirmation removes a planned module folder the user turned down. It refuses unless the folder holds nothing but proposed intent specs at any depth, and removes only what it listed.
+- The observer shows proposed folders and specs, marked as proposed in the tree and in Details, and opens the tree down to them, also when they arrive while the page is open. A spec counts as waiting for the user only while it is proposed.
+
+### Changed
+
+- The structure gate puts the whole proposal on disk before asking: the architect creates every proposed folder with a short proposed spec in it, and no code. The agent asks by pointing to the files, for specs and plans too, instead of pasting them into chat.
+- `aide_scaffold` creates no plan beside a spec that is not approved, and returns a refusal as an error. The implementor builds under no unapproved spec.
+- `aide_validate` reports a code-less spec as `approved-without-code` instead of `orphaned-spec`, never reports a proposed one, and flags a missing or invalid `approval`. `orphaned-spec` is left for a code-less spec whose approval cannot be read.
+- `aide_discover` and the terminal tree mark proposed specs.
+- [migration] Intent specs of built modules record `approval`.
+  - Detect: an intent spec (any `.aide` file that is not a plan, brief, todo list, research file, session record or brain config) with no `approval:` in its frontmatter, whose folder or a folder beneath it holds code, or holds a plan beside the spec that is approved or completed. The project root intent spec with no `approval:` matches too. A spec already recording `approved` or `proposed` does not match.
+  - Migrate: `aide_frontmatter` with `field: "approval"` and `value: "approved"`, specs nearest the root first, because a spec is not approved below one that is not.
+  - Confirm: once, as a batch.
+- [migration] Intent specs with nothing built yet record `approval`.
+  - Detect: an intent spec (any `.aide` file that is not a plan, brief, todo list, research file, session record or brain config) with no `approval:` in its frontmatter, whose folder and the folders beneath it hold neither code nor an approved or completed plan. The project root intent spec never matches.
+  - Migrate: `aide_frontmatter` with `field: "approval"`, after the batch above: `approved` when the user has agreed to the spec, `proposed` when it is still a proposal.
+  - Confirm: per file, offering the folder's git history and any mention in `.aide/session.aide` as evidence.
+
+### Fixed
+
+- AIDE's hooks setup (`aidemd-mcp init`, `aide_init` and the `/aide:upgrade` hooks category) now adds `.claude/settings.local.json` to the project's own `.gitignore` even when this machine's global git excludes already ignore it. Before, a global rule such as `**/.claude/settings.local.json` meant no project line was written, so teammates, CI and fresh clones saw the file as untracked and could commit one machine's hook paths. The decision now reads only the project's root `.gitignore`. A line that already covers the file (`.claude/settings.local.json`, `/.claude/settings.local.json`, `**/.claude/settings.local.json`, `.claude/` or `/.claude/`) is kept and nothing is added. A later `!` line counts as un-ignoring it, so the line is appended at the end. A project that isn't a git repository still gets no `.gitignore` line. In a project whose hooks are otherwise current, `aide_info` lists `hooks` until the line is added.
+- `aidemd-mcp init` no longer defers AIDE's hooks to `/aide:upgrade` when the only change to an existing file is adding that one line to `.gitignore`. It applies the hooks in the same run and reports the `.gitignore` as updated.
+
 ## [0.21.1] - 2026-11-29
 
 ### Fixed

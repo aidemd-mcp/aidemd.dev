@@ -1,18 +1,18 @@
 {
   "docs/index": {
-    "publishedAt": "2026-11-25T12:55:10-07:00",
-    "sourceCommit": "32d92f0",
-    "previousCommit": "3e9bcbe"
+    "publishedAt": "2026-12-01T10:46:42-07:00",
+    "sourceCommit": "a106879",
+    "previousCommit": "abe807f"
   },
   "docs/aide-spec": {
-    "publishedAt": "2026-10-26T07:50:32-07:00",
-    "sourceCommit": "dc41576",
-    "previousCommit": "c84d27c"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "docs/aide-template": {
-    "publishedAt": "2026-10-26T07:50:32-07:00",
-    "sourceCommit": "dc41576",
-    "previousCommit": "2421374"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "dc41576"
   },
   "docs/progressive-disclosure": {
     "publishedAt": "2026-05-08T17:39:03-07:00",
@@ -30,9 +30,9 @@
     "previousCommit": "2d6ecdd"
   },
   "docs/plan-aide": {
-    "publishedAt": "2026-10-26T09:08:58-07:00",
-    "sourceCommit": "7b8756d",
-    "previousCommit": "dc41576"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "docs/todo-aide": {
     "publishedAt": "2026-10-25T15:07:00-07:00",
@@ -50,19 +50,19 @@
     "previousCommit": "8e1a8fb"
   },
   "docs/brain-aide": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "db73577"
+    "publishedAt": "2026-12-01T06:33:33-07:00",
+    "sourceCommit": "fe71321",
+    "previousCommit": "a8c38a4"
   },
   "docs/cascading-alignment": {
-    "publishedAt": "2026-10-25T15:07:00-07:00",
-    "sourceCommit": "2421374",
-    "previousCommit": "027f166"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "2421374"
   },
   "docs/changelog": {
-    "publishedAt": "2026-11-29T04:41:49-07:00",
-    "sourceCommit": "dff0c82",
-    "previousCommit": "0597d58"
+    "publishedAt": "2026-12-01T11:13:53-07:00",
+    "sourceCommit": "ad37132",
+    "previousCommit": "a106879"
   },
   "commands/aide/aide": {
     "publishedAt": "2026-11-25T12:55:10-07:00",
@@ -75,9 +75,9 @@
     "previousCommit": "6ff0b77"
   },
   "commands/aide/spec": {
-    "publishedAt": "2026-10-25T20:43:12-07:00",
-    "sourceCommit": "c84d27c",
-    "previousCommit": "3e9bcbe"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "commands/aide/synthesize": {
     "publishedAt": "2026-10-09T20:30:27-07:00",
@@ -85,14 +85,14 @@
     "previousCommit": "9a7a094"
   },
   "commands/aide/plan": {
-    "publishedAt": "2026-11-26T15:46:35-07:00",
-    "sourceCommit": "c584151",
-    "previousCommit": "dc41576"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "c584151"
   },
   "commands/aide/build": {
-    "publishedAt": "2026-10-26T09:08:58-07:00",
-    "sourceCommit": "7b8756d",
-    "previousCommit": "2421374"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "7b8756d"
   },
   "commands/aide/qa": {
     "publishedAt": "2026-11-26T15:46:35-07:00",
@@ -105,9 +105,9 @@
     "previousCommit": "2421374"
   },
   "commands/aide/upgrade": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "c268ace"
+    "publishedAt": "2026-12-01T10:46:42-07:00",
+    "sourceCommit": "a106879",
+    "previousCommit": "ad0b4dd"
   },
   "commands/aide/update-playbook": {
     "publishedAt": "2026-04-28T18:22:30-07:00",
@@ -125,9 +125,9 @@
     "previousCommit": "c27c166"
   },
   "commands/aide/brain": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "db73577"
+    "publishedAt": "2026-11-29T20:49:35-07:00",
+    "sourceCommit": "744085a",
+    "previousCommit": "a8c38a4"
   },
   "commands/aide/handoff": {
     "publishedAt": "2026-05-21T18:27:32-07:00",
@@ -135,9 +135,9 @@
     "previousCommit": "8e30d9d"
   },
   "agents/aide/aide-spec-writer": {
-    "publishedAt": "2026-10-25T20:43:12-07:00",
-    "sourceCommit": "c84d27c",
-    "previousCommit": "3e9bcbe"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "agents/aide/aide-domain-expert": {
     "publishedAt": "2026-04-28T11:55:52-07:00",
@@ -145,19 +145,19 @@
     "previousCommit": "ed84d94"
   },
   "agents/aide/aide-strategist": {
-    "publishedAt": "2026-10-25T15:07:00-07:00",
-    "sourceCommit": "2421374",
-    "previousCommit": "1274665"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "2421374"
   },
   "agents/aide/aide-architect": {
-    "publishedAt": "2026-11-26T14:04:36-07:00",
-    "sourceCommit": "aab95a1",
-    "previousCommit": "32d92f0"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "agents/aide/aide-implementor": {
-    "publishedAt": "2026-10-26T09:08:58-07:00",
-    "sourceCommit": "7b8756d",
-    "previousCommit": "2421374"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "7b8756d"
   },
   "agents/aide/aide-qa": {
     "publishedAt": "2026-10-25T15:07:00-07:00",
@@ -170,14 +170,14 @@
     "previousCommit": "7b8756d"
   },
   "agents/aide/aide-aligner": {
-    "publishedAt": "2026-10-25T15:07:00-07:00",
-    "sourceCommit": "2421374",
-    "previousCommit": "9a7a094"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "2421374"
   },
   "agents/aide/aide-explorer": {
-    "publishedAt": "2026-04-19T00:58:17-07:00",
-    "sourceCommit": "221ae50",
-    "previousCommit": "1a5d2e8"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "221ae50"
   },
   "agents/aide/aide-maintainer": {
     "publishedAt": "2026-10-25T19:45:00-07:00",
@@ -185,14 +185,14 @@
     "previousCommit": "2421374"
   },
   "agents/aide/aide-upgrader": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "32d92f0"
+    "publishedAt": "2026-12-01T10:46:42-07:00",
+    "sourceCommit": "a106879",
+    "previousCommit": "abe807f"
   },
   "agents/kanban/kanban-maintainer": {
-    "publishedAt": "2026-10-10T07:53:11-07:00",
-    "sourceCommit": "82cab85",
-    "previousCommit": "25a7943"
+    "publishedAt": "2026-12-01T06:33:33-07:00",
+    "sourceCommit": "fe71321",
+    "previousCommit": "ad0b4dd"
   },
   "skills/study-playbook": {
     "publishedAt": "2026-04-27T11:39:09-07:00",
@@ -205,9 +205,9 @@
     "previousCommit": "6ff0b77"
   },
   "skills/aide": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "66582a1"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "skills/aide-handoff": {
     "publishedAt": "2026-10-25T15:07:00-07:00",
@@ -215,24 +215,24 @@
     "previousCommit": "8e1a8fb"
   },
   "skills/kanban": {
-    "publishedAt": "2026-10-10T09:48:57-07:00",
-    "sourceCommit": "aaab587",
-    "previousCommit": "82cab85"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "feb3b05"
   },
   "skills/aide-brain-author": {
-    "publishedAt": "2026-11-25T23:39:35-07:00",
-    "sourceCommit": "db73577",
-    "previousCommit": "10d12c5"
+    "publishedAt": "2026-12-01T06:33:33-07:00",
+    "sourceCommit": "fe71321",
+    "previousCommit": "db73577"
   },
   "skills/aide-observer": {
-    "publishedAt": "2026-11-26T21:04:07-07:00",
-    "sourceCommit": "c268ace",
-    "previousCommit": "aab95a1"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "c268ace"
   },
   "reference/tools/index": {
-    "publishedAt": "2026-11-29T00:26:47-07:00",
-    "sourceCommit": "a8c38a4",
-    "previousCommit": "0372145"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "reference/tools/aide_info": {
     "publishedAt": "2026-11-26T21:04:07-07:00",
@@ -240,8 +240,9 @@
     "previousCommit": "0372145"
   },
   "reference/tools/aide_discover": {
-    "publishedAt": "2026-11-26T14:04:23-07:00",
-    "sourceCommit": "0372145"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "0372145"
   },
   "reference/tools/aide_read": {
     "publishedAt": "2026-11-26T14:04:23-07:00",
@@ -252,20 +253,31 @@
     "sourceCommit": "0372145"
   },
   "reference/tools/aide_validate": {
-    "publishedAt": "2026-11-26T14:04:23-07:00",
-    "sourceCommit": "0372145"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "0372145"
   },
   "reference/tools/aide_scaffold": {
-    "publishedAt": "2026-11-26T14:04:23-07:00",
-    "sourceCommit": "0372145"
+    "publishedAt": "2026-12-01T04:03:40-07:00",
+    "sourceCommit": "ad0b4dd",
+    "previousCommit": "abe807f"
   },
   "reference/tools/aide_frontmatter": {
-    "publishedAt": "2026-11-26T14:04:23-07:00",
-    "sourceCommit": "0372145"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "0372145"
   },
   "reference/tools/aide_cleanup": {
     "publishedAt": "2026-11-26T14:04:23-07:00",
     "sourceCommit": "0372145"
+  },
+  "reference/tools/aide_move": {
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f"
+  },
+  "reference/tools/aide_discard": {
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f"
   },
   "reference/tools/aide_brain": {
     "publishedAt": "2026-11-26T14:04:23-07:00",
@@ -276,9 +288,9 @@
     "sourceCommit": "0372145"
   },
   "reference/tools/aide_upgrade": {
-    "publishedAt": "2026-11-26T21:04:07-07:00",
-    "sourceCommit": "c268ace",
-    "previousCommit": "0372145"
+    "publishedAt": "2026-11-29T20:49:35-07:00",
+    "sourceCommit": "744085a",
+    "previousCommit": "7ca7d03"
   },
   "reference/tools/aide_observer_start": {
     "publishedAt": "2026-11-26T21:04:07-07:00",
@@ -286,9 +298,9 @@
     "previousCommit": "0372145"
   },
   "reference/tools/aide_observer_event": {
-    "publishedAt": "2026-11-26T21:04:07-07:00",
-    "sourceCommit": "c268ace",
-    "previousCommit": "0372145"
+    "publishedAt": "2026-11-30T07:47:19-07:00",
+    "sourceCommit": "abe807f",
+    "previousCommit": "c268ace"
   },
   "reference/tools/aide_observer_end_session": {
     "publishedAt": "2026-11-26T21:04:07-07:00",
