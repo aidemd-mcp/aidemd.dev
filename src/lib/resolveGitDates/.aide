@@ -1,6 +1,7 @@
 ---
 scope: src/lib/resolveGitDates
 alignment: unreviewed
+approval: approved
 description: The single source of true page dates, answering for any content file when it was first published and when it was last modified, read only from version history.
 intent: >
   Search signals depend on honest dates. Given a content file, this module

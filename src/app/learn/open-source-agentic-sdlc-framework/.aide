@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/open-source-agentic-sdlc-framework
 alignment: unreviewed
+approval: approved
 description: The /learn answer page for 'open source agentic sdlc framework' — intent-driven AIDE (aidemd) mapped onto the classic software lifecycle, with only the true open-source facts.
 intent: >
   This page answers people searching for an open source agentic SDLC framework.

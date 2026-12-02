@@ -1,6 +1,7 @@
 ---
 scope: src/app/observer
 alignment: unreviewed
+approval: approved
 description: Short product-first feature page explaining the observer, the local live view of every AIDE session's pipeline position, built from Variant A of the observer design handoff.
 intent: >
   A short (about 500–1,000 words) product-first feature page that explains the

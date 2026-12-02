@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/mcp-server-for-development-workflow
 alignment: unreviewed
+approval: approved
 description: The /learn install quickstart for people searching 'mcp server for development workflow', covering what the aidemd MCP server adds, the real install, the first run and its tools.
 intent: >
   This page answers people searching 'mcp server for development workflow'

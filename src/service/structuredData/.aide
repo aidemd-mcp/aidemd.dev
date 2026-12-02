@@ -1,6 +1,7 @@
 ---
 scope: src/service/structuredData
 alignment: unreviewed
+approval: approved
 description: Builds the machine-readable records that tell search and answer engines what each page is, all pointing back to one Lowmeadow LLC site identity.
 intent: >
   Search and answer engines read a page's structured data to learn what the

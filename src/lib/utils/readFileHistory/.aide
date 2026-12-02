@@ -1,6 +1,7 @@
 ---
 scope: src/lib/utils/readFileHistory
 alignment: unreviewed
+approval: approved
 description: The shared reader of the repository's version history, answering for any file when it was first added, when it last changed and which commit last touched it.
 intent: >
   Page dates and doc commit links both depend on the repository's version

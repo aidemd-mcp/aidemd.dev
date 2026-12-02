@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/intent-driven-engineering
 alignment: unreviewed
+approval: approved
 description: The /learn definition page for intent-driven engineering — what it is, a glossary of AIDE's core terms that other pages link into, and a short FAQ for searchers.
 intent: >
   People who search "intent driven engineering" or "intent-driven development"

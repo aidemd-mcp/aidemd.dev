@@ -1,6 +1,7 @@
 ---
 scope: src/service/atomFeed
 alignment: unreviewed
+approval: approved
 description: Renders a valid Atom feed of the site's docs and /learn pages from page data it is handed, so readers and agents learn when content changes.
 intent: >
   Feed readers and AI agents subscribe to aidemd.dev to learn when its docs and

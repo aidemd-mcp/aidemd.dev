@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: Expo footer fix and the @aidemd-mcp/aidemd rename shipped 2026-11-29; next task from the Backlog.
+  aidemd.dev: on @aidemd-mcp/aidemd 0.24.0; board migrated to the sprint layout; next task from the Backlog.
 ---
 
 # AIDE SESSION
@@ -10,22 +10,22 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-11-29, Expo fix + package rename shipped)
+## State summary (set 2026-12-01, 0.24.0 migrations applied)
 
-Pushed main: 74c24cb (session), c47bea9 (Expo rises above the site footer), b501507 (npm package rename). GitHub Pages run 46239933302 succeeded; live /, /learn/mcp-server-for-development-workflow/, /observer/, /brain/ show `npx @aidemd-mcp/aidemd@latest init` with no `@aidemd-mcp/server` left; llms.txt shows the new install line. Before the rename deploy: tsc clean, unit 1234/1234, test:seo 329/329, test:visual 6/6. Task expo-mascot-covers-the-footer-links-on-the-landing-page moved to Done (user approved, progress stashed). Working tree clean apart from this record.
+aide server 0.24.0; aide_info reports outdated empty, behind null, brain ok. Methodology synced to 0.23.0 (2fdb760) and 0.24.0 (21c26b5) on 2026-12-01; the 0.24.0 brain.aide template update (kanban section rewritten for sprints, epics and roadmap) was on disk uncommitted and is committed with this record. /aide:upgrade this session: every package category current; upgrader migrations applied with the user's approval: (a) 0.23.0 board move — kanban/aidemd-dev done/ → archive/ (4 tasks), the 5 backlog tasks stay in backlog/ unassigned, no sprint created; the empty old done/ and in-progress/ folders are left in the vault (the brain tools cannot delete folders); (b) 0.22.0 `approval: approved` recorded on 22 built specs (root + 21 modules); (c) 0.24.0 obsolete .claude/commands/aide.md deleted. No pipeline in flight; no sprint; board empty.
 
 ## Kanban
 
-- `expo-mascot-covers-the-footer-links-on-the-landing-page` (Done, p1 bug) — shipped c47bea9 (2026-11-29)
-- `unify-the-site-footer-across-every-page` (Done, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
-- `design-handoff-for-the-learn-index-and-article-pages` (Done, p2 feature) — Variant A of the /learn handoff, shipped 3880702 (2026-11-28)
+- `expo-mascot-covers-the-footer-links-on-the-landing-page` (Archived, p1 bug) — shipped c47bea9 (2026-11-29)
+- `unify-the-site-footer-across-every-page` (Archived, p1 bug) — one identical footer site-wide: learn link missing on some pages, docs footer only under the content column, /brain two footers, /observer spacing above footer, /learn footer not at viewport bottom on short pages
+- `design-handoff-for-the-learn-index-and-article-pages` (Archived, p2 feature) — Variant A of the /learn handoff, shipped 3880702 (2026-11-28)
 - `reconcile-the-landing-page-with-terminal-html` (Backlog, p2 bug) — / vs Terminal.html drift; spec-gap: which is authoritative; explain-before-fixing rule (#70)
 - `fix-brain-typography-drift-against-its-handoff` (Backlog, p2 bug) — /brain and /brain/recipes line-height drift vs the handoff; no mobile handoff layout; explain-before-fixing rule (#70)
-- `aidemd-dev-hooks-observer-docs-and-seo-aeo` (Done) — hooks docs + /observer (3384fed) and SEO/AEO (eef213d, 8b5aa3f) shipped and deployed 2026-11-27; moved to Done 2026-11-27 (user approved). GitHub/npm metadata (#7) tracked separately on aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata.
+- `aidemd-dev-hooks-observer-docs-and-seo-aeo` (Archived) — hooks docs + /observer (3384fed) and SEO/AEO (eef213d, 8b5aa3f) shipped and deployed 2026-11-27; moved to Done 2026-11-27 (user approved). GitHub/npm metadata (#7) tracked separately on aidemd-mcp task github-npm-and-mcp-registry-discovery-metadata.
 - `site-wide-text-contrast-lighthouse-accessibility-100` (Backlog, p2) — site-wide text contrast follow-up (#56)
 - `github-npm-and-mcp-registry-discovery-metadata` (aidemd-mcp project, Backlog, p1) — GitHub About/website/topics/README/social preview/releases/CITATION.cff, npm homepage/description/keywords, empty site repos, MCP Registry server.json refresh and MCP directory listings; done from the aidemd-mcp repo, not from this site; private vulnerability reporting already enabled 2026-11-27
 - `ses-inbound-forwarding-for-security-aidemd-dev` (Backlog, p2) — SES inbound forwarding for security@aidemd.dev to the founder's Gmail; then security.txt adds the email contact
-- `restructure-aidemd-dev-landing-page` (Backlog) — landing page restructure; not part of this work
+- `restructure-aidemd-dev-landing-page` (Backlog, p1) — landing page restructure from the copy draft; overlaps reconcile-the-landing-page-with-terminal-html
 - `add-aide-reference-folder-destructure-tools-add-hooks` (aidemd-mcp project; shipped in @aidemd-mcp/server 0.19.0) — `.aide/reference/` with tools and hooks; unblocked the site's Hooks docs and the /observer Hooks link
 - `fix-shipped-doc-relative-links` (aidemd-mcp project; shipped in @aidemd-mcp/server 0.19.1, synced here in d8b9c2e) — fixed the five one-level-short relative links in shipped command/skill docs
 - `transfer-aide-trademark-and-copyright-to-lowmeadow-llc` (aidemd-mcp project, Todo, p0) — assign the AIDE trademark and copyright from TetsuKodai Group LLC to Lowmeadow LLC: brain agent researches and drafts the assignment (2026-11-27), registered agent signs; settle the license question; then update LICENSE, package.json and README in aidemd-mcp
@@ -154,17 +154,19 @@ Pushed main: 74c24cb (session), c47bea9 (Expo rises above the site footer), b501
 
 ## Where this cycle stopped (CRITICAL READING)
 
-Expo fix and package rename shipped; no pipeline in flight.
+0.24.0 migrations applied and committed; no pipeline in flight.
 
 ### What the next agent must do
 
-1. In a new session, install the renamed @aidemd-mcp/aidemd package here (the /aide boot upgrade) and run /aide:upgrade so the AIDE-owned docs stop naming @aidemd-mcp/server (user, 2026-11-29); then deploy so /docs updates.
+1. Pick the next Backlog task with the user (restructure-aidemd-dev-landing-page is the only p1; it overlaps reconcile-the-landing-page-with-terminal-html); under the sprint layout a task enters work through a sprint (plan/start sprint operations).
 2. Decide with the user whether the 2–3 frame Expo trail and the 80px mobile sprite vs the spec's 140px need tasks (#70).
 3. Founder review of 19 [VERIFY] markers in /learn copy.
-4. Next Backlog task.
 
 ### What's already done and validated
 
+- 2026-12-01: /aide:upgrade migrations (board → sprint layout, 22 approvals, aide.md deleted) applied and verified (kanban CHECK: 5 backlog, 4 archive, no stranded tasks); committed with the 0.24.0 brain.aide.
+- 2026-12-01: methodology synced to 0.23.0 (2fdb760) and 0.24.0 (21c26b5).
+- 2026-11-29: @aidemd-mcp/aidemd 0.21.1 installed and methodology synced (585c8e8), deployed via Pages run 46259024332; AIDE-owned docs renamed except the historical changelog.
 - 2026-11-29: expo-mascot-covers-the-footer-links-on-the-landing-page moved to Done (user approved).
 - 2026-11-29: c47bea9 (Expo) and b501507 (rename to @aidemd-mcp/aidemd) pushed with 74c24cb; Pages run 46239933302 succeeded; live install lines verified.
 - 2026-11-29: Expo footer-clearance fix built and QA-passed (#77).
@@ -257,6 +259,8 @@ Expo fix and package rename shipped; no pipeline in flight.
 - Convention drift (architect 2026-11-28, not in scope): src/app/learn/_components/{LearnArticle, LearnHeader, LearnBreadcrumb, LearnSection, LearnIndexList} repeat the parent folder name (playbook: the folder is the namespace).
 - FAQ anchors follow question text; copy records have no FAQ id field.
 - Convention drift (architect 2026-11-29, not in scope): src/types/expo.ts and src/data/expoTips.ts are flat files (should be <name>/index.ts).
+- Empty old-layout folders kanban/aidemd-dev/done/ and in-progress/ in the vault — remove by hand.
+- Seeded brain kanban notes (kanban/kanban.md, guides) not checked against the 0.23/0.24 seed text with /aide:brain config seedText previews.
 
 ## Process discipline (permanent)
 

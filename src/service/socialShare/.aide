@@ -1,6 +1,7 @@
 ---
 scope: src/service/socialShare
 alignment: unreviewed
+approval: approved
 description: "Renders aidemd.dev's 1200×630 share cards from one in-repo design — the site card, and a card per docs page, docs section index and /learn page carrying that page's title."
 intent: >
   When an aidemd.dev link is pasted into a chat or social feed, the preview

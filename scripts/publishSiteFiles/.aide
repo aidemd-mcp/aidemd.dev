@@ -1,6 +1,7 @@
 ---
 scope: scripts/publishSiteFiles
 alignment: unreviewed
+approval: approved
 description: The pre-deploy build step that publishes every file machines read about the site from the one page list and its true dates, and fails the build rather than ship a broken one.
 intent: >
   Before every deploy, this step publishes the files search engines, answer

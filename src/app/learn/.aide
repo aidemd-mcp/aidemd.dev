@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn
 alignment: unreviewed
+approval: approved
 description: The /learn section — an index and six answer pages built from Variant A of the /learn design handoff, giving people who search intent-driven engineering topics a direct, crawler-readable answer.
 intent: >
   /learn is where people searching for intent-driven engineering, spec-driven

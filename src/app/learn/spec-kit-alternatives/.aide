@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/spec-kit-alternatives
 alignment: unreviewed
+approval: approved
 description: The /learn page answering spec-kit alternatives and spec-kit vs OpenSpec, with an honest feature table of the spec-driven tools and intent-driven AIDE, and who each one fits.
 intent: >
   This page answers people searching 'spec-kit alternatives' and 'spec-kit vs

@@ -1,6 +1,7 @@
 ---
 scope: src/service/llmsTxt
 alignment: unreviewed
+approval: approved
 description: "Composes the site's two agent-facing documents from page data it is handed — a short llms.txt map of the docs, /learn and feature pages, and a full-text llms-full.txt."
 intent: >
   When an agent fetches aidemd.dev's llms.txt, it learns in seconds what AIDE,

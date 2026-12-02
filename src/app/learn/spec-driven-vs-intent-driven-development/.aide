@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/spec-driven-vs-intent-driven-development
 alignment: unreviewed
+approval: approved
 description: The /learn page answering spec-driven development vs intent-driven development, with a direct answer, a comparison table and a fair account of the criticisms of spec-driven.
 intent: >
   This page answers people searching 'spec-driven development vs intent-driven

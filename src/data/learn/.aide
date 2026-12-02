@@ -1,6 +1,7 @@
 ---
 scope: src/data/learn
 alignment: unreviewed
+approval: approved
 description: The single source of every /learn page's words — one copy record per page plus the six pages in priority order — drafted from SEO/AEO research and marked draft for founder review.
 intent: >
   The /learn pages exist to be found and quoted by people searching for

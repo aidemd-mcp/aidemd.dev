@@ -1,6 +1,7 @@
 ---
 scope: src/app/_shared/listSitePages
 alignment: unreviewed
+approval: approved
 description: The one list of every indexable page on the site, each with its canonical URL, title, description, kind, breadcrumb, share image and dates proven by version history.
 intent: >
   Every surface that names or dates a page (the sitemap, feed, llms files,

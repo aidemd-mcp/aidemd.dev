@@ -1,6 +1,7 @@
 ---
 scope: src/service/docsRegistry
 alignment: unreviewed
+approval: approved
 description: Turns every markdown doc across six content roots into a deterministically ordered build-time route registry with commit hashes, true dates and rendered HTML, and each doc's markdown body on request.
 intent: >
   At build time, discover every markdown doc the @aidemd-mcp/aidemd package

@@ -1,6 +1,7 @@
 ---
 scope: src/app/learn/claude-code-subagents-pipeline
 alignment: unreviewed
+approval: approved
 description: The /learn how-to on Claude Code subagent pipelines, walking each stage AIDE runs with one fresh subagent per stage and showing how hooks and the observer track a session.
 intent: >
   This page answers people searching 'claude code subagents pipeline' and,

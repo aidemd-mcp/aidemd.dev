@@ -1,6 +1,7 @@
 ---
 scope: .
 alignment: unreviewed
+approval: approved
 description: aidemd.dev marketing landing, canonical docs, /learn pages and custom feature pages for the intent-driven AIDE methodology and @aidemd-mcp/aidemd, statically exported as the public reference.
 intent: >
   aidemd.dev is the public, canonical home of the AIDE (Autonomous Intent-Driven

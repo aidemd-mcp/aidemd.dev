@@ -1,6 +1,7 @@
 ---
 scope: src/data/siteIdentity
 alignment: unreviewed
+approval: approved
 description: The site's one identity record, credited to Lowmeadow LLC, holding the organization name, site address, logo address, search-facing site name and security report contact.
 intent: >
   Every surface that says who publishes the site reads it from one record.
