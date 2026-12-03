@@ -60,9 +60,9 @@
     "previousCommit": "abe807f"
   },
   "docs/changelog": {
-    "publishedAt": "2026-12-03T00:50:11-07:00",
-    "sourceCommit": "0230287",
-    "previousCommit": "bbf01ec"
+    "publishedAt": "2026-12-03T02:25:30-07:00",
+    "sourceCommit": "7413404",
+    "previousCommit": "b26abcf"
   },
   "agents/aide/aide-spec-writer": {
     "publishedAt": "2026-12-02T23:00:03-07:00",
@@ -210,9 +210,9 @@
     "previousCommit": "c27c166"
   },
   "skills/aide-upgrade": {
-    "publishedAt": "2026-12-03T00:19:30-07:00",
-    "sourceCommit": "bbf01ec",
-    "previousCommit": "591067c"
+    "publishedAt": "2026-12-03T02:17:43-07:00",
+    "sourceCommit": "b26abcf",
+    "previousCommit": "bbf01ec"
   },
   "skills/aide-brain": {
     "publishedAt": "2026-12-03T00:19:30-07:00",
@@ -284,9 +284,9 @@
     "previousCommit": "0372145"
   },
   "reference/tools/aide_upgrade": {
-    "publishedAt": "2026-12-03T00:19:30-07:00",
-    "sourceCommit": "bbf01ec",
-    "previousCommit": "591067c"
+    "publishedAt": "2026-12-03T02:17:43-07:00",
+    "sourceCommit": "b26abcf",
+    "previousCommit": "bbf01ec"
   },
   "reference/tools/aide_observer_start": {
     "publishedAt": "2026-11-26T21:04:07-07:00",
