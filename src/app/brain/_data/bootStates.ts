@@ -20,18 +20,18 @@ export const BOOT_STATES: readonly BootStateEntry[] = [
     id: "no-brain-aide",
     kind: "no-brain-aide",
     what: ".aide/config/brain.aide is missing.",
-    fix: "npx @aidemd-mcp/aidemd@latest init",
+    fix: "npx @aidemd-mcp/aidemd-mcp@latest init",
   },
   {
     id: "no-mcp-entry",
     kind: "no-mcp-entry",
     what: ".mcp.json has no brain entry, or args still have null.",
-    fix: "/aide:brain config → npx @aidemd-mcp/aidemd@latest sync → restart",
+    fix: "/aide:brain config → npx @aidemd-mcp/aidemd-mcp@latest sync → restart",
   },
   {
     id: "mcp-drift",
     kind: "mcp-drift",
     what: "brain.aide and .mcp.json disagree.",
-    fix: "npx @aidemd-mcp/aidemd@latest sync → restart",
+    fix: "npx @aidemd-mcp/aidemd-mcp@latest sync → restart",
   },
 ];

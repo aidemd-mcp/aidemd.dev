@@ -171,7 +171,7 @@ describe("claudeCodeSubagentsPipeline", () => {
     const codeBlocks = copy.sections.flatMap((section) =>
       section.blocks.flatMap((block) => (block.kind === "code" ? [block] : [])),
     );
-    expect(codeBlocks).toEqual([{ kind: "code", lang: "bash", code: "npx @aidemd-mcp/aidemd@latest init" }]);
+    expect(codeBlocks).toEqual([{ kind: "code", lang: "bash", code: "npx @aidemd-mcp/aidemd-mcp@latest init" }]);
   });
 
   it("lists the four related links the page spec names", () => {

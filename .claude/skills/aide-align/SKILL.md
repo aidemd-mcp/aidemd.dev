@@ -1,6 +1,13 @@
-# /aide:align — Alignment Phase
+---
+name: aide-align
+description: >
+  Alignment phase of the AIDE pipeline, run by the aide-aligner agent: checks that specs across the intent tree agree with their ancestors and stay within the Brevity Contract, writing todo.aide where they drift. Use when the user asks /aide to check alignment, spec consistency or intent drift, or when the orchestrator suggests an alignment check.
+user-invocable: false
+---
 
-> **Agent:** This command is executed by the `aide-aligner` agent.
+# aide-align — Alignment Phase
+
+> **Agent:** This skill is executed by the `aide-aligner` agent.
 
 Verify spec-vs-spec alignment and brevity across the intent tree. This is NOT QA — QA checks code against a spec; alignment checks whether specs are consistent with their ancestors *and* internally tight against the [Brevity Contract](../../../.aide/docs/aide-spec.md#brevity-contract). The aligner runs three passes per walk:
 
@@ -20,5 +27,5 @@ The aligner produces `todo.aide` at every misaligned node with concrete items ta
 - [ ] For misaligned specs: move the leaf spec's `alignment` to `misaligned` with `aide_frontmatter` and produce `todo.aide` at the leaf with items from any pass that found drift
 - [ ] For aligned specs (no drift across all three passes): move the spec's `alignment` to `aligned` with `aide_frontmatter`
 - [ ] Report results with verdict (ALIGNED/MISALIGNED), count of specs checked, total drift count broken down by pass (cascade / brevity / sibling-redundancy), and `todo.aide` paths created
-- [ ] Recommended next step depends on the dominant category: cascade or sibling-redundancy → `/aide:spec` to revise the flagged specs; brevity → `/aide:refactor --specs <path>` for a batched cascade-aware sweep
+- [ ] Recommended next step depends on the dominant category: cascade or sibling-redundancy → `aide-spec` to revise the flagged specs; brevity → `aide-refactor --specs <path>` for a batched cascade-aware sweep
 - [ ] Do NOT rewrite specs — flag only

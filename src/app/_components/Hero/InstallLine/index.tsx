@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-const DISPLAY_CMD = "$ npx @aidemd-mcp/aidemd@latest init";
-const COPY_CMD = "npx @aidemd-mcp/aidemd@latest init";
+const DISPLAY_CMD = "$ npx @aidemd-mcp/aidemd-mcp@latest init";
+const COPY_CMD = "npx @aidemd-mcp/aidemd-mcp@latest init";
 
 /**
  * Install command line with copy-to-clipboard.

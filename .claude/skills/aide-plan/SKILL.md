@@ -1,6 +1,13 @@
-# /aide:plan — Plan Phase
+---
+name: aide-plan
+description: >
+  Plan phase of the AIDE pipeline, run by the aide-architect agent: turns an approved intent spec into a checkboxed plan.aide (and updates brief.aide). Use when the orchestrator delegates planning or the user asks /aide to plan a module.
+user-invocable: false
+---
 
-> **Agent:** This command is executed by the `aide-architect` agent.
+# aide-plan — Plan Phase
+
+> **Agent:** This skill is executed by the `aide-architect` agent.
 
 Translate the intent spec into a step-by-step implementation plan. Output: `plan.aide` (the build recipe). The spec may be in one of two shapes: **Shape A** (synthesize ran — body sections filled, sibling `brief.aide` exists) or **Shape B** (synthesize skipped — frontmatter only, no `brief.aide`; the orchestrator's delegation prompt carries the user's implementation context as the architectural input). For Shape A, UPDATE `brief.aide` as planning surfaces new commitments. For Shape B, CREATE `brief.aide` only if planning surfaces commitments worth recording. See [plan.aide spec](../../../.aide/docs/plan-aide.md) and [brief.aide spec](../../../.aide/docs/brief-aide.md).
 
@@ -29,4 +36,4 @@ Translate the intent spec into a step-by-step implementation plan. Output: `plan
 - [ ] Every plan step must be traceable back to a line in the `.aide` spec, a `brief.aide` commitment, or a rule in the coding playbook. If a step has no source, cut it or find the rule that justifies it
 - [ ] If the spec is ambiguous, stop and escalate back to the spec writer (via the orchestrator) rather than inventing an answer
 - [ ] **PAUSE for user approval.** Return the paths of BOTH `plan.aide` and the updated `brief.aide`, on disk and `proposed`, for the user to review as files, and do not proceed until the user approves them. Iterate if the user requests changes
-- [ ] Hand the approved plan + brief to the implementor via `/aide:build`
+- [ ] Hand the approved plan + brief to the implementor via `aide-build`

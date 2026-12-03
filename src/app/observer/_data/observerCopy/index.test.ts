@@ -17,7 +17,7 @@ const blocked = observerCopy.own.replies.blocked;
 
 describe("observerCopy — install command", () => {
   it("is the approved npx line", () => {
-    expect(observerCopy.install).toBe("npx @aidemd-mcp/aidemd@latest init");
+    expect(observerCopy.install).toBe("npx @aidemd-mcp/aidemd-mcp@latest init");
   });
 });
 

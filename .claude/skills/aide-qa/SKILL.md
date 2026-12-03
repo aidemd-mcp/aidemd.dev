@@ -1,6 +1,13 @@
-# /aide:qa — QA Phase
+---
+name: aide-qa
+description: >
+  QA phase of the AIDE pipeline, run by the aide-qa agent: verifies the built code against the spec's outcomes and writes todo.aide with the issues found. Use when a build is complete and the orchestrator delegates QA.
+user-invocable: false
+---
 
-> **Agent:** This command is executed by the `aide-qa` agent.
+# aide-qa — QA Phase
+
+> **Agent:** This skill is executed by the `aide-qa` agent.
 
 Verify actual output against the intent spec. This is the QA agent phase — the session that compares the spec's `outcomes` block against actual implementation and produces a `todo.aide` re-alignment document. See [todo.aide spec](../../../.aide/docs/todo-aide.md) for the file format.
 
@@ -23,5 +30,5 @@ Verify actual output against the intent spec. This is the QA agent phase — the
     - `Traces to:` which `outcomes` field (desired or undesired) it violates
     - `Misalignment:` which pipeline stage lost the intent for this specific issue
   - **`## Retro`** — what would have caught this earlier? Which stage needs strengthening?
-- [ ] Do NOT propose solutions. The checklist says *what's wrong and where* — the implementor, invoked via `/aide:fix`, decides *how*
-- [ ] Hand off to `/aide:fix` — the implementor will work the checklist one item per session
+- [ ] Do NOT propose solutions. The checklist says *what's wrong and where* — the implementor, invoked via `aide-fix`, decides *how*
+- [ ] Hand off to `aide-fix` — the implementor will work the checklist one item per session

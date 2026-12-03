@@ -5,7 +5,7 @@ import type { DemoLine } from '@/types/demo';
  * Consumed by the CliDemo marketing section terminal animation.
  */
 export const DEMO_SCRIPT: readonly DemoLine[] = [
-  { prompt: true, text: 'npx @aidemd-mcp/aidemd@latest init' },
+  { prompt: true, text: 'npx @aidemd-mcp/aidemd-mcp@latest init' },
   { out: 'Scaffolding .aide/ and brain pointers...' },
   { out: 'Wrote .aide/intent.aide' },
   { out: 'Wrote .aide/docs/' },

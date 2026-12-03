@@ -15,7 +15,7 @@ const navLinks = [
   },
   {
     label: "npm ↗",
-    href: "https://www.npmjs.com/package/@aidemd-mcp/aidemd",
+    href: "https://www.npmjs.com/package/@aidemd-mcp/aidemd-mcp",
     external: true,
     mobileVisible: false,
   },

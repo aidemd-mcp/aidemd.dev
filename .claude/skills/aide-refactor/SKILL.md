@@ -1,6 +1,13 @@
-# /aide:refactor — Refactor Phase
+---
+name: aide-refactor
+description: >
+  Refactor flow of AIDE, outside the feature pipeline: code-drift refactor against the coding playbook, or a spec-bloat sweep of oversized specs. Use when the user asks /aide to refactor, clean up convention drift, or slim bloated specs under a path.
+user-invocable: false
+---
 
-> **Agent:** This command is orchestrated by the `/aide` orchestrator. It has two modes selected by the `--specs` flag — code-drift refactor (default) and spec-bloat sweep (`--specs`). Each mode delegates to different agents and follows a different flow.
+# aide-refactor — Refactor Phase
+
+> **Agent:** This skill is orchestrated by the `/aide` orchestrator. It has two modes selected by the `--specs` flag — code-drift refactor (default) and spec-bloat sweep (`--specs`). Each mode delegates to different agents and follows a different flow.
 
 Refactor existing artifacts to close drift from canonical contracts. The two modes target different artifact classes and use different agents:
 
@@ -9,13 +16,13 @@ Refactor existing artifacts to close drift from canonical contracts. The two mod
 | Default | Source code | Coding playbook + progressive disclosure | `aide-auditor` → `aide-implementor` → `aide-qa` |
 | `--specs` | `.aide` files | [Brevity Contract](../../../.aide/docs/aide-spec.md#brevity-contract) | `aide-aligner` → `aide-spec-writer` and/or `aide-strategist` → `aide-aligner` |
 
-**This command requires a path argument.** It does NOT perform full-app refactoring in one pass. Scope it to a directory and it will audit every `.aide`-defined section within that path.
+**This skill requires a path argument.** It does NOT perform full-app refactoring in one pass. Scope it to a directory and it will audit every `.aide`-defined section within that path.
 
 ## Usage
 
 ```
-/aide:refactor <path>             # code-drift refactor (default)
-/aide:refactor --specs <path>     # spec-bloat sweep
+aide-refactor <path>             # code-drift refactor (default)
+aide-refactor --specs <path>     # spec-bloat sweep
 ```
 
 ---
@@ -50,7 +57,7 @@ Audit existing code against the coding playbook and refactor to close convention
 
 ## Mode 2 — Spec-bloat sweep (`--specs`)
 
-Audit `.aide` files against the [Brevity Contract](../../../.aide/docs/aide-spec.md#brevity-contract) and slim them in batched, cascade-aware passes. This is the canonical fix flow when the aligner reports `spec-bloat` items — instead of running `/aide:spec` or `/aide:synthesize` per bloated spec one at a time, this mode handles them as a single coordinated sweep.
+Audit `.aide` files against the [Brevity Contract](../../../.aide/docs/aide-spec.md#brevity-contract) and slim them in batched, cascade-aware passes. This is the canonical fix flow when the aligner reports `spec-bloat` items — instead of running `aide-spec` or `aide-synthesize` per bloated spec one at a time, this mode handles them as a single coordinated sweep.
 
 The motivation: cascading prose refactors are prohibitively expensive when handled one spec at a time. A parent edit that invalidates content in N children should land as one orchestrated pass with all N rewrites reviewed together, not N separate sessions each costing a fresh tree walk.
 

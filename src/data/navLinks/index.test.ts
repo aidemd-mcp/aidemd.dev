@@ -18,7 +18,7 @@ describe("navLinks roster", () => {
       "/brain",
       "/observer",
       "https://github.com/aidemd-mcp/server",
-      "https://www.npmjs.com/package/@aidemd-mcp/aidemd",
+      "https://www.npmjs.com/package/@aidemd-mcp/aidemd-mcp",
     ]);
   });
 

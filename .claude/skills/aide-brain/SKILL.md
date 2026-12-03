@@ -1,4 +1,11 @@
-# /aide:brain — Brain Interface
+---
+name: aide-brain
+description: >
+  Interface to the project's brain, plus its config mode: create, repair, validate and wire .aide/config/brain.aide and seed the brain. Use when the /aide boot reports the brain config missing, invalid, unwired or outdated, when the user asks to point the brain somewhere else, or for a general brain lookup or save the user asks for.
+user-invocable: false
+---
+
+# aide-brain — Brain Interface
 
 General-purpose interface to the project's brain, plus a `config` mode that creates, repairs and wires the brain config (or repoints it at a different location).
 
@@ -41,11 +48,11 @@ Return what you found, or write what they asked you to write, synthesized in res
 
 ---
 
-## Mode 2: Config — Create, Repair, Validate and Wire (`/aide:brain config`)
+## Mode 2: Config — Create, Repair, Validate and Wire (`aide-brain config`)
 
 When `$ARGUMENTS` starts with `config`, run this flow. It owns every brain config state: creating a missing `.aide/config/brain.aide`, repairing one that is missing required sections, validating the result, then wiring and seeding the brain. Writing a config, or missing sections, for a backend other than the bundled default is handed off to the `aide-brain-author` skill.
 
-**This command never lists the brain config's sections itself.** The required sections are a published contract. Their markers, roles (`live` or `seed`) and seed paths come from `brainSummary.sections` on the `aide_init` step named `Brain config (brain.aide)`. A section's purpose comes from `aide_brain({ kind: <marker> })`, which returns it as `purpose` whenever it returns the section. Never write a section list or a purpose from memory.
+**This skill never lists the brain config's sections itself.** The required sections are a published contract. Their markers, roles (`live` or `seed`) and seed paths come from `brainSummary.sections` on the `aide_init` step named `Brain config (brain.aide)`. A section's purpose comes from `aide_brain({ kind: <marker> })`, which returns it as `purpose` whenever it returns the section. Never write a section list or a purpose from memory.
 
 **Every step below is mandatory and runs in order.** `brain.status` is a status code, not a runbook. If you find yourself drafting "next steps" for the user from your own understanding of a status code, you have skipped a step — go back.
 
@@ -97,7 +104,7 @@ Call `aide_info` again. This is a parser check of the file on disk, not a brain 
 For each seed section you inserted in Step 3 (its `role` is `seed` in `brainSummary.sections`, which also gives its `seedPath`), write it to its `seedPath` in the brain:
 
 - **Brain MCP tools loaded in this session:** presence-check `seedPath`; a missing folder means the file is absent. If it exists, never rewrite it unasked. For an existing seed whose marker starts with `kanban-`, read it with the brain's read tool and call `aide_upgrade({ category: "brain", brainChange: <marker>, seedText: <the note's text as read> })`. On `seed-change`, show the user its `before` and `after` and ask with `AskUserQuestion` (Overwrite / Keep mine), one note at a time; on Overwrite, write `after` at `seedPath` exactly as a new seed is written below. On `seed-current` or `seed-customized`, leave it. Skip every other existing seed — never fetch or overwrite it. If absent, call `aide_brain({ kind: <marker> })`. With `found: true`, take `instructions` (that section's exact bytes), drop the empty lines at their start and end, and write them to `seedPath` with the brain's write tool. With `found: false`, show `instructions` to the user and do not write that seed. When those bytes open with a `---` frontmatter block, pass that block in whatever form the write tool expects for frontmatter (for example a separate frontmatter argument), and pass only the text after its closing `---` (leading empty lines dropped) as the body. Never leave a frontmatter block inside the body text, or the file will not get real frontmatter.
-- **Brain MCP tools not loaded:** tell the user the new seed files will be written once they restart Claude Code and re-run `/aide:brain config`. Never fall back to native filesystem tools to write the brain.
+- **Brain MCP tools not loaded:** tell the user the new seed files will be written once they restart Claude Code and ask `/aide` to run the brain config again. Never fall back to native filesystem tools to write the brain.
 
 After a CREATE, skip this step — Step 6's config prose seeds every seed section.
 
@@ -118,7 +125,7 @@ Each change is one preview and one apply:
    - **File already matches the new section** (same comparison): it is up to date; tell the user and move on, writing nothing.
    - **File matches the old section** (the preview's `before`, compared ignoring line endings, surrounding whitespace and the file's frontmatter): it was never edited, so ask with `AskUserQuestion` (update the brain file / keep it), showing the file's path. On update, write the new bytes to `seedPath` with the brain's write tool, keeping the file's existing frontmatter.
    - **File differs** (the user edited it): show the file's current text beside the new section, say which rules changed, and ask (replace my file / keep mine), default keep. Replace only on an explicit yes.
-   - Brain tools not loaded in this session: tell the user the brain file at `seedPath` still has the old text, and that re-running `/aide:brain config` after a restart offers it.
+   - Brain tools not loaded in this session: tell the user the brain file at `seedPath` still has the old text, and that asking `/aide` to run the brain config again after a restart offers it.
    - A `live` section has no seed file; replacing it in the config is the whole change.
 2. **Legacy launcher.** When `legacyLauncher` lists reasons (`npx-launch`, `unpinned`, `unversioned`, `older-pin`, `missing-auto-confirm`), preview `brainChange: "launcher"`. The `after` runs the brain server's global command, keeps the brain location argument byte-identical, and drops the package runner. Show the reasons and the `before` and `after` frontmatter, and ask with `AskUserQuestion` (switch to the global launcher / keep mine), saying that launches through the package runner time out at session start. On switch, install the brain package globally first (`npm i -g @bitbonsai/mcpvault`); if the install fails, say so and leave the launcher as it is. Then apply it. The apply refuses while the package is not installed globally. When the preview refuses because the args can't be safely rewritten in place, its `instructions` carry the replacement args. Help the user make that one edit by hand, changing nothing else in the frontmatter.
 3. Call `aide_info` and confirm `brain.status` is not `no-brain-aide` or `brain-aide-invalid`. If it is, show the status and fault and help the user fix it; do not continue until it parses.
@@ -131,7 +138,7 @@ Get the backend's config prose, then execute it verbatim:
 
 Call `aide_brain({ kind: "config" })`. On every status that reaches this step (`ok`, `no-mcp-entry`, `mcp-drift`) it returns `found: true` with that section of `.aide/config/brain.aide` verbatim in `instructions`. If it returns `found: false`, show its `instructions` to the user and STOP.
 
-Forward `$ARGUMENTS` opaquely to that prose — this command does not parse it. The prose owns everything from here: what `$ARGUMENTS` means for this backend, asking the user for the brain location (`AskUserQuestion` plus `aide_info.brain.hints` when appropriate), landing the resolved value into the YAML-null slot and the board location (`kanban.path`, which the observer reads to show the kanban board), running sync via the Bash command recovered from `.mcp.json["mcpServers"]["aide"]`, seeding each seed section in the published contract (skip-on-exists), and emitting the restart message.
+Forward `$ARGUMENTS` opaquely to that prose — this skill does not parse it. The prose owns everything from here: what `$ARGUMENTS` means for this backend, asking the user for the brain location (`AskUserQuestion` plus `aide_info.brain.hints` when appropriate), landing the resolved value into the YAML-null slot and the board location (`kanban.path`, which the observer reads to show the kanban board), running sync via the Bash command recovered from `.mcp.json["mcpServers"]["aide"]`, seeding each seed section in the published contract (skip-on-exists), and emitting the restart message.
 
 The prose also owns the brain launcher before sync runs: the brain's global-install check and its install. Do not check or install the brain package yourself.
 
@@ -139,7 +146,7 @@ The prose also owns the brain launcher before sync runs: the brain's global-inst
 
 **Anti-patterns — each one means you have skipped or short-circuited the flow:**
 
-- Telling the user to run sync themselves. Sync runs via your own Bash tool, recovered from `.mcp.json["mcpServers"]["aide"]` (`command` + `args` + `"sync"` appended). The user invoked `/aide:brain config` expecting it to complete the wiring, not to hand them homework.
+- Telling the user to run sync themselves. Sync runs via your own Bash tool, recovered from `.mcp.json["mcpServers"]["aide"]` (`command` + `args` + `"sync"` appended). The user asked for the brain config expecting it to complete the wiring, not to hand them homework.
 - Concluding `brain.aide` is wired or unwired without quoting the actual bytes at the path slot. The prose's first step reads and quotes that value — you cannot quote what you did not read.
 - Treating `brain.status` as a runbook, or treating an `aide_brain` reply with `found: false` as if it were the requested section.
 - Listing, restating or inventing the brain config's sections or their purposes instead of reading `brainSummary.sections` and `aide_brain`'s `purpose`.
@@ -158,7 +165,7 @@ If the `aide_init({ category: "brain" })` call in Step 2 throws or the scaffold 
 
 > Something went wrong scaffolding `.aide/config/brain.aide`: `<error message>`.
 >
-> Run `aidemd-mcp init` when the project's `aide` MCP entry runs the globally installed `aidemd-mcp`, or `npx -y @aidemd-mcp/aidemd@<version> init` with the version that entry pins when it runs through npx, in this project's terminal to retry the setup with full per-file logging, then restart Claude Code and re-run `/aide`.
+> Run `aidemd-mcp init` when the project's `aide` MCP entry runs the globally installed `aidemd-mcp`, or `npx -y @aidemd-mcp/aidemd-mcp@<version> init` with the version that entry pins when it runs through npx, in this project's terminal to retry the setup with full per-file logging, then restart Claude Code and re-run `/aide`.
 
 Sync and brain-seeding failures inside Step 6 are owned by the config prose and its own error recovery.
 
@@ -166,4 +173,4 @@ Sync and brain-seeding failures inside Step 6 are owned by the config prose and 
 
 ## Arguments
 
-`$ARGUMENTS` is forwarded verbatim to the integration's config prose (Mode 2, Step 6). The shipped command does not parse, validate, or interpret it. Each integration's `brain.aide` `config` section documents what users can put after `/aide:brain config` for that backend. Anything other than `config` (or empty) routes to Mode 1.
+`$ARGUMENTS` is forwarded verbatim to the integration's config prose (Mode 2, Step 6). The shipped command does not parse, validate, or interpret it. Each integration's `brain.aide` `config` section documents what users can put after `aide-brain config` for that backend. Anything other than `config` (or empty) routes to Mode 1.

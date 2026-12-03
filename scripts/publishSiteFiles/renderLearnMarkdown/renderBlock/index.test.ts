@@ -24,8 +24,8 @@ describe('renderBlock', () => {
   });
 
   it('renders code as a fenced block with its language, verbatim', () => {
-    const block: LearnBlock = { kind: 'code', lang: 'bash', code: 'npx @aidemd-mcp/aidemd@latest sync\necho "_*"' };
-    expect(renderBlock(block)).toBe('```bash\nnpx @aidemd-mcp/aidemd@latest sync\necho "_*"\n```');
+    const block: LearnBlock = { kind: 'code', lang: 'bash', code: 'npx @aidemd-mcp/aidemd-mcp@latest sync\necho "_*"' };
+    expect(renderBlock(block)).toBe('```bash\nnpx @aidemd-mcp/aidemd-mcp@latest sync\necho "_*"\n```');
   });
 
   it('lengthens the fence when the code contains a triple backtick', () => {

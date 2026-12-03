@@ -1,8 +1,15 @@
-# /aide:spec — Spec Phase
+---
+name: aide-spec
+description: >
+  Spec phase of the AIDE pipeline, run by the aide-spec-writer agent: writes the .aide intent spec frontmatter from the orchestrator's interview context. Use when the orchestrator delegates spec writing.
+user-invocable: false
+---
 
-> **Agent:** This command is executed by the `aide-spec-writer` agent.
+# aide-spec — Spec Phase
 
-Produce the `.aide` intent spec **frontmatter only**. This is the spec-writing phase — the session that distills the orchestrator's delegation context into a falsifiable intent contract. The orchestrator owns the user conversation and passes the gathered context in the delegation prompt. Body sections (Context, Strategy, Good/Bad examples, References) are **conditional** — they exist only when the orchestrator routes through `/aide:synthesize` afterwards. Most modules are navigation stubs and skip synthesize entirely, going straight to `/aide:plan`. Signal whether synthesize is needed in your return.
+> **Agent:** This skill is executed by the `aide-spec-writer` agent.
+
+Produce the `.aide` intent spec **frontmatter only**. This is the spec-writing phase — the session that distills the orchestrator's delegation context into a falsifiable intent contract. The orchestrator owns the user conversation and passes the gathered context in the delegation prompt. Body sections (Context, Strategy, Good/Bad examples, References) are **conditional** — they exist only when the orchestrator routes through `aide-synthesize` afterwards. Most modules are navigation stubs and skip synthesize entirely, going straight to `aide-plan`. Signal whether synthesize is needed in your return.
 
 ## Checklist
 
@@ -29,7 +36,7 @@ Produce the `.aide` intent spec **frontmatter only**. This is the spec-writing p
   - `Strategy needed: yes/no` — is the feature a pipeline: several modules each doing one specific thing in a specific order, handing off through calls, events, a clock or state changes? (The pipeline test in `.aide/docs/aide-spec.md`.) Self-contained modules are NO. Never answer NO because hand-offs are settled in `session.aide` or `brief.aide`.
 
   The orchestrator decides next stage:
-  - both NO → `/aide:plan` directly (orchestrator passes user implementation context)
-  - Strategy YES, Research NO → `/aide:synthesize` (strategist writes the hand-offs from the orchestrator's pipeline description)
-  - both YES → `/aide:research` first, then `/aide:synthesize`, then `/aide:plan`
-  - Research YES, Strategy NO → `/aide:research`, then `/aide:plan`
+  - both NO → `aide-plan` directly (orchestrator passes user implementation context)
+  - Strategy YES, Research NO → `aide-synthesize` (strategist writes the hand-offs from the orchestrator's pipeline description)
+  - both YES → `aide-research` first, then `aide-synthesize`, then `aide-plan`
+  - Research YES, Strategy NO → `aide-research`, then `aide-plan`
