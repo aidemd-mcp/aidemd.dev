@@ -14,7 +14,7 @@ describe("siteIdentity record", () => {
     expect(siteIdentity.url).toBe("https://aidemd.dev");
     expect(siteIdentity.logo).toBe("https://aidemd.dev/icon-512.png");
     expect(siteIdentity.securityContact).toBe(
-      "https://github.com/aidemd-mcp/server/security/advisories/new",
+      "https://github.com/aidemd-mcp/aidemd-mcp/security/advisories/new",
     );
   });
 

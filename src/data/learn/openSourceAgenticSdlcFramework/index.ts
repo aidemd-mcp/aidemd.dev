@@ -135,8 +135,8 @@ const openSourceAgenticSdlcFramework: LearnCopy = {
             },
             {
               kind: "link",
-              text: "github.com/aidemd-mcp/server",
-              href: "https://github.com/aidemd-mcp/server",
+              text: "github.com/aidemd-mcp/aidemd-mcp",
+              href: "https://github.com/aidemd-mcp/aidemd-mcp",
             },
             { kind: "text", text: " and the package is " },
             {

@@ -11,7 +11,7 @@ const siteIdentity = {
   siteName: "aidemd.dev",
   url: "https://aidemd.dev",
   logo: "https://aidemd.dev/icon-512.png",
-  securityContact: "https://github.com/aidemd-mcp/server/security/advisories/new",
+  securityContact: "https://github.com/aidemd-mcp/aidemd-mcp/security/advisories/new",
 } as const satisfies SiteIdentity;
 
 export default siteIdentity;

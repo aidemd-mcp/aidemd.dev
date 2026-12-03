@@ -129,12 +129,12 @@ export default function PrivacyPage() {
               Privacy questions and data requests can be submitted via the
               project&apos;s GitHub repository:{" "}
               <a
-                href="https://github.com/aidemd-mcp/server"
+                href="https://github.com/aidemd-mcp/aidemd-mcp"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[color:var(--color-accent)] hover:underline"
               >
-                github.com/aidemd-mcp/server
+                github.com/aidemd-mcp/aidemd-mcp
               </a>
               . Open an issue and label it <code className="text-[color:var(--color-fg)]">privacy</code>.
             </p>

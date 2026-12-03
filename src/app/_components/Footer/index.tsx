@@ -29,7 +29,7 @@ export default function Footer() {
           install
         </a>
         <a
-          href="https://github.com/aidemd-mcp/server"
+          href="https://github.com/aidemd-mcp/aidemd-mcp"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-[color:var(--color-fg)] transition-colors"

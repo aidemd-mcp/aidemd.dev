@@ -9,7 +9,7 @@ const navLinks = [
   { label: "observer", href: "/observer", external: false, mobileVisible: true },
   {
     label: "github ↗",
-    href: "https://github.com/aidemd-mcp/server",
+    href: "https://github.com/aidemd-mcp/aidemd-mcp",
     external: true,
     mobileVisible: false,
   },

@@ -58,6 +58,6 @@ export const PAGE_TITLE_B =
 export const OG_DESCRIPTION =
   "A guide for backend authors. Wire the bundled Obsidian default, then learn how to author your own brain plugin.";
 
-export const EXTERNAL_GITHUB_URL = "https://github.com/aidemd-mcp/server";
+export const EXTERNAL_GITHUB_URL = "https://github.com/aidemd-mcp/aidemd-mcp";
 
 export const OBSIDIAN_MCP_PACKAGE = "@bitbonsai/mcpvault";

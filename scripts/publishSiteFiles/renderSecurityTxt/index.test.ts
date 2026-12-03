@@ -6,7 +6,7 @@ describe('renderSecurityTxt', () => {
     const now = new Date('2026-11-27T00:00:00.000Z');
     expect(renderSecurityTxt(now)).toBe(
       [
-        'Contact: https://github.com/aidemd-mcp/server/security/advisories/new',
+        'Contact: https://github.com/aidemd-mcp/aidemd-mcp/security/advisories/new',
         'Expires: 2027-05-26T00:00:00.000Z',
         'Canonical: https://aidemd.dev/.well-known/security.txt',
         'Preferred-Languages: en',

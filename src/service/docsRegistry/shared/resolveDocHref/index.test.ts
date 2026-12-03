@@ -106,7 +106,7 @@ describe('resolveDocHref — untouched', () => {
     '',
     '#guarantees',
     '/docs/methodology/aide-spec/',
-    'https://github.com/aidemd-mcp/server',
+    'https://github.com/aidemd-mcp/aidemd-mcp',
     'mailto:a@b.c',
     '//cdn.example.com/x.md',
     './diagram.png',
