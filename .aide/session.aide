@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: on @aidemd-mcp/aidemd 0.24.0; board migrated to the sprint layout; next task from the Backlog.
+  aidemd.dev: on @aidemd-mcp/aidemd-mcp 0.25.1; rename and skills-not-commands follow-ups committed; docs commands section and landing /aide:<stage> references still to retire.
 ---
 
 # AIDE SESSION
@@ -10,9 +10,9 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-12-01, 0.24.0 migrations applied)
+## State summary (set 2026-12-03, 0.25.1 rename follow-up)
 
-aide server 0.24.0; aide_info reports outdated empty, behind null, brain ok. Methodology synced to 0.23.0 (2fdb760) and 0.24.0 (21c26b5) on 2026-12-01; the 0.24.0 brain.aide template update (kanban section rewritten for sprints, epics and roadmap) was on disk uncommitted and is committed with this record. /aide:upgrade this session: every package category current; upgrader migrations applied with the user's approval: (a) 0.23.0 board move — kanban/aidemd-dev done/ → archive/ (4 tasks), the 5 backlog tasks stay in backlog/ unassigned, no sprint created; the empty old done/ and in-progress/ folders are left in the vault (the brain tools cannot delete folders); (b) 0.22.0 `approval: approved` recorded on 22 built specs (root + 21 modules); (c) 0.24.0 obsolete .claude/commands/aide.md deleted. No pipeline in flight; no sprint; board empty.
+aide server 0.25.1 (package @aidemd-mcp/aidemd-mcp, repo github.com/aidemd-mcp/aidemd-mcp); methodology synced in 1481f7d, f381c3c, 03fad3f. This session fixed what the headless upgrade left: (1) /learn/claude-code-subagents-pipeline/ copy now describes hidden stage skills (aide-spec … aide-fix) and /aide as the only command (it loads the aide skill → aide-observer → aide-orchestrator), and links /docs/skills/ instead of /docs/commands/; its tests check skill files (.claude/skills/aide-<stage>/SKILL.md, user-invocable false) and that /aide is the only command. (2) /learn/mcp-server-for-development-workflow/ lists sixteen tools (aide_move, aide_discard added) and the install category 'the pipeline agents and skills' (no slash commands, per the aide_init doc); test count 16. (3) Old names replaced: .aide/intent.aide and src/data/siteIdentity/.aide (spec-writer; re-approved by the user 2026-12-03), README badge + package line, .mcp.json.example, SDLC page FAQ answer. Full vitest 1239/1239 and next build (95 pages) pass. brainMigration (staleSections [config]) still pending, left alone on purpose. Not pushed: pushing main deploys; awaiting the user.
 
 ## Kanban
 
@@ -144,6 +144,7 @@ aide server 0.24.0; aide_info reports outdated empty, behind null, brain ok. Met
 76. **/learn plans approved (user, 2026-11-28, "Approve, as proposed").** The /learn index stays undated for machines (its page-list entry, sitemap entry and CollectionPage record carry no date) while the page shows the newest article's true date. learn.css departures from the handoff: stand-in chrome and Variant B rules dropped; var(--font-jetbrains-mono) first in the font stack; .ln flex and .ln-main padding-bottom:80px dropped (SiteFrame gives the 80px gap); sticky top and scroll-margin-top 72px (44px top bar + the prototype's 28px gap). FAQ question ids use the handoff's slug rule, so they change if a question is reworded. Code blocks render plain (no shiki, no copy button).
 77. **Expo yields to the footer by rising above it (user, 2026-11-28/29).** User: "Keep it above the footer"; padding the footer was rejected ("Does pad make sense? That means editing the site container we made?" → no: it would change SiteFrame/the one shared footer). Expo spec desired #3 and undesired #2 updated and approved; body aligned by the strategist. The lift is measured live (scroll, resize, ResizeObserver on body), rAF-coalesced, no CSS transition. Known non-blocking notes from QA: on a fast jump to the bottom Expo trails the footer for 2–3 frames (~35–50 ms) before catching up; the Expo spec says the page sprite is 140px wide but it renders 80px below md (pre-existing, unchanged by this fix).
 78. **npm package renamed to @aidemd-mcp/aidemd (user, 2026-11-29).** User: "we renamed the npm package you need to replace everywhere it says the install command with this", corrected to "npx @aidemd-mcp/aidemd@latest init". The install command everywhere on the site is now `npx @aidemd-mcp/aidemd@latest init` (no -y). User chose "Rename all of them": every site-owned `@aidemd-mcp/server` mention became `@aidemd-mcp/aidemd` (npm links in TopBar/footer/SDLC page, /brain sync commands, /learn MCP page title/description/manual-install line, docs section ledes, fixed page copy, llms.txt config), plus the five intent specs (root, brain, learn MCP page, docsRegistry, llmsTxt — frontmatter by aide-spec-writer, bodies by aide-strategist). Unchanged by the user's answer: the global command is still `aidemd-mcp`; the GitHub repo stays aidemd-mcp/server. The user said not to re-baseline home.png (it passed unchanged anyway). AIDE-owned docs (.aide/docs/, .claude/*) and their rendered /docs pages still say @aidemd-mcp/server until the renamed package ships updated docs and /aide:upgrade syncs them. This project's .mcp.json is fine — its aide entry runs the global `aidemd-mcp` command and never names the package. The AIDE-owned files still naming @aidemd-mcp/server: .aide/docs/brain-aide.md (7), .aide/docs/changelog.md (4, historical), .aide/reference/tools/index.md (2), .claude/commands/aide/brain.md (1), .claude/commands/aide/upgrade.md (1), .claude/skills/aide/SKILL.md (2). User (2026-11-29): 'it will be fixed in a new session when the new package is installed here.'
+79. **Skills, not commands (2026-12-03).** Since AIDE 0.25.0 the package ships no slash commands; /aide is the only command and every stage is a hidden skill under .claude/skills/aide-*/. Site copy names stage skills (aide-plan skill), never /aide:<stage>. Old package names (@aidemd-mcp/server, @aidemd-mcp/aidemd) appear only in AIDE-owned docs/changelog and historical session records.
 
 ## Anti-regression invariants future build phases must hold
 
@@ -154,16 +155,18 @@ aide server 0.24.0; aide_info reports outdated empty, behind null, brain ok. Met
 
 ## Where this cycle stopped (CRITICAL READING)
 
-0.24.0 migrations applied and committed; no pipeline in flight.
+0.25.1 rename follow-up committed locally; not pushed. No pipeline in flight.
 
 ### What the next agent must do
 
-1. Pick the next Backlog task with the user (restructure-aidemd-dev-landing-page is the only p1; it overlaps reconcile-the-landing-page-with-terminal-html); under the sprint layout a task enters work through a sprint (plan/start sprint operations).
-2. Decide with the user whether the 2–3 frame Expo trail and the 80px mobile sprite vs the spec's 140px need tasks (#70).
-3. Founder review of 19 [VERIFY] markers in /learn copy.
+1. Ask the user before pushing main (push deploys).
+2. Retire the docs 'commands' section: .claude/commands/ no longer exists, but src/data/docsCategories.ts, scripts/docs-verify.mjs, docsRegistry/llmsTxt/listDocsPages tests and the root spec (desired 'six source categories … commands', undesired 'any of the six … missing') still require it; /docs/commands/ renders empty and /learn/intent-driven-engineering/ links the dead /docs/commands/aide/ — needs a spec decision with the user.
+3. Landing src/data/pipeline.ts and demoScript.ts show /aide:spec…/aide:qa; /brain and quickstart show /aide:brain config — update to skills wording (handoff-derived pages: explain drift first).
+4. Then the earlier items: pick the next Backlog task with the user (restructure-aidemd-dev-landing-page is the only p1); decide whether the Expo trail and 80px mobile sprite need tasks (#70); founder review of the [VERIFY] markers in /learn copy.
 
 ### What's already done and validated
 
+- 2026-12-03: 0.25.1 rename follow-up (learn pipeline page skills rewrite, MCP page 16 tools, old names in specs/README/.mcp.json.example/SDLC FAQ); tests 1239/1239, build 95 pages; commit pending push.
 - 2026-12-01: /aide:upgrade migrations (board → sprint layout, 22 approvals, aide.md deleted) applied and verified (kanban CHECK: 5 backlog, 4 archive, no stranded tasks); committed with the 0.24.0 brain.aide.
 - 2026-12-01: methodology synced to 0.23.0 (2fdb760) and 0.24.0 (21c26b5).
 - 2026-11-29: @aidemd-mcp/aidemd 0.21.1 installed and methodology synced (585c8e8), deployed via Pages run 46259024332; AIDE-owned docs renamed except the historical changelog.

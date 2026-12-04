@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import type { InlineRun } from "@/types/learn";
@@ -22,10 +22,19 @@ function collect(pattern: RegExp): string[] {
   return [...new Set(allText.match(pattern) ?? [])];
 }
 
-/** The command file a slash command names: `/aide` is aide.md, `/aide:plan` is aide/plan.md. */
-function commandFile(command: string): string {
-  const [, stage] = command.split(":");
-  return stage ? `.claude/commands/aide/${stage}.md` : ".claude/commands/aide.md";
+/** The shipped skill file for a skill name, e.g. `aide-plan` is `.claude/skills/aide-plan/SKILL.md`. */
+function skillFile(name: string): string {
+  return path.join(repoRoot, ".claude/skills", name, "SKILL.md");
+}
+
+/** The shipped agent file for an agent name, e.g. `aide-architect` is `.claude/agents/aide/aide-architect.md`. */
+function agentFile(name: string): string {
+  return path.join(repoRoot, ".claude/agents/aide", `${name}.md`);
+}
+
+/** Whether a shipped skill is hidden from the / menu (its frontmatter sets `user-invocable: false`). */
+function isHiddenSkill(name: string): boolean {
+  return /^user-invocable:\s*false\s*$/m.test(readFileSync(skillFile(name), "utf8"));
 }
 
 /** Every link run in the record's sections. */
@@ -105,11 +114,25 @@ describe("claudeCodeSubagentsPipeline", () => {
     expect(copy.sections.some((section) => section.heading.includes("AI coding agent orchestration"))).toBe(true);
   });
 
-  describe("agent names", () => {
-    const agents = collect(AGENT_NAME_PATTERN);
+  it("names the hidden skill behind each stage in its section, as the package ships it", () => {
+    for (const stage of STAGES) {
+      const id = stage.toLowerCase();
+      const skill = `aide-${id}`;
+      const sectionText = listTextUnits(copy)
+        .filter((unit) => unit.where.startsWith(`section:${id}:`))
+        .map((unit) => unit.text)
+        .join(" ");
+      expect(sectionText, `section ${id}`).toContain(`${skill} skill`);
+      expect(existsSync(skillFile(skill)), skill).toBe(true);
+      expect(isHiddenSkill(skill), skill).toBe(true);
+    }
+  });
+
+  describe("aide- names", () => {
+    const names = collect(AGENT_NAME_PATTERN);
 
     it("finds the agents the stages name", () => {
-      expect(agents).toEqual(
+      expect(names).toEqual(
         expect.arrayContaining([
           "aide-spec-writer",
           "aide-domain-expert",
@@ -122,31 +145,25 @@ describe("claudeCodeSubagentsPipeline", () => {
       );
     });
 
-    it.each(agents)("%s has an agent file in the package", (name) => {
-      expect(existsSync(path.join(repoRoot, ".claude/agents/aide", `${name}.md`))).toBe(true);
+    it("finds the skills /aide runs before the stages", () => {
+      expect(names).toEqual(expect.arrayContaining(["aide-observer", "aide-orchestrator"]));
+    });
+
+    it.each(names)("%s is a shipped agent or skill", (name) => {
+      expect(existsSync(agentFile(name)) || existsSync(skillFile(name))).toBe(true);
     });
   });
 
   describe("slash commands", () => {
     const commands = collect(COMMAND_PATTERN);
 
-    it("finds /aide and the seven stage commands", () => {
-      expect(commands).toEqual(
-        expect.arrayContaining([
-          "/aide",
-          "/aide:spec",
-          "/aide:research",
-          "/aide:synthesize",
-          "/aide:plan",
-          "/aide:build",
-          "/aide:qa",
-          "/aide:fix",
-        ]),
-      );
+    it("names /aide as the only command, with no stage commands", () => {
+      expect(commands).toEqual(["/aide"]);
     });
 
-    it.each(commands)("%s has a command file in the package", (command) => {
-      expect(existsSync(path.join(repoRoot, commandFile(command)))).toBe(true);
+    it("/aide is the one user-invocable aide skill in the package", () => {
+      expect(existsSync(skillFile("aide"))).toBe(true);
+      expect(isHiddenSkill("aide")).toBe(false);
     });
   });
 

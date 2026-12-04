@@ -12,7 +12,7 @@ function link(label: string, href: string): InlineRun {
 
 /**
  * The words of /learn/claude-code-subagents-pipeline/. Drafted only from the
- * shipped package docs (`/aide`, the stage commands, the pipeline agents, the
+ * shipped package docs (`/aide`, the stage skills, the pipeline agents, the
  * hooks reference) and the founder-verified observer facts; the founder reviews
  * the page live and edits this record alone to change any word on it.
  */
@@ -38,10 +38,10 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "You start it by typing /aide in Claude Code. That command is a router: it opens the observer session, then hands your request to the aide skill, which drives the stages. They run in a fixed order: spec, research, synthesize, plan, build, QA and fix. Each stage is a separate subagent that starts with fresh context, so no stage inherits the chat of the one before it. The ",
+              "You start it by typing /aide in Claude Code, the only command you type. It loads the aide skill, which runs aide-observer to open the observer session and then aide-orchestrator, which drives the stages. They run in a fixed order: spec, research, synthesize, plan, build, QA and fix. Each stage has its own skill, hidden from the / menu, and each is a separate subagent that starts with fresh context, so no stage inherits the chat of the one before it. The ",
             ),
-            link("commands docs", "/docs/commands/"),
-            text(" list every stage command."),
+            link("skills docs", "/docs/skills/"),
+            text(" describe every stage skill."),
           ],
         },
         {
@@ -70,7 +70,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "The first stage is /aide:spec, run by the aide-spec-writer agent in a fresh context. The orchestrator interviews you and passes what it learned to the agent in a prompt, because the agent does not talk to you itself. The agent then writes the frontmatter of a .aide intent spec: the scope, a one-sentence description, an intent paragraph of at most 100 words, and three to six desired and three to six undesired outcomes, each of them falsifiable.",
+              "The first stage is the aide-spec skill, run by the aide-spec-writer agent in a fresh context. The orchestrator interviews you and passes what it learned to the agent in a prompt, because the agent does not talk to you itself. The agent then writes the frontmatter of a .aide intent spec: the scope, a one-sentence description, an intent paragraph of at most 100 words, and three to six desired and three to six undesired outcomes, each of them falsifiable.",
             ),
           ],
         },
@@ -92,7 +92,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "Research is optional. /aide:research runs only when the module needs domain knowledge the team does not have, and it stops at once when the brain already covers the topic. The aide-domain-expert agent starts fresh, gathers sources, then saves its findings to the brain filed by domain, such as research/local-seo/, and not by project, so other projects can reuse them. Each saved note carries sources with ratings and dates, attributed data points, patterns seen across sources and how any conflict between them was settled.",
+              "Research is optional. The aide-research skill runs only when the module needs domain knowledge the team does not have, and it stops at once when the brain already covers the topic. The aide-domain-expert agent starts fresh, gathers sources, then saves its findings to the brain filed by domain, such as research/local-seo/, and not by project, so other projects can reuse them. Each saved note carries sources with ratings and dates, attributed data points, patterns seen across sources and how any conflict between them was settled.",
             ),
           ],
         },
@@ -100,7 +100,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "It hands on those brain notes. The strategist or the architect reads them instead of asking you again. With no external brain configured, the agent writes a research.aide file beside the spec, which the command doc treats as a weaker fallback.",
+              "It hands on those brain notes. The strategist or the architect reads them instead of asking you again. With no external brain configured, the agent writes a research.aide file beside the spec, which the skill treats as a weaker fallback.",
             ),
           ],
         },
@@ -114,7 +114,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "Synthesize is also optional. It applies only when the feature is a pipeline: several modules, each doing one thing in a fixed order, handing off through calls, events, a clock or state changes. /aide:synthesize starts the aide-strategist agent in a fresh session. It reads the spec's frontmatter, the pipeline flow the orchestrator captured from you and any research in the brain. It then fills the five body sections of the .aide spec: Context, Strategy, Good examples, Bad examples and References. A partial body is forbidden, so it fills all five or escalates.",
+              "Synthesize is also optional. It applies only when the feature is a pipeline: several modules, each doing one thing in a fixed order, handing off through calls, events, a clock or state changes. The aide-synthesize skill starts the aide-strategist agent in a fresh session. It reads the spec's frontmatter, the pipeline flow the orchestrator captured from you and any research in the brain. It then fills the five body sections of the .aide spec: Context, Strategy, Good examples, Bad examples and References. A partial body is forbidden, so it fills all five or escalates.",
             ),
           ],
         },
@@ -136,7 +136,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "/aide:plan runs the aide-architect agent in a fresh context. It reads the spec, the brief.aide when synthesize produced one, the coding playbook from the brain and the code already in the module. It then writes plan.aide: a Project Structure tree of every file that will exist, checkboxed steps in cooking order, and the Decisions behind them. Each step lists the playbook entries the builder must read first. The architect writes no code, and when the spec is ambiguous it stops and escalates instead of inventing an answer.",
+              "The aide-plan skill runs the aide-architect agent in a fresh context. It reads the spec, the brief.aide when synthesize produced one, the coding playbook from the brain and the code already in the module. It then writes plan.aide: a Project Structure tree of every file that will exist, checkboxed steps in cooking order, and the Decisions behind them. Each step lists the playbook entries the builder must read first. The architect writes no code, and when the spec is ambiguous it stops and escalates instead of inventing an answer.",
             ),
           ],
         },
@@ -158,7 +158,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "/aide:build starts only when the plan reads approved; the agent checks that itself and stops when it does not. The orchestrator sends one fresh aide-implementor per numbered step, and the lettered sub-steps of one number, such as 3a to 3c, share one agent. Each implementor loads the playbook entries on its step's Read line, writes the code and the tests, ticks the step's checkbox in plan.aide, then runs the tests and the type checker.",
+              "The aide-build skill starts only when the plan reads approved; the agent checks that itself and stops when it does not. The orchestrator sends one fresh aide-implementor per numbered step, and the lettered sub-steps of one number, such as 3a to 3c, share one agent. Each implementor loads the playbook entries on its step's Read line, writes the code and the tests, ticks the step's checkbox in plan.aide, then runs the tests and the type checker.",
             ),
           ],
         },
@@ -180,7 +180,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "/aide:qa runs the aide-qa agent, in a fresh context, against the spec's outcomes. It asks two questions: does the output meet every desired outcome, and does it trip any undesired one. It also looks for hidden failures, such as output that passes its tests but breaks the intent, or code that drifted from brief.aide. It reads brief.aide and never changes it.",
+              "The aide-qa skill runs the aide-qa agent, in a fresh context, against the spec's outcomes. It asks two questions: does the output meet every desired outcome, and does it trip any undesired one. It also looks for hidden failures, such as output that passes its tests but breaks the intent, or code that drifted from brief.aide. It reads brief.aide and never changes it.",
             ),
           ],
         },
@@ -210,7 +210,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "/aide:fix takes exactly one unchecked item per session, checks that nothing else regressed, ticks the box, commits the fix on its own and ends. The next item gets a new session. After each fix aide-qa re-validates the module, and the loop repeats until todo.aide is clear. A defect the feature did not cause is not fixed in the loop: it stays unchecked with a one-line note and is offered to you as a task at the end.",
+              "The aide-fix skill takes exactly one unchecked item per session, checks that nothing else regressed, ticks the box, commits the fix on its own and ends. The next item gets a new session. After each fix aide-qa re-validates the module, and the loop repeats until todo.aide is clear. A defect the feature did not cause is not fixed in the loop: it stays unchecked with a one-line note and is offered to you as a task at the end.",
             ),
           ],
         },
@@ -224,7 +224,7 @@ const claudeCodeSubagentsPipeline: LearnCopy = {
           kind: "paragraph",
           text: [
             text(
-              "In AI coding agent orchestration, one coordinator decides which agent works next. Here that coordinator is the /aide orchestrator, and it is a dispatcher only: it never writes files or code. Every stage goes to a named agent through Claude Code's Agent tool, and because each agent starts fresh, the delegation prompt carries the context while the files carry the rest. Between stages the orchestrator checks statuses, pauses for your approval of the plan and routes fix items by their tags. The ",
+              "In AI coding agent orchestration, one coordinator decides which agent works next. Here that coordinator is the aide-orchestrator skill that /aide starts, and it is a dispatcher only: it never writes files or code. Every stage goes to a named agent through Claude Code's Agent tool, and because each agent starts fresh, the delegation prompt carries the context while the files carry the rest. Between stages the orchestrator checks statuses, pauses for your approval of the plan and routes fix items by their tags. The ",
             ),
             link("agents docs", "/docs/agents/"),
             text(

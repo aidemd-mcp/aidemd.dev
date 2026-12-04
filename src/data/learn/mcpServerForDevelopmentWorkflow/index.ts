@@ -74,7 +74,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           items: [
             [{ kind: "text", text: "the methodology docs, under .aide/docs" }],
             [{ kind: "text", text: "the tool and hook reference, under .aide/reference" }],
-            [{ kind: "text", text: "slash commands, agents and skills" }],
+            [{ kind: "text", text: "the pipeline agents and skills" }],
             [{ kind: "text", text: "the MCP entry in the project's config" }],
             [{ kind: "text", text: "a brain config, created only when none exists" }],
             [{ kind: "text", text: "IDE support" }],
@@ -162,7 +162,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           text: [
             {
               kind: "text",
-              text: "The @aidemd-mcp/aidemd-mcp package runs as an MCP server named aide, and agents call each tool as mcp__aide__ followed by its name. It exposes fourteen tools, listed here as the tools reference lists them:",
+              text: "The @aidemd-mcp/aidemd-mcp package runs as an MCP server named aide, and agents call each tool as mcp__aide__ followed by its name. It exposes sixteen tools, listed here as the tools reference lists them:",
             },
           ],
         },
@@ -177,6 +177,8 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
             [{ kind: "text", text: "aide_scaffold: creates a blank working file" }],
             [{ kind: "text", text: "aide_frontmatter: reads or moves alignment and status" }],
             [{ kind: "text", text: "aide_cleanup: removes a closed module's plan files" }],
+            [{ kind: "text", text: "aide_move: moves a planned module folder" }],
+            [{ kind: "text", text: "aide_discard: removes a planned module folder" }],
             [{ kind: "text", text: "aide_brain: reads the brain config" }],
             [{ kind: "text", text: "aide_init: installs into a project" }],
             [{ kind: "text", text: "aide_upgrade: applies confirmed upgrades" }],

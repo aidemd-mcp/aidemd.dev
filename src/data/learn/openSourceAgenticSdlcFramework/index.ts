@@ -282,7 +282,7 @@ const openSourceAgenticSdlcFramework: LearnCopy = {
       answer: [
         {
           kind: "text",
-          text: "Yes. AIDE (intent-driven, aidemd) is open source under the MIT license, with its code on GitHub at aidemd-mcp/server and its package on npm as @aidemd-mcp/aidemd-mcp.",
+          text: "Yes. AIDE (intent-driven, aidemd) is open source under the MIT license, with its code on GitHub at aidemd-mcp/aidemd-mcp and its package on npm as @aidemd-mcp/aidemd-mcp.",
         },
       ],
     },

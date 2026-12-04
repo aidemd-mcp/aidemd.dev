@@ -60,7 +60,7 @@ describe("mcpServerForDevelopmentWorkflow", () => {
     const named = [
       ...new Set(sectionText(mcpServerForDevelopmentWorkflow, "tools").match(/(?<![a-z_])aide_[a-z]+(?:_[a-z]+)*/g) ?? []),
     ];
-    expect(indexed).toHaveLength(14);
+    expect(indexed).toHaveLength(16);
     expect([...named].sort()).toEqual([...indexed].sort());
   });
 

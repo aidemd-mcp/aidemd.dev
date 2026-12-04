@@ -1,8 +1,8 @@
-[![AIDE](https://img.shields.io/badge/AIDE-intent--driven-0D9488?style=flat&logo=markdown&logoColor=white)](https://github.com/aidemd-mcp/server)
+[![AIDE](https://img.shields.io/badge/AIDE-intent--driven-0D9488?style=flat&logo=markdown&logoColor=white)](https://github.com/aidemd-mcp/aidemd-mcp)
 
 # Aidemd.dev
 
-Marketing landing + canonical docs site for the AIDE methodology and the `@aidemd-mcp/server` package. Statically exported via Next.js and deployed as the authoritative public reference.
+Marketing landing + canonical docs site for the AIDE methodology and the `@aidemd-mcp/aidemd-mcp` package. Statically exported via Next.js and deployed as the authoritative public reference.
 
 ## Development
 
