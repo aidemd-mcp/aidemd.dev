@@ -73,7 +73,7 @@ function FlowCol({ label, active, steps }: FlowColProps) {
 }
 
 /**
- * /aide:brain config flow visualizer.
+ * aide-brain config flow visualizer (the hidden aide-brain skill in config mode, which /aide runs).
  * JSX source: brain-shared.jsx lines 279–326.
  *
  * Props: none.

@@ -129,7 +129,7 @@ describe('resolveDocHref — missing', () => {
     ['./stop.md', hooksIndex, path.resolve('/repo', '.aide/reference/hooks/stop.md')],
     [
       '../../.aide/docs/todo-aide.md',
-      path.resolve('/repo', '.claude/commands/aide/fix.md'),
+      path.resolve('/repo', '.claude/skills/aide-plan/SKILL.md'),
       path.resolve('/repo', '.claude/.aide/docs/todo-aide.md'),
     ],
   ])('reports %s as missing at its resolved path', (href, fromPath, resolvedPath) => {

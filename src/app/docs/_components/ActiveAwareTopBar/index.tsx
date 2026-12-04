@@ -12,7 +12,7 @@ type ActivePage = 'docs' | 'brain';
  *
  * Mapping:
  *   /brain*  → 'brain'
- *   /docs/*  → 'docs'  (agents, skills, commands are docs subnav — they all light 'docs')
+ *   /docs/*  → 'docs'  (methodology, agents, skills, tools, hooks are docs subnav — they all light 'docs')
  *
  * HamburgerButton is passed as `hamburgerSlot` to TopBar — rendered inside
  * the nav flex row, only visible below the md: breakpoint. This avoids
@@ -25,7 +25,7 @@ export default function ActiveAwareTopBar() {
   if (pathname.startsWith('/brain')) {
     active = 'brain';
   }
-  // All /docs/* paths (including agents, skills, commands subnav) map to 'docs' (the default)
+  // All /docs/* paths (including agents, skills, tools, hooks subnav) map to 'docs' (the default)
 
   return <TopBar active={active} sticky hamburgerSlot={<HamburgerButton />} />;
 }

@@ -4,7 +4,7 @@
  *
  * Dynamic-imports the docs registry and prints a table of
  * (section, slug, urlPath, commit) for human diffing against
- * `ls -R .aide/docs .claude/commands .claude/agents .claude/skills .aide/reference/tools .aide/reference/hooks`.
+ * `ls -R .aide/docs .claude/agents .claude/skills .aide/reference/tools .aide/reference/hooks`.
  *
  * Usage: npm run docs:verify
  */
@@ -62,11 +62,10 @@ async function walkRoot({ section, urlSegment, absRoot }) {
 
 const SECTION_PRIORITY = {
   methodology: 0,
-  commands: 1,
-  agents: 2,
-  skills: 3,
-  tools: 4,
-  hooks: 5,
+  agents: 1,
+  skills: 2,
+  tools: 3,
+  hooks: 4,
 };
 
 function orderRoutes(routes) {
@@ -89,7 +88,6 @@ const cwd = process.cwd();
 
 const CATEGORIES = [
   { section: 'methodology', urlSegment: 'methodology', absRoot: path.resolve(cwd, '.aide/docs') },
-  { section: 'commands',    urlSegment: 'commands',    absRoot: path.resolve(cwd, '.claude/commands') },
   { section: 'agents',      urlSegment: 'agents',      absRoot: path.resolve(cwd, '.claude/agents') },
   { section: 'skills',      urlSegment: 'skills',      absRoot: path.resolve(cwd, '.claude/skills') },
   { section: 'tools',       urlSegment: 'tools',       absRoot: path.resolve(cwd, '.aide/reference/tools') },

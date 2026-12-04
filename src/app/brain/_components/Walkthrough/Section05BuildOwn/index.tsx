@@ -47,7 +47,7 @@ export default function Section05BuildOwn() {
         />
         <BodySectionCard
           tag="aide-config"
-          who="/aide:brain config"
+          who="aide-brain config"
           what="The wiring + seeding script. Documents which arg slots are unwired, how to resolve them, what to do after sync, and how to seed the four artifacts."
         />
         <BodySectionCard

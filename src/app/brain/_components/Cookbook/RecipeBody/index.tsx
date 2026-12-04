@@ -33,7 +33,7 @@ export default function RecipeBody({ recipeKey }: RecipeBodyProps) {
     return (
       <RecipeFrame
         title="quickstart"
-        sub="Wire the bundled Obsidian default in three commands. Total time: under two minutes if you already have a vault."
+        sub="Wire the bundled Obsidian default in three steps. Total time: under two minutes if you already have a vault."
       >
         <Step n="1" what="install + scaffold">
           <CmdLine cmd="npx @aidemd-mcp/aidemd-mcp@latest init" />
@@ -45,16 +45,17 @@ export default function RecipeBody({ recipeKey }: RecipeBodyProps) {
           </P>
         </Step>
         <Step n="2" what="wire the slot">
-          <CmdLine cmd="/aide:brain config" />
+          <CmdLine cmd="/aide" />
           <P>
-            Inside Claude Code. AIDE asks for your vault path, edits{" "}
+            Inside Claude Code. The boot sees the unwired slot and runs the
+            brain config. AIDE asks for your vault path, edits{" "}
             <C>brain.aide</C>, runs sync, and tells you to restart. Sync is what
             actually writes the brain entry into <C>.mcp.json</C>.
           </P>
         </Step>
         <Step n="3" what="restart, then seed">
           <P>
-            After restart, run <C>/aide:brain config</C> a second time. This
+            After restart, ask <C>/aide</C> to run the brain config again. This
             time the args list has a string, so the seeding flow runs — it
             presence-checks the four entry-point artifacts and writes any that
             are missing.
@@ -143,7 +144,7 @@ export default function RecipeBody({ recipeKey }: RecipeBodyProps) {
     return (
       <RecipeFrame
         title="writing aide-config"
-        sub="The script /aide:brain config executes verbatim. It branches on what the args list contains — never on what the user passed."
+        sub="The script the aide-brain config flow executes verbatim. It branches on what the args list contains — never on what the user passed."
       >
         <P>Five required moves, in order:</P>
         <Bullet>

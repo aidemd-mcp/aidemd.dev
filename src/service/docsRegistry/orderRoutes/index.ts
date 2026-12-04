@@ -11,7 +11,7 @@ const SECTION_PRIORITY = new Map(
  *
  * Sort tiers (ascending):
  *   1. Section priority — follows DOCS_CATEGORIES array order (methodology,
- *      commands, agents, skills, tools, hooks).
+ *      agents, skills, tools, hooks).
  *   2. index.md first — slug === 'index' sorts before all other slugs in its
  *      section so the section root page is always order 0 within the group.
  *   3. Alphabetical by lowercased urlPath, so mixed-case slugs order the way

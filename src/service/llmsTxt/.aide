@@ -41,7 +41,7 @@ The module sits inside the pre-deploy build step, which gathers the page list an
 
 **The index follows the llmstxt.org shape and stays short.** A product-name heading, a one-sentence summary naming the methodology and the package together, then three bare paragraphs — what AIDE, the intent-driven methodology, is, why it governs the reading agent's work in any codebase that ships intent specs, and how to start — then the linked sections. No heading sits above the first section, because spec-aware parsers expect exactly that shape, and a long preamble delays the map a coding agent came for.
 
-**Sections follow the site's own order: docs sections, then Learn, then the site's tools.** One section per docs section in docs order, each opening with its section index; then Learn, the /learn index first and its pages in the roster's priority order; then a closing section for /observer and /brain. Separate sections keep methodology, commands, agents, skills, tools and hooks distinguishable at a glance, and taking order from the page list instead of sorting here keeps the index agreeing with the sidebar.
+**Sections follow the site's own order: docs sections, then Learn, then the site's tools.** One section per docs section in docs order, each opening with its section index; then Learn, the /learn index first and its pages in the roster's priority order; then a closing section for /observer and /brain. Separate sections keep methodology, agents, skills, tools and hooks distinguishable at a glance, and taking order from the page list instead of sorting here keeps the index agreeing with the sidebar.
 
 **Every link is the page's canonical HTML address, trailing slash included.** Links are absolute and match the canonical URL exactly, because the site serves each page only at its trailing-slash address and anything else redirects or 404s. They point at the HTML page, never its markdown copy: the page is what an agent cites back to its user, and the full text already carries the words, so a second link per page would only double the index.
 
@@ -67,10 +67,10 @@ An index whose sections follow docs order, then Learn, then the site's tools, ev
 - [<section index title>](https://aidemd.dev/docs/methodology/): <its description>
 - [<title>](https://aidemd.dev/docs/methodology/aide-spec/): <its description>
 
-## Commands
+## Skills
 
-- [<section index title>](https://aidemd.dev/docs/commands/): <its description>
-- [<title>](https://aidemd.dev/docs/commands/aide/align/): <its description>
+- [<section index title>](https://aidemd.dev/docs/skills/): <its description>
+- [<title>](https://aidemd.dev/docs/skills/aide-plan/skill/): <its description>
 
 [… Agents, Skills, Tools, Hooks in the same form …]
 

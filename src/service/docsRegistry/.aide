@@ -2,10 +2,10 @@
 scope: src/service/docsRegistry
 alignment: unreviewed
 approval: approved
-description: Turns every markdown doc across six content roots into a deterministically ordered build-time route registry with commit hashes, true dates and rendered HTML, and each doc's markdown body on request.
+description: Turns every markdown doc across five content roots into a deterministically ordered build-time route registry with commit hashes, true dates and rendered HTML, and each doc's markdown body on request.
 intent: >
   At build time, discover every markdown doc the @aidemd-mcp/aidemd-mcp package
-  ships (methodology docs, commands, agents, skills, and the tool and hook
+  ships (methodology docs, agents, skills, and the tool and hook
   references) with zero exclusions, and turn each into a citable route: a stable
   lowercase address, the commit that last touched it, its true first-published
   and last-modified dates, and rendered HTML whose links and headings work;
@@ -14,7 +14,7 @@ intent: >
   rendered site structurally impossible, and every date it reports is true.
 outcomes:
   desired:
-    - Every markdown file under the six content roots becomes exactly one route with a lowercase address under its own section, its doc name in the file's own case for labels, and the commit hash that last touched it, or a named uncommitted marker for an untracked file. Any route can be looked up by section and name regardless of case.
+    - Every markdown file under the five content roots becomes exactly one route with a lowercase address under its own section, its doc name in the file's own case for labels, and the commit hash that last touched it, or a named uncommitted marker for an untracked file. Any route can be looked up by section and name regardless of case.
     - "Routes are ordered deterministically: sections in the site's category order with methodology first, each section's index first, then alphabetically by lowercase address. One build discovers the doc set once, and every page in that build sees the same routes."
     - Each route carries its first-published date and its true last-modified date, the last commit touching its source in shared version history, so the date a doc page shows, the sitemap, its structured data and the feed all agree.
     - Each doc's markdown body, frontmatter stripped and relative links made absolute, is available from the registry when asked for, so a markdown copy of any doc reads correctly and links correctly on its own.
@@ -31,7 +31,7 @@ outcomes:
 
 ## Context
 
-The docs area is the markdown that ships with the package: methodology docs, commands, agents, skills, and the tool and hook references, six content roots each mapped to one docs section. The registry turns each file into a route at build time. Discovery, not enumeration, is what makes "add a file, get a route" a structural guarantee rather than a habit.
+The docs area is the markdown that ships with the package: methodology docs, agents, skills, and the tool and hook references, five content roots each mapped to one docs section. The registry turns each file into a route at build time. Discovery, not enumeration, is what makes "add a file, get a route" a structural guarantee rather than a habit.
 
 Each route is read twice. Doc pages render it; the site page list reads its dates, and from there the sitemap, feed, llms files and structured data take them. Only the markdown copies and llms-full need a doc's body, and they ask for it. A wrong fact here therefore surfaces on every machine-readable surface at once.
 
@@ -41,7 +41,7 @@ The markdown body is read off the site, by coding agents and llms-full readers, 
 
 ## Strategy
 
-**Discover every markdown file under the six roots, filtered by extension only, once per build.** No allowlist, denylist or name pattern exists, so a new file is a new route on the next build with nothing else to edit. The walk runs once and every page in the build reads that one result, because a second walk could disagree with the first and two pages would then describe different doc sets.
+**Discover every markdown file under the five roots, filtered by extension only, once per build.** No allowlist, denylist or name pattern exists, so a new file is a new route on the next build with nothing else to edit. The walk runs once and every page in the build reads that one result, because a second walk could disagree with the first and two pages would then describe different doc sets.
 
 **Keep each doc's name in its file's case; lowercase only the address.** Labels and titles read the name its author gave (Stop, aide/SKILL); the address, static params and every link to it are lowercase, so readers and citations meet one spelling. Lookup by section and name ignores case. Two files differing only by case would claim one address, so the build fails naming both, because dropping either is a silent missing route.
 

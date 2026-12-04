@@ -12,7 +12,7 @@ import type { DocSection } from '@/types/docs';
  * filesystem-walk roots in src/service/docsRegistry/.
  *
  * Do NOT reorder — the registry's orderRoutes helper uses this array's index to
- * determine section priority (methodology, commands, agents, skills, tools, hooks).
+ * determine section priority (methodology, agents, skills, tools, hooks).
  */
 
 /**
@@ -21,7 +21,6 @@ import type { DocSection } from '@/types/docs';
  */
 export const SECTION_INDEX_META: Record<DocSection, { label: string; lede: string }> = {
   methodology: { label: 'Methodology', lede: 'the canonical AIDE methodology docs' },
-  commands:    { label: 'Commands',    lede: 'the slash commands shipped with @aidemd-mcp/aidemd-mcp' },
   agents:      { label: 'Agents',      lede: 'the specialized subagents the AIDE orchestrator delegates to' },
   skills:      { label: 'Skills',      lede: 'the Claude Code skills bundled with the package' },
   tools:       { label: 'Tools',       lede: 'the MCP tools @aidemd-mcp/aidemd-mcp exposes' },
@@ -34,7 +33,6 @@ export const DOCS_CATEGORIES: readonly {
   absRoot: string;
 }[] = [
   { section: 'methodology', label: 'docs',      urlSegment: 'methodology', absRoot: '.aide/docs' },
-  { section: 'commands',    label: 'commands',   urlSegment: 'commands',    absRoot: '.claude/commands' },
   { section: 'agents',      label: 'agents',     urlSegment: 'agents',      absRoot: '.claude/agents' },
   { section: 'skills',      label: 'skills',     urlSegment: 'skills',      absRoot: '.claude/skills' },
   { section: 'tools',       label: 'tools',      urlSegment: 'tools',       absRoot: '.aide/reference/tools' },

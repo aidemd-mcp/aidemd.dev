@@ -36,7 +36,7 @@ export const HERO_B_SUBHEAD_LINES: [string, string] = [
 
 export const SECTION_TITLES: Record<"01" | "02" | "03" | "04" | "05", string> = {
   "01": "install + scaffold the default",
-  "02": "wire it: /aide:brain config",
+  "02": "wire it: aide-brain config",
   "03": "seed the entry-point artifacts",
   "04": "verify with the boot reporter",
   "05": "build your own backend",

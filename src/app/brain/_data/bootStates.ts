@@ -26,7 +26,7 @@ export const BOOT_STATES: readonly BootStateEntry[] = [
     id: "no-mcp-entry",
     kind: "no-mcp-entry",
     what: ".mcp.json has no brain entry, or args still have null.",
-    fix: "/aide:brain config → npx @aidemd-mcp/aidemd-mcp@latest sync → restart",
+    fix: "/aide → aide-brain config → npx @aidemd-mcp/aidemd-mcp@latest sync → restart",
   },
   {
     id: "mcp-drift",

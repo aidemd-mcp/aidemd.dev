@@ -7,7 +7,7 @@ interface StagePanelProps {
 
 /**
  * Detail panel for the active pipeline stage.
- * 2-col grid: left = cmd/name/role/detail, right = reads + writes IOBlocks.
+ * 2-col grid: left = skill/name/role/detail, right = reads + writes IOBlocks.
  */
 export default function StagePanel({ stage }: StagePanelProps) {
   return (
@@ -22,7 +22,7 @@ export default function StagePanel({ stage }: StagePanelProps) {
             className="font-mono text-[11px] text-[color:var(--color-accent)] mb-[6px]"
             style={{ letterSpacing: "1px" }}
           >
-            {stage.cmd.toUpperCase()}
+            {stage.skill.toUpperCase()}
           </div>
           <div className="text-[22px] font-semibold text-[color:var(--color-fg)] mb-[8px]">
             {stage.name}

@@ -14,7 +14,7 @@ interface DocsLayoutProps {
  *     state, shared between the hamburger button (in ActiveAwareTopBar) and the
  *     DocsSidebarDrawer rendered inside DocsSidebar.
  *   - ActiveAwareTopBar: sticky client component that reads usePathname() and
- *     derives the active TopBar nav entry (docs | agents | skills | commands).
+ *     derives the active TopBar nav entry (docs | brain).
  *     At mobile breakpoints it also renders a hamburger button overlay.
  *   - flex row: 280px DocsSidebar flush with viewport-left edge (desktop,
  *     hidden md:block), then a flex-1 content column holding <main> (which

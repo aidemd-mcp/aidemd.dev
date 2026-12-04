@@ -28,7 +28,7 @@ export default function StageButton({ stage, isActive, onSelect, index }: StageB
       )}
     >
       <div className="font-mono text-[11px] text-[color:var(--color-dim)] mb-[6px]">
-        {String(index + 1).padStart(2, "0")} · {stage.cmd}
+        {String(index + 1).padStart(2, "0")} · {stage.skill}
       </div>
       <div
         className={cn(

@@ -1,6 +1,6 @@
 import type { PageDates } from '@/types/sitePage';
 
-export type DocSection = 'methodology' | 'commands' | 'agents' | 'skills' | 'tools' | 'hooks';
+export type DocSection = 'methodology' | 'agents' | 'skills' | 'tools' | 'hooks';
 
 export type DocRouteKey = `${DocSection}/${string}`;
 

@@ -15,7 +15,7 @@ function makePage(overrides: Partial<LlmsPage> = {}): LlmsPage {
 
 function makeSiteList(): LlmsPage[] {
   const sectionOne = makePage({ urlPath: '/docs/methodology/', title: 'Methodology', kind: 'docsSection' });
-  const sectionTwo = makePage({ urlPath: '/docs/commands/', title: 'Commands', kind: 'docsSection' });
+  const sectionTwo = makePage({ urlPath: '/docs/skills/', title: 'Skills', kind: 'docsSection' });
   const inSection = (section: LlmsPage) => [{ name: section.title, urlPath: section.urlPath }];
   return [
     makePage(),
@@ -35,8 +35,8 @@ function makeSiteList(): LlmsPage[] {
     }),
     sectionTwo,
     makePage({
-      urlPath: '/docs/commands/aide/',
-      title: 'aide',
+      urlPath: '/docs/skills/aide-plan/skill/',
+      title: 'aide-plan',
       kind: 'doc',
       breadcrumb: inSection(sectionTwo),
     }),
@@ -58,7 +58,7 @@ const urlPathsOf = (heading: string, pages: LlmsPage[]) =>
 describe('buildSections', () => {
   it('orders headings as docs sections, Learn, then Optional', () => {
     const headings = buildSections({ pages: makeSiteList() }).map((section) => section.heading);
-    expect(headings).toEqual(['Methodology', 'Commands', 'Learn', 'Optional']);
+    expect(headings).toEqual(['Methodology', 'Skills', 'Learn', 'Optional']);
   });
 
   it('starts each docs section with its section page, followed by its docs in list order', () => {
@@ -67,7 +67,7 @@ describe('buildSections', () => {
       '/docs/methodology/index/',
       '/docs/methodology/aide-spec/',
     ]);
-    expect(urlPathsOf('Commands', makeSiteList())).toEqual(['/docs/commands/', '/docs/commands/aide/']);
+    expect(urlPathsOf('Skills', makeSiteList())).toEqual(['/docs/skills/', '/docs/skills/aide-plan/skill/']);
   });
 
   it('keeps a doc listed earlier in the input before its sibling', () => {

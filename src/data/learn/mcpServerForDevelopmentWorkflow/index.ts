@@ -113,7 +113,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
             [
               {
                 kind: "text",
-                text: "If the brain is not wired, it stops and hands off to /aide:brain config.",
+                text: "If the brain is not wired, it stops and hands off to the aide-brain config flow.",
               },
             ],
             [
@@ -215,7 +215,7 @@ const mcpServerForDevelopmentWorkflow: LearnCopy = {
           text: [
             {
               kind: "text",
-              text: "The hooks that feed the observer are Claude Code only, and the install wires them with no extra configuration. Whether Cursor, Windsurf and Copilot run the server and its commands to the same extent as Claude Code is [VERIFY]. Until the docs settle it, this page names no other client as supported.",
+              text: "The hooks that feed the observer are Claude Code only, and the install wires them with no extra configuration. Whether Cursor, Windsurf and Copilot run the server and its skills to the same extent as Claude Code is [VERIFY]. Until the docs settle it, this page names no other client as supported.",
             },
           ],
         },

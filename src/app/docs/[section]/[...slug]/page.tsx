@@ -10,7 +10,7 @@ import DocsTemplate from '../../_components/DocsTemplate/DocsTemplate';
 interface PageParams {
   section: string;
   // Catch-all [...slug] — Next.js passes segment array.
-  // e.g. /docs/commands/aide/align → slug: ['aide', 'align']
+  // e.g. /docs/skills/aide-plan/skill → slug: ['aide-plan', 'skill']
   // e.g. /docs/methodology/aide-spec → slug: ['aide-spec']
   slug: string[];
 }

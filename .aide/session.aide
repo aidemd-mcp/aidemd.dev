@@ -1,6 +1,6 @@
 ---
 intent: >
-  aidemd.dev: on @aidemd-mcp/aidemd-mcp 0.25.1; rename and skills-not-commands follow-ups committed; docs commands section and landing /aide:<stage> references still to retire.
+  aidemd.dev: on @aidemd-mcp/aidemd-mcp 0.25.1; rename and skills-not-commands follow-ups done, including the docs commands section; pushing to main.
 ---
 
 # AIDE SESSION
@@ -10,9 +10,11 @@ snapshot of the current architectural intent and the anti-regression
 invariants every build phase must hold. It is NOT historical commentary —
 superseded design decisions are cut, not annotated.
 
-## State summary (set 2026-12-03, 0.25.1 rename follow-up)
+## State summary (set 2026-12-03, 0.25.1 follow-up second pass)
 
 aide server 0.25.1 (package @aidemd-mcp/aidemd-mcp, repo github.com/aidemd-mcp/aidemd-mcp); methodology synced in 1481f7d, f381c3c, 03fad3f. This session fixed what the headless upgrade left: (1) /learn/claude-code-subagents-pipeline/ copy now describes hidden stage skills (aide-spec … aide-fix) and /aide as the only command (it loads the aide skill → aide-observer → aide-orchestrator), and links /docs/skills/ instead of /docs/commands/; its tests check skill files (.claude/skills/aide-<stage>/SKILL.md, user-invocable false) and that /aide is the only command. (2) /learn/mcp-server-for-development-workflow/ lists sixteen tools (aide_move, aide_discard added) and the install category 'the pipeline agents and skills' (no slash commands, per the aide_init doc); test count 16. (3) Old names replaced: .aide/intent.aide and src/data/siteIdentity/.aide (spec-writer; re-approved by the user 2026-12-03), README badge + package line, .mcp.json.example, SDLC page FAQ answer. Full vitest 1239/1239 and next build (95 pages) pass. brainMigration (staleSections [config]) still pending, left alone on purpose. Not pushed: pushing main deploys; awaiting the user.
+
+2026-12-03, second pass (user said "fix first, then push"): Retired the docs commands section (DocSection union, docsCategories, docs-verify, registry/llmsTxt/listDocsPages tests): the docs area now has five sections — methodology, agents, skills, tools, hooks. Landing Pipeline stages now name their hidden skill (field `skill`, e.g. aide-spec) instead of /aide:<stage>; demoScript dispatches to aide-<stage>; quickstart step 2 is `/aide` ("first run wires your shared knowledge base, then restart"). /brain §02 is "wire it: aide-brain config"; the walkthrough, cookbook quickstart, configsec, boot-state fix and build-own card describe typing /aide (its boot runs the hidden aide-brain skill in config mode) and asking /aide to run the brain config again after restart. /learn: intent-driven-engineering links /docs/skills/aide-orchestrator/skill/ ("Orchestrator skill"); MCP page says "hands off to the aide-brain config flow"; SDLC page says skills instead of commands; llms.txt intro says "a set of subagents and skills". Specs .aide/intent.aide, src/service/docsRegistry/.aide, src/service/llmsTxt/.aide, src/app/brain/.aide revised by the spec writer (six→five sections, no commands, §02 heading) and re-approved by the user 2026-12-03. vitest 1237/1237, tsc clean, next build passes; no /aide:<stage> left in site code (only in AIDE-owned changelog/upgrade docs).
 
 ## Kanban
 
@@ -155,17 +157,17 @@ aide server 0.25.1 (package @aidemd-mcp/aidemd-mcp, repo github.com/aidemd-mcp/a
 
 ## Where this cycle stopped (CRITICAL READING)
 
-0.25.1 rename follow-up committed locally; not pushed. No pipeline in flight.
+0.25.1 follow-ups (rename, skills-not-commands, docs commands section) committed and pushed to main 2026-12-03; GitHub Pages deploy checked in that session. No pipeline in flight.
 
 ### What the next agent must do
 
-1. Ask the user before pushing main (push deploys).
-2. Retire the docs 'commands' section: .claude/commands/ no longer exists, but src/data/docsCategories.ts, scripts/docs-verify.mjs, docsRegistry/llmsTxt/listDocsPages tests and the root spec (desired 'six source categories … commands', undesired 'any of the six … missing') still require it; /docs/commands/ renders empty and /learn/intent-driven-engineering/ links the dead /docs/commands/aide/ — needs a spec decision with the user.
-3. Landing src/data/pipeline.ts and demoScript.ts show /aide:spec…/aide:qa; /brain and quickstart show /aide:brain config — update to skills wording (handoff-derived pages: explain drift first).
-4. Then the earlier items: pick the next Backlog task with the user (restructure-aidemd-dev-landing-page is the only p1); decide whether the Expo trail and 80px mobile sprite need tasks (#70); founder review of the [VERIFY] markers in /learn copy.
+1. Confirm the GitHub Pages deploy of the push succeeded (if this session did not).
+2. brainMigration (staleSections [config]) still pending — the project's own .aide/config/brain.aide config section still names /aide:brain config; review with the aide-brain config flow only when the user asks.
+3. Pick the next Backlog task; Expo trail/size (#70); founder review of /learn [VERIFY] markers.
 
 ### What's already done and validated
 
+- 2026-12-03: retired docs commands section; landing, /brain and /learn copy moved from /aide:<stage> and /aide:brain config to the 0.25 skills form; 4 specs re-approved; tests 1237/1237, build green.
 - 2026-12-03: 0.25.1 rename follow-up (learn pipeline page skills rewrite, MCP page 16 tools, old names in specs/README/.mcp.json.example/SDLC FAQ); tests 1239/1239, build 95 pages; commit pending push.
 - 2026-12-01: /aide:upgrade migrations (board → sprint layout, 22 approvals, aide.md deleted) applied and verified (kanban CHECK: 5 backlog, 4 archive, no stranded tasks); committed with the 0.24.0 brain.aide.
 - 2026-12-01: methodology synced to 0.23.0 (2fdb760) and 0.24.0 (21c26b5).

@@ -75,7 +75,6 @@ describe('buildDocPage', () => {
 
   it.each<[DocSection, string]>([
     ['methodology', 'methodology'],
-    ['commands', 'commands'],
     ['agents', 'agents'],
     ['skills', 'skills'],
     ['tools', 'tools'],

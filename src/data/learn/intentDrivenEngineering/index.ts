@@ -126,7 +126,7 @@ const intentDrivenEngineering: LearnCopy = {
                   kind: "text",
                   text: "The ordered phases the orchestrator drives: spec, research, synthesize, plan, build, QA and fix. Research and synthesize run only when a feature needs them. Each phase hands on through files. ",
                 },
-                { kind: "link", text: "Orchestrator command", href: "/docs/commands/aide/" },
+                { kind: "link", text: "Orchestrator skill", href: "/docs/skills/aide-orchestrator/skill/" },
                 { kind: "text", text: "." },
               ],
             },

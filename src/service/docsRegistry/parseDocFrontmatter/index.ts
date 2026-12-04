@@ -23,7 +23,7 @@ function stripLeadingBlankLines(text: string): string {
 
 /**
  * Parses YAML frontmatter from a markdown file's raw content. Files without a
- * frontmatter block (e.g. .claude/commands/*.md and .claude/agents/*.md plain
+ * frontmatter block (e.g. .claude/agents/*.md plain
  * markdown files) are treated as first-class — this function never throws on
  * missing or malformed frontmatter, returning a synthesized title instead.
  *

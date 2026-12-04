@@ -1,6 +1,6 @@
 export type PipelineStage = {
   id: 'spec' | 'research' | 'synthesize' | 'plan' | 'build' | 'qa';
-  cmd: string;
+  skill: string;
   name: string;
   role: string;
   reads: string[];

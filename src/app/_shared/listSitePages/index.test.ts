@@ -24,8 +24,8 @@ describe('listSitePages (the real list)', () => {
     },
   );
 
-  it('lists six docs section indexes', () => {
-    expect(ofKind('docsSection')).toHaveLength(6);
+  it('lists five docs section indexes', () => {
+    expect(ofKind('docsSection')).toHaveLength(5);
   });
 
   it('lists one doc page per registry route', async () => {

@@ -15,7 +15,7 @@ function makePage(overrides: Partial<LlmsPage> = {}): LlmsPage {
 
 function makeSiteList(): LlmsPage[] {
   const sectionOne = makePage({ urlPath: '/docs/methodology/', title: 'Methodology', kind: 'docsSection' });
-  const sectionTwo = makePage({ urlPath: '/docs/commands/', title: 'Commands', kind: 'docsSection' });
+  const sectionTwo = makePage({ urlPath: '/docs/skills/', title: 'Skills', kind: 'docsSection' });
   const inSection = (section: LlmsPage) => [{ name: section.title, urlPath: section.urlPath }];
   return [
     makePage({ title: 'Home' }),
@@ -31,12 +31,12 @@ function makeSiteList(): LlmsPage[] {
     }),
     sectionTwo,
     makePage({
-      urlPath: '/docs/commands/aide/',
-      title: 'aide',
-      description: 'The orchestrator command.',
+      urlPath: '/docs/skills/aide-plan/skill/',
+      title: 'aide-plan',
+      description: 'The plan skill.',
       kind: 'doc',
       breadcrumb: inSection(sectionTwo),
-      markdown: 'COMMAND-BODY-TEXT\n',
+      markdown: 'SKILL-BODY-TEXT\n',
     }),
     makePage({ urlPath: '/learn/', title: 'Learn', kind: 'learnIndex' }),
     makePage({
@@ -64,7 +64,7 @@ describe('composeLlmsFiles', () => {
   it('orders the llms.txt H2s as the docs sections, Learn, Optional', () => {
     const { llmsTxt } = composeLlmsFiles({ pages: makeSiteList() });
     const headings = llmsTxt.split('\n').filter(line => line.startsWith('## '));
-    expect(headings).toEqual(['## Methodology', '## Commands', '## Learn', '## Optional']);
+    expect(headings).toEqual(['## Methodology', '## Skills', '## Learn', '## Optional']);
   });
 
   it('lists observer, brain and the learn index, and omits home, docs index, brain recipes and privacy', () => {
@@ -78,7 +78,7 @@ describe('composeLlmsFiles', () => {
     expect(llmsTxt).not.toContain('https://aidemd.dev/)');
   });
 
-  it.each(['SPEC-BODY-TEXT', 'COMMAND-BODY-TEXT', 'LEARN-ONE-TEXT', 'LEARN-TWO-TEXT'])(
+  it.each(['SPEC-BODY-TEXT', 'SKILL-BODY-TEXT', 'LEARN-ONE-TEXT', 'LEARN-TWO-TEXT'])(
     'carries %s in llms-full.txt',
     text => {
       const { llmsFullTxt } = composeLlmsFiles({ pages: makeSiteList() });

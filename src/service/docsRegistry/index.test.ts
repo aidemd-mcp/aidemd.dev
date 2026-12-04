@@ -99,7 +99,6 @@ function fileDirent(name: string, parentPath: string): object {
 /**
  * Builds the complete set of mock Dirent fixtures, one group per content root:
  *   - methodology (.aide/docs/): flat reference pages including index.md
- *   - commands (.claude/commands/): a top-level page plus nested pages under aide/
  *   - agents (.claude/agents/): nested pages under aide/
  *   - skills (.claude/skills/): SKILL.md in subfolders (mixed-case file names)
  *   - tools (.aide/reference/tools/): reference pages with underscores in their
@@ -115,7 +114,6 @@ function buildFixtures() {
   const cwd = process.cwd();
   const roots = {
     methodology: path.resolve(cwd, '.aide/docs'),
-    commands:    path.resolve(cwd, '.claude/commands'),
     agents:      path.resolve(cwd, '.claude/agents'),
     skills:      path.resolve(cwd, '.claude/skills'),
     tools:       path.resolve(cwd, '.aide/reference/tools'),
@@ -127,14 +125,6 @@ function buildFixtures() {
     'cascading-alignment.md', 'plan-aide.md', 'progressive-disclosure.md',
     'todo-aide.md', 'agent-readable-code.md', UNTRACKED_FILE,
   ].map((name) => fileDirent(name, roots.methodology));
-
-  const commands = [
-    fileDirent('aide.md', roots.commands),
-    ...['align.md', 'build.md', 'fix.md', 'init.md', 'plan.md', 'qa.md',
-      'refactor.md', 'research.md', 'spec.md', 'synthesize.md',
-      'update-playbook.md', 'upgrade.md',
-    ].map((name) => fileDirent(name, path.join(roots.commands, 'aide'))),
-  ];
 
   const agents = [
     'aide-aligner.md', 'aide-architect.md', 'aide-auditor.md',
@@ -153,7 +143,7 @@ function buildFixtures() {
   const hooks = ['index.md', 'Stop.md', 'SessionStart.md']
     .map((name) => fileDirent(name, roots.hooks));
 
-  return { methodology, commands, agents, skills, tools, hooks };
+  return { methodology, agents, skills, tools, hooks };
 }
 
 // ---------------------------------------------------------------------------
@@ -181,7 +171,6 @@ function installReaddir(mock: typeof readdirMock, groups: ReturnType<typeof buil
       // POSIX — path.resolve() returns OS-native separators.
       const p = String(dirPath).replace(/\\/g, '/');
       if (p.includes('.aide/docs'))       return groups.methodology;
-      if (p.includes('.claude/commands')) return groups.commands;
       if (p.includes('.claude/agents'))   return groups.agents;
       if (p.includes('.claude/skills'))   return groups.skills;
       if (p.includes('.aide/reference/tools')) return groups.tools;
@@ -242,7 +231,6 @@ describe('buildRegistry', () => {
       registry.routes.filter((r) => r.section === section).length;
 
     expect(countBySection('methodology')).toBe(fixtures.methodology.length);
-    expect(countBySection('commands')).toBe(fixtures.commands.length);
     expect(countBySection('agents')).toBe(fixtures.agents.length);
     expect(countBySection('skills')).toBe(fixtures.skills.length);
     expect(countBySection('tools')).toBe(fixtures.tools.length);
@@ -258,7 +246,7 @@ describe('buildRegistry', () => {
 
   it('(ii) every urlPath is the lowercased /docs/{section}/<slug>', () => {
     const validSections = DOCS_CATEGORIES.map((c) => c.section);
-    const pattern = /^\/docs\/(methodology|commands|agents|skills|tools|hooks)\/.+$/;
+    const pattern = /^\/docs\/(methodology|agents|skills|tools|hooks)\/.+$/;
 
     for (const route of registry.routes) {
       expect(validSections).toContain(route.section);
@@ -280,7 +268,7 @@ describe('buildRegistry', () => {
       .map((r) => r.section)
       .filter((section, i, all) => i === 0 || section !== all[i - 1]);
 
-    expect(sequence).toEqual(['methodology', 'commands', 'agents', 'skills', 'tools', 'hooks']);
+    expect(sequence).toEqual(['methodology', 'agents', 'skills', 'tools', 'hooks']);
   });
 
   it('(vii) routes order index first, then by lowercased urlPath', () => {
@@ -527,26 +515,26 @@ describe('parseDocFrontmatter', () => {
 // ---------------------------------------------------------------------------
 
 describe('walkDocsRoot — nested slug derivation', () => {
-  it('(v) derives a forward-slash slug for deeply nested files (.claude/commands/aide/build.md → aide/build)', async () => {
+  it('(v) derives a forward-slash slug for deeply nested files (.claude/agents/aide/aide-qa.md → aide/aide-qa)', async () => {
     const cwd = process.cwd();
-    const absRoot = path.resolve(cwd, '.claude/commands');
+    const absRoot = path.resolve(cwd, '.claude/agents');
 
-    // Override readdir for this test — return only the nested aide/build.md file.
+    // Override readdir for this test — return only the nested aide/aide-qa.md file.
     const nestedParent = path.join(absRoot, 'aide');
     readdirMock.mockResolvedValueOnce([
-      fileDirent('build.md', nestedParent),
+      fileDirent('aide-qa.md', nestedParent),
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ] as any);
 
     const routes = await walkDocsRoot({
-      section: 'commands',
-      urlSegment: 'commands',
+      section: 'agents',
+      urlSegment: 'agents',
       absRoot,
     });
 
     expect(routes).toHaveLength(1);
     // Slug must use forward slashes even on Windows.
-    expect(routes[0]!.slug).toBe('aide/build');
-    expect(routes[0]!.urlPath).toBe('/docs/commands/aide/build');
+    expect(routes[0]!.slug).toBe('aide/aide-qa');
+    expect(routes[0]!.urlPath).toBe('/docs/agents/aide/aide-qa');
   });
 });

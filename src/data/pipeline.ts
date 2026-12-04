@@ -3,11 +3,13 @@ import type { PipelineStage } from '@/types/pipeline';
 /**
  * Verbatim port from design_handoff_aidemd_site/prototypes/shared.jsx lines 3-57.
  * Describes the 6 AIDE pipeline stages shown in the marketing Pipeline section.
+ * Since AIDE 0.25 each stage is a hidden skill (aide-spec … aide-qa) that /aide runs,
+ * not a /aide:<stage> command, so each stage names its skill.
  */
 export const PIPELINE_STAGES: readonly PipelineStage[] = [
   {
     id: 'spec',
-    cmd: '/aide:spec',
+    skill: 'aide-spec',
     name: 'Spec Writer',
     role: 'Turns your interview answers into a falsifiable contract.',
     reads: ['your intent'],
@@ -16,7 +18,7 @@ export const PIPELINE_STAGES: readonly PipelineStage[] = [
   },
   {
     id: 'research',
-    cmd: '/aide:research',
+    skill: 'aide-research',
     name: 'Domain Expert',
     role: 'Fills the brain with durable domain knowledge.',
     reads: ['your sources', 'web', 'prior brain notes'],
@@ -25,7 +27,7 @@ export const PIPELINE_STAGES: readonly PipelineStage[] = [
   },
   {
     id: 'synthesize',
-    cmd: '/aide:synthesize',
+    skill: 'aide-synthesize',
     name: 'Strategist',
     role: 'Distills research into decisions.',
     reads: ['.aide frontmatter', 'brain notes', 'parent .aide chain'],
@@ -34,7 +36,7 @@ export const PIPELINE_STAGES: readonly PipelineStage[] = [
   },
   {
     id: 'plan',
-    cmd: '/aide:plan',
+    skill: 'aide-plan',
     name: 'Architect',
     role: 'Translates intent into a checkboxed plan.',
     reads: ['.aide spec', 'coding-playbook', 'current codebase'],
@@ -43,7 +45,7 @@ export const PIPELINE_STAGES: readonly PipelineStage[] = [
   },
   {
     id: 'build',
-    cmd: '/aide:build',
+    skill: 'aide-build',
     name: 'Implementor',
     role: 'Executes the plan top-to-bottom.',
     reads: ['plan.aide', '.aide spec', 'playbook Read: lists'],
@@ -52,7 +54,7 @@ export const PIPELINE_STAGES: readonly PipelineStage[] = [
   },
   {
     id: 'qa',
-    cmd: '/aide:qa',
+    skill: 'aide-qa',
     name: 'QA + Aligner',
     role: 'Walks the intent tree, finds drift, writes the todo.',
     reads: ['full intent tree (root → leaf)', 'actual output'],

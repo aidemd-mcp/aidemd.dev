@@ -146,7 +146,7 @@ const openSourceAgenticSdlcFramework: LearnCopy = {
             },
             {
               kind: "text",
-              text: ". The license, the code and the package are public, so anyone can read what runs on their machine. The commands and agents install into a project's Claude Code folders. AIDE (intent-driven) runs locally on Windows, macOS and Linux, needs no account and sends no telemetry.",
+              text: ". The license, the code and the package are public, so anyone can read what runs on their machine. The skills and agents install into a project's Claude Code folders. AIDE (intent-driven) runs locally on Windows, macOS and Linux, needs no account and sends no telemetry.",
             },
           ],
         },
@@ -226,7 +226,7 @@ const openSourceAgenticSdlcFramework: LearnCopy = {
               definition: [
                 {
                   kind: "text",
-                  text: "A freely licensed set of commands, agents and conventions that runs those stages. Intent-driven AIDE (aidemd) is one, under the MIT license. The license decides who may read, change and share the code.",
+                  text: "A freely licensed set of skills, agents and conventions that runs those stages. Intent-driven AIDE (aidemd) is one, under the MIT license. The license decides who may read, change and share the code.",
                 },
               ],
             },
