@@ -6,6 +6,53 @@ Bullets that change an AIDE file format start with `[migration]` and carry `Dete
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-07
+
+### Added
+
+- Usage telemetry, on by default, that sends nothing until a person has seen its notice. Once a day the observer adds up the previous day's use into one small ping: counts of sessions, pipeline phases and how long they took (in coarse buckets), QA results and AIDE tool calls, plus your AIDEMD version, how it was installed (global, npx or other), OS, Node major version, which agent ran it (Claude Code, Cursor or other) and a random id we can't trace back to you. It never sends paths, project or task names, prompts, code, arguments or error text. Days missed while no observer ran go out late, for the last 7 days only. Pings go to the AIDEMD listener at `https://telemetry.aidemd.dev/ping`.
+- The notice shows once at the end of `aidemd-mcp init` in an interactive terminal, and on the observer page, where only a click on "Got it" counts. Nothing is sent on the day the notice is recorded, and never from CI.
+- `aidemd-mcp telemetry on|off|status|reset`. `status` says whether a ping would be sent, which switch decided it, and prints the exact next ping without sending it. `reset` makes a new random id. The observer page has the same on/off switch.
+- `DO_NOT_TRACK=1` and `AIDEMD_TELEMETRY_DISABLED=1` turn telemetry off. Any AIDEMD process that sees either one saves "off" in your per-user setting, so an observer started without it stays off too; only `aidemd-mcp telemetry on` or the page's switch turns it back on.
+- Two new per-user files, outside every project: `telemetry.json` (the setting) and `telemetry/tally/` (one small file per server process per day, deleted after 7 days or once sent).
+
+- Three session tools replace the observer tools. `aide_orchestration_begin` is called once by `/aide`, first: it records that the session ran `/aide` and runs the one-open-session check. `aide_session_event` reports each action and re-checks on every report. `aide_session_end` closes another open session of the project after the user's yes. Every reply gives what the call recorded, then the verdict (`clean`, `HALT` or `ERROR`), then the page.
+- Every conversation gets a session log, whether or not it runs `/aide`: the session-start hook opens it, the end hook closes it, and a prompt or tool call in a closed conversation reopens it.
+- `/clear` and compaction are recorded in the session log. `/clear` keeps the conversation's one log: the hook joins the new session id to it by the Claude Code process id (`CLAUDE_PID`). `/clear` is still not recommended inside an `/aide` session; the agent asks you to open a new session instead.
+- A per-project status index (`status-index.json`, per-user, outside the project) makes the one-open-session check fast; it is a cache, rebuilt from the logs whenever it disagrees with them.
+- The observer page labels the new log lines (session opened, orchestration began, closed, reopened, held, hold lifted, cleared, compacted) and shows a held session as "Held · waiting on" the session that holds it.
+- Usage pings now go to the AIDEMD listener at `https://telemetry.aidemd.dev/ping`, in format version 2 of the published ping format `@aidemd-mcp/telemetry-contract` (a pinned runtime dependency), and every ping passes that package's check before it is posted.
+- Pings count `projects` (the number of projects with a session that day, never their names, paths or keys) and `sessionsPerProject`.
+
+### Changed
+
+- The `aide-architect` agent now searches for callers that compare a value against a single member of a union or decision chain when a plan adds a member or a row ahead of it, since the type checker does not flag them, and plans a guard on the fact it protects rather than on the decision value.
+- The `aide-orchestrator` skill now forbids starting a separate agent session in the project (a side, handed-off, background or cloud session). All delegated work runs in subagents inside the one session; when a fresh session is needed, the agent tells you and you open it.
+- The Claude Code hooks now start the observer page when it is down. No tool starts it any more, and whether it runs never changes the one-open-session verdict.
+- A HALT only informs: the session stays recorded and open, the agent tells you which other session holds the project and waits, and closing either one is always your call.
+- Whether a session is closed now comes from the newest status line in its log (`closed`, `reopened`). A session with no status line, an older log or an old ended mark reads open, so it is checked and you are asked, never closed silently.
+- The usage ping is contract version 2: its tool counts use the three new tool names (a call under an old name counts as `unknown`), and it counts only sessions that ran `/aide`.
+- A project whose installed `aide-observer` skill still calls `aide_observer_start` gets a note at server start asking the agent to upgrade the project's AIDE files first.
+- [migration] The tool reference pages `aide_observer_start`, `aide_observer_event` and `aide_observer_end_session` are replaced by `aide_orchestration_begin`, `aide_session_event` and `aide_session_end`.
+  - Detect: `.aide/reference/tools/aide_observer_start.md` is present in the project.
+  - Migrate: `aide_upgrade` with the `reference` category installs the three new pages and the updated `index.md`; its `retired` category removes the three `aide_observer_*` pages when they are unedited, and keeps and names any page the user changed.
+  - Confirm: once, as a batch.
+- The telemetry notice and the README name every field the ping holds, say the listener derives the country from the sender's address on arrival and never stores or logs it, and say how to see and switch off what is sent.
+- Telemetry stays off for the whole UTC day the notice was seen, whichever process recorded it.
+- Only `201` and `200` from the listener count as delivered. A ping the check refuses is never posted: its day is dropped and only the check's error code is logged. A listener refusal logs only its reason.
+- The agent kind is counted once per server process start, not once per session.
+- A stored install id that is not a random version-4 UUID is dropped and the notice is shown again, which draws a new one; an off setting stays off.
+- A `telemetry.json` that exists but cannot be read (cut off by a crash, broken by a hand edit, or from an unknown version) counts as off, never as "not asked yet": showing the notice again does not turn telemetry on, `aidemd-mcp telemetry status` and the observer page say the file could not be read, and only `aidemd-mcp telemetry on` or the page's switch turns it back on. A missing file still means starting over.
+- No ping is sent, and no day is used up, while AIDEMD's own version cannot be read; one plain line says so.
+- A session's length now runs from its first to its last recorded event, the session guard's own status lines included, so it measures how long the session was open. A session counts on the UTC day of its first recorded event.
+- AIDEMD now runs on zod 4 (pinned to `4.6.7`, the version the telemetry contract and listener use; the MCP SDK floor is `1.29.0`), so the wording of tool input validation errors changes: a missing field now reads `Invalid input: expected string, received undefined` instead of `Required`.
+
+### Removed
+
+- The tools `aide_observer_start`, `aide_observer_event` and `aide_observer_end_session`. They have no aliases: a project still calling them must upgrade its AIDE files.
+- The one-time carry of per-user files from the old Windows folder `%LOCALAPPDATA%\aidemd`. Anything still there stays where it is and is no longer read.
+- The per-project `ended/` folder of ended marks. It is no longer created; old marks in it are left alone and not read.
+
 ## [0.25.1] - 2026-12-03
 
 ### Fixed
