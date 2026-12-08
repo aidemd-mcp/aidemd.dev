@@ -1,0 +1,66 @@
+name: Sync AIDE
+
+# Keeps this site's AIDE files (methodology docs, skills, agents, reference pages, ...) at the
+# latest published @aidemd-mcp/aidemd-mcp. It installs the package on the runner and runs
+# scripts/syncAide/run.mjs, which calls the package's own aide_upgrade tool over MCP: the files
+# come from the published package, never from a hand edit. `mcp`, `brain` and `ide` are only
+# reported, never applied. When anything changed it commits, pushes and starts the deploy.
+#
+# Runs daily and by hand (Actions tab, or `gh workflow run sync-aide.yml -R aidemd-mcp/aidemd.dev`).
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to sync to (default: npm latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-aide
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install AIDE
+        run: |
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then version=$(npm view @aidemd-mcp/aidemd-mcp version); fi
+          echo "AIDE_VERSION=$version" >> "$GITHUB_ENV"
+          npm i -g "@aidemd-mcp/aidemd-mcp@$version"
+
+      - name: Apply the upgrade
+        run: node scripts/syncAide/run.mjs
+
+      - name: Commit, push and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already at $AIDE_VERSION; nothing to commit."
+            exit 0
+          fi
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(aide): sync methodology to $AIDE_VERSION"
+          git push
+          # A push made with the workflow token starts no other workflow, so start the deploy here.
+          gh workflow run deploy.yml --ref main
