@@ -60,9 +60,9 @@
     "previousCommit": "abe807f"
   },
   "docs/changelog": {
-    "publishedAt": "2026-12-08T17:49:21-07:00",
-    "sourceCommit": "209463c",
-    "previousCommit": "690f675"
+    "publishedAt": "2026-12-08T21:35:36-07:00",
+    "sourceCommit": "9b552af",
+    "previousCommit": "4cfa24b"
   },
   "agents/aide/aide-spec-writer": {
     "publishedAt": "2026-12-02T23:00:03-07:00",
