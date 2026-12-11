@@ -328,7 +328,7 @@ Every handoff is an UPDATE. Supply the change description (what happened) and se
 
 `session.aide` is the full session record. Give the handoff the whole picture — what was done, every decision, what is validated, what comes next — not just slugs. Stashing progress into the task through the kanban skill still happens alongside; it never replaces what goes into `session.aide`.
 
-**Link tasks when there are tasks.** Whenever a task is created, moved, finished, or newly tied to the work, include the matching `## Kanban` edit: its slug, its column, and one line on what it covers. The slug is the stable link; the kanban skill finds the task by slug in whatever column it sits. Items in `## Where this cycle stopped` that correspond to a task name its slug. Work with no task is still recorded — `## Kanban` stays empty until there is one.
+**Link tasks when there are tasks.** Whenever a task is created, moved, finished, or newly tied to the work, include the matching `## Kanban` edit: its slug, its status (backlog, todo, in-progress, in-review, done or archived), and one line on what it covers. Several tasks can be open at once; name every one whose status changed. The slug is the stable link; the kanban skill finds the task by slug in whatever column it sits. Items in `## Where this cycle stopped` that correspond to a task name its slug. Work with no task is still recorded — `## Kanban` stays empty until there is one.
 
 Never hold a handoff back for content you don't have yet. Write what you have now; an empty section stays empty until there is something true to put in it. The skill never refuses for missing content.
 
@@ -336,10 +336,12 @@ Never hold a handoff back for content you don't have yet. Write what you have no
 
 Every piece of pipeline work is tracked on a task. Board tracking never gates `session.aide`: work that has no task yet — or that the user doesn't track on the board — is still recorded there. Board bookkeeping is a job the orchestrator runs itself (like interviewing and relaying) — through the `kanban` skill's operations, never by editing the board another way. You hold each operation's approval gates with the user; the `kanban-maintainer` agent does the file work and returns what changed.
 
-- **Start.** When a feature pipeline starts or resumes, tie it to an open task from the Step 5 list, or create one with the kanban skill's create operation. Then move it to In Progress with the move operation if it is not there yet.
+Track the tasks, not the pipeline: one pipeline can serve several tasks, and one task can span pipelines. Each task moves when its own work lands, never just because a pipeline started or ended, and a task can be in progress whatever its sprint.
+
+- **Start.** When work on a task starts, tie it to an open task from the Step 5 list, or create one with the kanban skill's create operation. Then move it to In Progress with the move operation if it is not there yet. Starting a phase with no task in progress means the work has no task: tie it to one, or ask the user to create one.
 - **Transitions.** At every transition that triggers `aide-handoff`, stash progress into the task with the stash operation, and hand the task link to the handoff (see "What you owe the skill").
 - **New work.** Follow-up work that surfaces mid-pipeline goes into `session.aide`'s follow-ups; anything large enough to schedule also becomes a task (ask the user first), and its slug goes next to it.
-- **Close.** At Completion, after the maintainer cleans up, move the task to In Review with the complete operation, or to Done once the user confirms the feature is closed.
+- **Close.** When a task's own work lands (its plan steps built and QA passed), move that task to In Review with the complete operation, or to Done once the user confirms it is closed — even while the pipeline goes on for other tasks. At Completion, after the maintainer cleans up, check that every task the pipeline served has moved.
 
 ## Pipeline
 
